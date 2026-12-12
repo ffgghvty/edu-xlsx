@@ -1,0 +1,41 @@
+edu.xlsx — learning content license
+====================================
+
+Copyright (c) 2026 edu.xlsx contributors
+
+The learning content of edu.xlsx is licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+  Summary (human-readable): https://creativecommons.org/licenses/by-sa/4.0/
+  Full legal code:          https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+"Learning content" means the texts and data written for learners:
+
+  - course modules and lessons ............ app/js/data/course/
+  - tasks, hints, solutions, exam questions  app/js/data/tasks/
+  - reference articles and cheat sheets ... app/js/data/reference/
+  - glossary and Excel interface terms .... app/js/data/glossary.js, app/js/data/ui-terms.js
+  - placement test questions .............. app/js/data/placement.js
+  - translations of all of the above ...... app/js/data/<lang>/
+  - sample datasets and workbooks ......... datasets/, app/js/data/datasets/
+
+You are free to share (copy and redistribute in any medium or format) and adapt
+(remix, transform, and build upon) this material for any purpose, even
+commercially, under the following terms:
+
+  Attribution — give appropriate credit ("edu.xlsx contributors"), provide a
+  link to the license, and indicate if changes were made.
+
+  ShareAlike — if you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+  No additional restrictions — you may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license permits.
+
+This summary is not a substitute for the license. The full legal code at the
+link above is the binding text.
+
+The program code is licensed separately under the MIT License — see LICENSE.
+
+Microsoft and Excel are trademarks of Microsoft Corporation. edu.xlsx is an
+independent project and is not affiliated with or endorsed by Microsoft.

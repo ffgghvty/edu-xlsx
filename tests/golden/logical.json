@@ -1,0 +1,1453 @@
+[
+ {
+  "id": "if-01",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(1>0,\"y\",\"n\")",
+  "expect": "y",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-02",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(1<0,\"y\",\"n\")",
+  "expect": "n",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-03",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(FALSE,1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "нет ветки FALSE → FALSE"
+ },
+ {
+  "id": "if-04",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(TRUE,1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-05",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(A1,\"y\",\"n\")",
+  "expect": "n",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая = FALSE"
+ },
+ {
+  "id": "if-06",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(\"TRUE\",1,2)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст \"TRUE\" приводится"
+ },
+ {
+  "id": "if-07",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(\"abc\",1,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-08",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(2,\"y\",\"n\")",
+  "expect": "y",
+  "source": "docs",
+  "verify": false,
+  "note": "не ноль = TRUE"
+ },
+ {
+  "id": "if-09",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(0,\"y\",\"n\")",
+  "expect": "n",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-10",
+  "fn": "IF",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=IF(A1,1,2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-11",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(TRUE,1,1/0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "ленивое вычисление"
+ },
+ {
+  "id": "if-12",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(FALSE,1/0,2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "ленивое вычисление"
+ },
+ {
+  "id": "if-13",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(TRUE)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-14",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(TRUE,,2)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "пропущенный аргумент → 0"
+ },
+ {
+  "id": "if-15",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF({1,0},\"a\",\"b\")",
+  "expect": [
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-16",
+  "fn": "IF",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=IF(A1:A2>1,\"big\",\"small\")",
+  "expect": [
+   [
+    "small"
+   ],
+   [
+    "big"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "if-17",
+  "fn": "IF",
+  "cells": {},
+  "formula": "=IF(\"\",1,2)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "and-01",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(TRUE,TRUE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-02",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(TRUE,FALSE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-03",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(1,0)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-04",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(1,2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-05",
+  "fn": "AND",
+  "cells": {
+   "A1": true,
+   "A2": null,
+   "A3": "'x"
+  },
+  "formula": "=AND(A1:A3)",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "пустое и текст в диапазоне пропускаются"
+ },
+ {
+  "id": "and-06",
+  "fn": "AND",
+  "cells": {
+   "A1": "'x"
+  },
+  "formula": "=AND(A1:A2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет логических значений"
+ },
+ {
+  "id": "and-07",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(\"TRUE\",TRUE)",
+  "expect": true,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст \"TRUE\" прямым аргументом"
+ },
+ {
+  "id": "and-08",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-09",
+  "fn": "AND",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=AND(TRUE,A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-10",
+  "fn": "AND",
+  "cells": {
+   "A1": true,
+   "A2": false
+  },
+  "formula": "=AND(A1:A2)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-11",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-12",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND({TRUE,FALSE})",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "and-13",
+  "fn": "AND",
+  "cells": {},
+  "formula": "=AND(5>1,2<3)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-01",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(TRUE,FALSE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-02",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(FALSE,0)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-03",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(0,0,1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-04",
+  "fn": "OR",
+  "cells": {
+   "A1": false,
+   "A2": null,
+   "A3": "'x"
+  },
+  "formula": "=OR(A1:A3)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "пустое и текст пропускаются"
+ },
+ {
+  "id": "or-05",
+  "fn": "OR",
+  "cells": {
+   "A1": "'x"
+  },
+  "formula": "=OR(A1:A2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет логических значений"
+ },
+ {
+  "id": "or-06",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(\"TRUE\",FALSE)",
+  "expect": true,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "or-07",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-08",
+  "fn": "OR",
+  "cells": {
+   "A1": "#DIV/0!"
+  },
+  "formula": "=OR(FALSE,A1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-09",
+  "fn": "OR",
+  "cells": {
+   "A1": false,
+   "A2": true
+  },
+  "formula": "=OR(A1:A2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-10",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-11",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR({FALSE,TRUE})",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "or-12",
+  "fn": "OR",
+  "cells": {},
+  "formula": "=OR(1>2,3>2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-01",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(TRUE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-02",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(FALSE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-03",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(0)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-04",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-05",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(5)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-06",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая = FALSE"
+ },
+ {
+  "id": "not-07",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(\"TRUE\")",
+  "expect": false,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "not-08",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-09",
+  "fn": "NOT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=NOT(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-10",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-11",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-12",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT({TRUE,FALSE})",
+  "expect": [
+   [
+    false,
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "not-13",
+  "fn": "NOT",
+  "cells": {},
+  "formula": "=NOT(1>2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-01",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(TRUE,TRUE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-02",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(TRUE,FALSE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-03",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(TRUE,FALSE,TRUE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "чётное число TRUE"
+ },
+ {
+  "id": "xor-04",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(1,1,1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-05",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(TRUE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-06",
+  "fn": "XOR",
+  "cells": {
+   "A1": true,
+   "A2": false,
+   "A3": null
+  },
+  "formula": "=XOR(A1:A3)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-07",
+  "fn": "XOR",
+  "cells": {
+   "A1": "'x"
+  },
+  "formula": "=XOR(A1:A2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет логических значений"
+ },
+ {
+  "id": "xor-08",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-09",
+  "fn": "XOR",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=XOR(TRUE,A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-10",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-11",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR(0,0)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xor-12",
+  "fn": "XOR",
+  "cells": {},
+  "formula": "=XOR({TRUE,TRUE,TRUE})",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-01",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(1/0,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-02",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(5,\"x\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-03",
+  "fn": "IFERROR",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=IFERROR(A1,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-04",
+  "fn": "IFERROR",
+  "cells": {
+   "A1": "#REF!"
+  },
+  "formula": "=IFERROR(A1,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-05",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(\"\",1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая строка — не ошибка"
+ },
+ {
+  "id": "iferror-06",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(1/0,1/0)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-07",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(A1,\"blank\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "iferror-08",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-09",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(SQRT(-1),-1)",
+  "expect": -1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-10",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(1/{1,0},\"x\")",
+  "expect": [
+   [
+    1,
+    "x"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "iferror-11",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(5,1/0)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "второй аргумент не вычисляется"
+ },
+ {
+  "id": "iferror-12",
+  "fn": "IFERROR",
+  "cells": {},
+  "formula": "=IFERROR(\"a\"+1,\"bad\")",
+  "expect": "bad",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-01",
+  "fn": "IFNA",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=IFNA(A1,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-02",
+  "fn": "IFNA",
+  "cells": {},
+  "formula": "=IFNA(1/0,\"x\")",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "только #N/A"
+ },
+ {
+  "id": "ifna-03",
+  "fn": "IFNA",
+  "cells": {},
+  "formula": "=IFNA(5,\"x\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-04",
+  "fn": "IFNA",
+  "cells": {
+   "A1": "#VALUE!"
+  },
+  "formula": "=IFNA(A1,\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-05",
+  "fn": "IFNA",
+  "cells": {},
+  "formula": "=IFNA(A1,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая → 0"
+ },
+ {
+  "id": "ifna-06",
+  "fn": "IFNA",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=IFNA(A1,#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-07",
+  "fn": "IFNA",
+  "cells": {},
+  "formula": "=IFNA(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-08",
+  "fn": "IFNA",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A"
+  },
+  "formula": "=IFNA(A1:A2,\"x\")",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "x"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifna-09",
+  "fn": "IFNA",
+  "cells": {},
+  "formula": "=IFNA(5,1/0)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-01",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE()",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-02",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "без скобок — константа"
+ },
+ {
+  "id": "true-03",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE()+1",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-04",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-05",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=IF(TRUE(),1,2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-06",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE()=1",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-07",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE()&\"\"",
+  "expect": "TRUE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "true-08",
+  "fn": "TRUE",
+  "cells": {},
+  "formula": "=TRUE()*5",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-01",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE()",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-02",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "без скобок — константа"
+ },
+ {
+  "id": "false-03",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE()+1",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-04",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-05",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=NOT(FALSE())",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-06",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=AND(TRUE(),FALSE())",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-07",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE()&\"\"",
+  "expect": "FALSE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "false-08",
+  "fn": "FALSE",
+  "cells": {},
+  "formula": "=FALSE()=0",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-01",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(1>2,\"a\",2>1,\"b\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-02",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(FALSE,1,TRUE,2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-03",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(FALSE,1,FALSE,2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ни одно условие не истинно"
+ },
+ {
+  "id": "ifs-04",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(TRUE,1,TRUE,2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "первое истинное"
+ },
+ {
+  "id": "ifs-05",
+  "fn": "IFS",
+  "cells": {
+   "A1": 85
+  },
+  "formula": "=IFS(A1>=90,\"A\",A1>=80,\"B\",TRUE,\"C\")",
+  "expect": "B",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-06",
+  "fn": "IFS",
+  "cells": {
+   "A1": 10
+  },
+  "formula": "=IFS(A1>=90,\"A\",A1>=80,\"B\",TRUE,\"C\")",
+  "expect": "C",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-07",
+  "fn": "IFS",
+  "cells": {
+   "A1": null
+  },
+  "formula": "=IFS(A1>0,\"pos\",A1=0,\"zero\")",
+  "expect": "zero",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-08",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(1,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-09",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(0,\"x\",1,\"y\")",
+  "expect": "y",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-10",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(\"abc\",\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-11",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(TRUE,1,\"abc\",2)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "вторая пара не вычисляется"
+ },
+ {
+  "id": "ifs-12",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(TRUE)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-13",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(TRUE,1,FALSE)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-14",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(#N/A,1,TRUE,2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-15",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(FALSE,1/0,TRUE,5)",
+  "expect": 5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "ifs-16",
+  "fn": "IFS",
+  "cells": {
+   "A1": "B"
+  },
+  "formula": "=IFS(A1=\"a\",1,A1=\"b\",2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "= без учёта регистра"
+ },
+ {
+  "id": "ifs-17",
+  "fn": "IFS",
+  "cells": {
+   "A1": 3
+  },
+  "formula": "=IFS(A1>5,\"big\",A1>2,\"mid\",TRUE,\"small\")",
+  "expect": "mid",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ifs-18",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(\"TRUE\",\"x\")",
+  "expect": "x",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "ifs-19",
+  "fn": "IFS",
+  "cells": {},
+  "formula": "=IFS(FALSE,\"a\",TRUE,\"\")",
+  "expect": "",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "switch-01",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(2,1,\"a\",2,\"b\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-02",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(3,1,\"a\",2,\"b\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-03",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(3,1,\"a\",2,\"b\",\"other\")",
+  "expect": "other",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-04",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(\"a\",\"A\",\"yes\",\"no\")",
+  "expect": "yes",
+  "source": "docs",
+  "verify": false,
+  "note": "текст без учёта регистра"
+ },
+ {
+  "id": "switch-05",
+  "fn": "SWITCH",
+  "cells": {
+   "A1": 3
+  },
+  "formula": "=SWITCH(TRUE,A1>5,\"big\",A1>2,\"mid\",\"small\")",
+  "expect": "mid",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-06",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1,1,\"a\",1,\"b\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false,
+  "note": "первое совпадение"
+ },
+ {
+  "id": "switch-07",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(\"1\",1,\"a\",\"b\")",
+  "expect": "b",
+  "source": "inferred",
+  "verify": true,
+  "note": "текст \"1\" не равен числу 1"
+ },
+ {
+  "id": "switch-08",
+  "fn": "SWITCH",
+  "cells": {
+   "A1": null
+  },
+  "formula": "=SWITCH(A1,0,\"zero\",\"other\")",
+  "expect": "other",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая и 0 — спорно"
+ },
+ {
+  "id": "switch-09",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(#N/A,1,\"a\",\"d\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-10",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-11",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-12",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1,1,\"a\",2)",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-13",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(5,1,\"a\",2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "нечётное число аргументов — последний default"
+ },
+ {
+  "id": "switch-14",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(2,1,\"a\",2,\"b\",\"c\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-15",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1,1,\"a\",2,1/0)",
+  "expect": "a",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "switch-16",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(MONTH(45658),1,\"Jan\",2,\"Feb\",\"?\")",
+  "expect": "Jan",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-17",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(0,FALSE,\"f\",0,\"z\")",
+  "expect": "z",
+  "source": "inferred",
+  "verify": true,
+  "note": "0 не равен FALSE"
+ },
+ {
+  "id": "switch-18",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(TRUE,TRUE,1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-19",
+  "fn": "SWITCH",
+  "cells": {
+   "A1": "Y"
+  },
+  "formula": "=SWITCH(A1,\"x\",1,\"y\",2,\"?\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-20",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(WEEKDAY(45731,2),6,\"Sat\",7,\"Sun\",\"work\")",
+  "expect": "Sat",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "switch-21",
+  "fn": "SWITCH",
+  "cells": {},
+  "formula": "=SWITCH(1,2,\"a\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ }
+]

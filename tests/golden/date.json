@@ -1,0 +1,3904 @@
+[
+ {
+  "id": "date-01",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,1,1)",
+  "expect": 45658,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-02",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,3,15)",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-03",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,13,1)",
+  "expect": 46023,
+  "source": "docs",
+  "verify": false,
+  "note": "месяц 13 → январь следующего года"
+ },
+ {
+  "id": "date-04",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,0,1)",
+  "expect": 45627,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-05",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,-1,1)",
+  "expect": 45597,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-06",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,1,0)",
+  "expect": 45657,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-07",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,1,32)",
+  "expect": 45689,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-08",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,2,29)",
+  "expect": 45717,
+  "source": "docs",
+  "verify": false,
+  "note": "2025 не високосный"
+ },
+ {
+  "id": "date-09",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2024,2,29)",
+  "expect": 45351,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-10",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,14,31)",
+  "expect": 46084,
+  "source": "docs",
+  "verify": false,
+  "note": "февраль 2026 → 31 фев = 3 марта"
+ },
+ {
+  "id": "date-11",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,1,-1)",
+  "expect": 45656,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-12",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,25,1)",
+  "expect": 46388,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-13",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,1,1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-14",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,2,28)",
+  "expect": 59,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-15",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,2,29)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false,
+  "note": "фиктивный день: «ошибка 1900 года»"
+ },
+ {
+  "id": "date-16",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,3,1)",
+  "expect": 61,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-17",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,1,0)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-18",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,1,60)",
+  "expect": 60,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-19",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,1,61)",
+  "expect": 61,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-20",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1900,0,1)",
+  "expect": "#NUM!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-21",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(0,1,1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "годы 0–1899 → +1900"
+ },
+ {
+  "id": "date-22",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(99,1,1)",
+  "expect": 36161,
+  "source": "docs",
+  "verify": false,
+  "note": "годы 0–1899 → +1900"
+ },
+ {
+  "id": "date-23",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(1899,1,1)",
+  "expect": 693598,
+  "source": "inferred",
+  "verify": true,
+  "note": "1899+1900=3799"
+ },
+ {
+  "id": "date-24",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(9999,12,31)",
+  "expect": 2958465,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-25",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(10000,1,1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-26",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(-1,1,1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-27",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025.9,3.9,15.9)",
+  "expect": 45731,
+  "source": "inferred",
+  "verify": true,
+  "note": "дробные части отбрасываются"
+ },
+ {
+  "id": "date-28",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(\"2025\",\"3\",\"15\")",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-29",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(\"a\",1,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-30",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(A1,1,1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая ячейка = 0 → год 1900"
+ },
+ {
+  "id": "date-31",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,3,15)+0.5",
+  "expect": 45731.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-32",
+  "fn": "DATE",
+  "cells": {
+   "A1": 2025
+  },
+  "formula": "=DATE(2025,1,1)",
+  "expect": 45658,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-33",
+  "fn": "DATE",
+  "cells": {
+   "A1": 2025,
+   "A2": 3,
+   "A3": 15
+  },
+  "formula": "=DATE(A1,A2,A3)",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-34",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,3)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-35",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(#N/A,1,1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-36",
+  "fn": "DATE",
+  "cells": {},
+  "formula": "=DATE(2025,1,1)-DATE(2024,1,1)",
+  "expect": 366,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-37",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(45658)",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-38",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(45658)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-39",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(45658)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-40",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(45731)",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-41",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(45731)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-42",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(45731)",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-43",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(45731.9)",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-44",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(45731.99999)",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-45",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(1)",
+  "expect": 1900,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-46",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-47",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-48",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(60)",
+  "expect": 1900,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-49",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(60)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "фиктивное 29.02.1900"
+ },
+ {
+  "id": "date-50",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(60)",
+  "expect": 29,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-51",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(61)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-52",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(61)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-53",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(59)",
+  "expect": 28,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-54",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(0)",
+  "expect": 1900,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-55",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(0)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-56",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(0)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "серийное 0 = «0 января 1900»"
+ },
+ {
+  "id": "date-57",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-58",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(2958465)",
+  "expect": 9999,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-59",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(2958466)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-60",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(A1)",
+  "expect": 1900,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-61",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(A1)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-62",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(A1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-63",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(\"2025-03-15\")",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-64",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(\"3/15/2025\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-65",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(\"15-Mar-2025\")",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-66",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(\"Mar 15, 2025\")",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-67",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH(\"2025-12-31\")",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-68",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-69",
+  "fn": "YEAR",
+  "cells": {
+   "A1": "'2025-03-15"
+  },
+  "formula": "=YEAR(A1)",
+  "expect": 2025,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-дата в ячейке"
+ },
+ {
+  "id": "date-70",
+  "fn": "YEAR",
+  "cells": {
+   "A1": 45731
+  },
+  "formula": "=YEAR(A1)",
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-71",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR(TRUE)",
+  "expect": 1900,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-72",
+  "fn": "DAY",
+  "cells": {},
+  "formula": "=DAY(#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-73",
+  "fn": "MONTH",
+  "cells": {},
+  "formula": "=MONTH()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-74",
+  "fn": "YEAR",
+  "cells": {},
+  "formula": "=YEAR({45658,60})",
+  "expect": [
+   [
+    2025,
+    1900
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-75",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(12,0,0)",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-76",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(14,30,0)",
+  "expect": 0.6041666666666666,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-77",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(24,0,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-78",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(25,0,0)",
+  "expect": 0.041666666666666664,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-79",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(0,90,0)",
+  "expect": 0.0625,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-80",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(0,0,3600)",
+  "expect": 0.041666666666666664,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-81",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(6,0,0)",
+  "expect": 0.25,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-82",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(-1,0,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-83",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(32768,0,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-84",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(23,59,59)",
+  "expect": 0.999988425925926,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-85",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(0,0,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-86",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(12.9,0,0)",
+  "expect": 0.5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-87",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(\"a\",0,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-88",
+  "fn": "TIME",
+  "cells": {},
+  "formula": "=TIME(1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-89",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(0.5)",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-90",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(45731.75)",
+  "expect": 18,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-91",
+  "fn": "MINUTE",
+  "cells": {},
+  "formula": "=MINUTE(TIME(14,30,45))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-92",
+  "fn": "SECOND",
+  "cells": {},
+  "formula": "=SECOND(TIME(14,30,45))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-93",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(TIME(14,30,45))",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-94",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(\"14:30\")",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-95",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(\"2:30 PM\")",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-96",
+  "fn": "MINUTE",
+  "cells": {},
+  "formula": "=MINUTE(\"2:30 PM\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-97",
+  "fn": "SECOND",
+  "cells": {},
+  "formula": "=SECOND(\"14:30:15\")",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-98",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-99",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-100",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-101",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(0.999999)",
+  "expect": 23,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-102",
+  "fn": "SECOND",
+  "cells": {},
+  "formula": "=SECOND(0.5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-103",
+  "fn": "MINUTE",
+  "cells": {},
+  "formula": "=MINUTE(A1)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-104",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(\"12:00 AM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-105",
+  "fn": "HOUR",
+  "cells": {},
+  "formula": "=HOUR(\"12:00 PM\")",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-106",
+  "fn": "MINUTE",
+  "cells": {},
+  "formula": "=MINUTE(0.5/24)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-107",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=TODAY()",
+  "now": 45731.5,
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-108",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=NOW()",
+  "now": 45731.5,
+  "expect": 45731.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-109",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=TODAY()+1",
+  "now": 45731.5,
+  "expect": 45732,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-110",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=YEAR(TODAY())",
+  "now": 45731.5,
+  "expect": 2025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-111",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=NOW()-TODAY()",
+  "now": 45731.5,
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-112",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=INT(NOW())",
+  "now": 45731.5,
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-113",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=DAY(TODAY())",
+  "now": 45731.5,
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-114",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=MONTH(NOW())",
+  "now": 45731.5,
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-115",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=TODAY()",
+  "now": 45658.25,
+  "expect": 45658,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-116",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,1),TODAY(),\"D\")",
+  "now": 45731.5,
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-117",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=EOMONTH(TODAY(),0)",
+  "now": 45731.5,
+  "expect": 45747,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-118",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=WEEKDAY(TODAY())",
+  "now": 45731.5,
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-119",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=HOUR(NOW())",
+  "now": 45731.5,
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-120",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=TODAY()-DATE(2025,1,1)",
+  "now": 45731.99,
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-121",
+  "fn": "TODAY",
+  "cells": {},
+  "formula": "=TODAY(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-122",
+  "fn": "NOW",
+  "cells": {},
+  "formula": "=NOW()",
+  "now": 45731.75,
+  "expect": 45731.75,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-123",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"2025-03-15\")",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-124",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"3/15/2025\")",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-125",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"15-Mar-2025\")",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-126",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"Mar 15, 2025\")",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-127",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"March 15, 2025\")",
+  "expect": 45731,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-128",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"1/1/2025\")",
+  "expect": 45658,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-129",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-130",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(45731)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "число, не текст"
+ },
+ {
+  "id": "date-131",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"2025-13-01\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-132",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"2/30/2025\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-133",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"15/3/2025\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "US-формат: месяц 15 невозможен"
+ },
+ {
+  "id": "date-134",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"2025-03-15 14:30\")",
+  "expect": 45731,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-135",
+  "fn": "DATEVALUE",
+  "cells": {
+   "A1": "'2025-03-15"
+  },
+  "formula": "=DATEVALUE(A1)",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-136",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(\"\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-137",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=DATEVALUE(#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-138",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"14:30\")",
+  "expect": 0.6041666666666666,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-139",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"2:30 PM\")",
+  "expect": 0.6041666666666666,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-140",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"12:00 AM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-141",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"12:00 PM\")",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-142",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"25:00\")",
+  "expect": 0.041666666666666664,
+  "source": "inferred",
+  "verify": true,
+  "note": "(ревью: TIMEVALUE берёт дробную часть, 25:00 → 1:00)"
+ },
+ {
+  "id": "date-143",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"6:00:30\")",
+  "expect": 0.2503472222222222,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-144",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"2025-03-15 18:00\")",
+  "expect": 0.75,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-145",
+  "fn": "TIMEVALUE",
+  "cells": {},
+  "formula": "=TIMEVALUE(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-146",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"2025-03-15\"+0",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false,
+  "note": "текст-дата в арифметике"
+ },
+ {
+  "id": "date-147",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"3/15/2025\"+1",
+  "expect": 45732,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-148",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"2025-03-15\"-\"2025-03-01\"",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-149",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"14:30\"+0",
+  "expect": 0.6041666666666666,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-150",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"15-Mar-2025\"+0",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-151",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"2025-03-15\"*1",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-152",
+  "fn": "DATEVALUE",
+  "cells": {
+   "A1": "'2025-03-15"
+  },
+  "formula": "=A1+1",
+  "expect": 45732,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-153",
+  "fn": "DATEVALUE",
+  "cells": {
+   "A1": 45731,
+   "A2": 45717
+  },
+  "formula": "=A1-A2",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-154",
+  "fn": "DATEVALUE",
+  "cells": {},
+  "formula": "=\"2025-13-45\"+0",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-155",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(45731,45658)",
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-156",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(45658,45731)",
+  "expect": -73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-157",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(\"2025-03-15\",\"2025-01-01\")",
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-158",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(DATE(2025,12,31),DATE(2025,1,1))",
+  "expect": 364,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-159",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(DATE(2024,12,31),DATE(2024,1,1))",
+  "expect": 365,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-160",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(\"abc\",1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-161",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(45731.9,45658.1)",
+  "expect": 73,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-162",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(A1,A2)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-163",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(45731,45731)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-164",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(DATE(2025,3,1),DATE(2025,2,1))",
+  "expect": 28,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-165",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-166",
+  "fn": "DAYS",
+  "cells": {},
+  "formula": "=DAYS(#N/A,1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-167",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,1,31),1)",
+  "expect": 45716,
+  "source": "docs",
+  "verify": false,
+  "note": "конец месяца усечён"
+ },
+ {
+  "id": "date-168",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2024,1,31),1)",
+  "expect": 45351,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-169",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15),-1)",
+  "expect": 45703,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-170",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15),12)",
+  "expect": 46096,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-171",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15),0)",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-172",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,1,31),13)",
+  "expect": 46081,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-173",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15),1.9)",
+  "expect": 45762,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-174",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(\"2025-01-15\",2)",
+  "expect": 45731,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-175",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(\"abc\",1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-176",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15),-15)",
+  "expect": 45275,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-177",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(-1,1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-178",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(45731.9,0)",
+  "expect": 45731,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-179",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,31),-1)",
+  "expect": 45716,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-180",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,12,15),1)",
+  "expect": 46037,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-181",
+  "fn": "EDATE",
+  "cells": {},
+  "formula": "=EDATE(DATE(2025,3,15))",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-182",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,1,15),0)",
+  "expect": 45688,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-183",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,1,15),1)",
+  "expect": 45716,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-184",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2024,1,15),1)",
+  "expect": 45351,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-185",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,3,15),-1)",
+  "expect": 45716,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-186",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,3,15),-3)",
+  "expect": 45657,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-187",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,12,15),1)",
+  "expect": 46053,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-188",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,1,31),-2)",
+  "expect": 45626,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-189",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,1,15),12)",
+  "expect": 46053,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-190",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(\"2025-03-15\",0)",
+  "expect": 45747,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-191",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(\"2025-03-15\",-14)",
+  "expect": 45322,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-192",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(1,0)",
+  "expect": 31,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-193",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(\"abc\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-194",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(1,-1)",
+  "expect": "#NUM!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-195",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,3,15),0)+1",
+  "expect": 45748,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-196",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,3,15),0.9)",
+  "expect": 45747,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-197",
+  "fn": "EOMONTH",
+  "cells": {},
+  "formula": "=EOMONTH(DATE(2025,3,15),-1)+1",
+  "expect": 45717,
+  "source": "docs",
+  "verify": false,
+  "note": "первый день месяца"
+ },
+ {
+  "id": "date-198",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),1)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-199",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),2)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-200",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),3)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-201",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),11)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-202",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),12)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-203",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),13)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-204",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),14)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-205",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),15)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-206",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),16)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-207",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,15),17)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-208",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-209",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),2)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-210",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-211",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),11)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-212",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),12)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-213",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),13)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-214",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),14)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-215",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),15)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-216",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),16)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-217",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16),17)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-218",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-219",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-220",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),3)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-221",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),11)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-222",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),12)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-223",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),13)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-224",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),14)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-225",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),15)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-226",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),16)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-227",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,17),17)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-228",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "note": "по умолчанию тип 1"
+ },
+ {
+  "id": "date-229",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(DATE(2025,3,16))",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-230",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(\"2025-03-15\")",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-231",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731.9,2)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-232",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-233",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(0)",
+  "expect": 7,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-234",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(60)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-235",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(61)",
+  "expect": 5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-236",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731,18)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-237",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-238",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731,4)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-239",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-240",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-241",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731,2)=6",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-242",
+  "fn": "WEEKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(45731,2)>5",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "суббота при типе 2 — выходной"
+ },
+ {
+  "id": "date-243",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,1),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-244",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-245",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,1),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-246",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,5),1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-247",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,5),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-248",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,5),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-249",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,6),1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-250",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,6),2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-251",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,1,6),21)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-252",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,12,30),1)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-253",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,12,30),2)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-254",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,12,30),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-255",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,12,31),1)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-256",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,12,31),2)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-257",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,12,31),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-258",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2021,1,1),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-259",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2021,1,1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-260",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2021,1,1),21)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-261",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,15),1)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-262",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,15),2)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-263",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,15),21)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-264",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2026,1,1),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-265",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2026,1,1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-266",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2026,1,1),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-267",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2020,12,31),1)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-268",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2020,12,31),2)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-269",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2020,12,31),21)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-270",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,1,1),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-271",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,1,1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-272",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2024,1,1),21)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-273",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2023,1,1),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-274",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2023,1,1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-275",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2023,1,1),21)",
+  "expect": 52,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-276",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2016,1,3),1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-277",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2016,1,3),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-278",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2016,1,3),21)",
+  "expect": 53,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-279",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,15))",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-280",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(\"2025-03-15\",21)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-281",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,16),11)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-282",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,16),17)",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-283",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,15),3)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-284",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-285",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-286",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM(DATE(2025,3,17),12)",
+  "expect": 11,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-287",
+  "fn": "WEEKNUM",
+  "cells": {},
+  "formula": "=WEEKNUM()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-288",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7))",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-289",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,10))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-290",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,8),DATE(2025,3,9))",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-291",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,10),DATE(2025,3,3))",
+  "expect": -6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-292",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,3))",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-293",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,3,8),DATE(2025,3,8))",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-294",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,1,1),DATE(2025,1,31))",
+  "expect": 23,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-295",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(DATE(2025,1,1),DATE(2025,12,31))",
+  "expect": 261,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-296",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45721
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-297",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45721,
+   "A2": 45722,
+   "A3": 45722
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1:A3)",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "дубликат праздника считается один раз"
+ },
+ {
+  "id": "date-298",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45724
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-299",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45748
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-300",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45719,
+   "A2": null
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1:A2)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая ячейка в списке праздников"
+ },
+ {
+  "id": "date-301",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45721,
+   "A2": 45726
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,10),A1:A2)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-302",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(\"2025-03-03\",\"2025-03-07\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-303",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(\"abc\",45731)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-304",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(45731.9,45731.1)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-305",
+  "fn": "NETWORKDAYS",
+  "cells": {},
+  "formula": "=NETWORKDAYS(45731)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-306",
+  "fn": "NETWORKDAYS",
+  "cells": {
+   "A1": 45720,
+   "A2": "abc"
+  },
+  "formula": "=NETWORKDAYS(DATE(2025,3,3),DATE(2025,3,7),A1:A2)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст в списке праздников"
+ },
+ {
+  "id": "date-307",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,7),1)",
+  "expect": 45726,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-308",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),5)",
+  "expect": 45726,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-309",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,8),1)",
+  "expect": 45726,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-310",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),0)",
+  "expect": 45719,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-311",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,8),0)",
+  "expect": 45724,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-312",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,10),-1)",
+  "expect": 45723,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-313",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,9),-1)",
+  "expect": 45723,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-314",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),10)",
+  "expect": 45733,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-315",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),-5)",
+  "expect": 45712,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-316",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),260)",
+  "expect": 46083,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-317",
+  "fn": "WORKDAY",
+  "cells": {
+   "A1": 45726
+  },
+  "formula": "=WORKDAY(DATE(2025,3,7),1,A1)",
+  "expect": 45727,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-318",
+  "fn": "WORKDAY",
+  "cells": {
+   "A1": 45721,
+   "A2": 45722
+  },
+  "formula": "=WORKDAY(DATE(2025,3,3),5,A1:A2)",
+  "expect": 45728,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-319",
+  "fn": "WORKDAY",
+  "cells": {
+   "A1": 45724
+  },
+  "formula": "=WORKDAY(DATE(2025,3,3),5,A1)",
+  "expect": 45726,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-320",
+  "fn": "WORKDAY",
+  "cells": {
+   "A1": 46016
+  },
+  "formula": "=WORKDAY(DATE(2025,12,24),2,A1)",
+  "expect": 46020,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-321",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3),1.9)",
+  "expect": 45720,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-322",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(\"2025-03-07\",1)",
+  "expect": 45726,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-323",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(\"abc\",1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-324",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(DATE(2025,3,3))",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-325",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WORKDAY(-1,1)",
+  "expect": "#NUM!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "date-326",
+  "fn": "WORKDAY",
+  "cells": {},
+  "formula": "=WEEKDAY(WORKDAY(DATE(2025,3,7),1),2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-327",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"Y\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-328",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"M\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-329",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"D\")",
+  "expect": 1827,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-330",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"YM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-331",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"MD\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-332",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,1,1),\"YD\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-333",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"Y\")",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-334",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"M\")",
+  "expect": 59,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-335",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"D\")",
+  "expect": 1825,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-336",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"YM\")",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-337",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"MD\")",
+  "expect": 30,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-338",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,6,15),DATE(2025,6,14),\"YD\")",
+  "expect": 364,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-339",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-340",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"M\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-341",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"D\")",
+  "expect": 28,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-342",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"YM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-343",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"MD\")",
+  "expect": 28,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-344",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,2,28),\"YD\")",
+  "expect": 28,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-345",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-346",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"M\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-347",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"D\")",
+  "expect": 31,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-348",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"YM\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-349",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"MD\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-350",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,15),DATE(2025,2,15),\"YD\")",
+  "expect": 31,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-351",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"Y\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-352",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"M\")",
+  "expect": 61,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-353",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"D\")",
+  "expect": 1881,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-354",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"YM\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-355",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"MD\")",
+  "expect": 23,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-356",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,10),\"YD\")",
+  "expect": 54,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-357",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"Y\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-358",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"M\")",
+  "expect": 62,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-359",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"D\")",
+  "expect": 1891,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-360",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"YM\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-361",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"MD\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-362",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,15),DATE(2025,3,20),\"YD\")",
+  "expect": 64,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-363",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"Y\")",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-364",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"M\")",
+  "expect": 57,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-365",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"D\")",
+  "expect": 1760,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-366",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"YM\")",
+  "expect": 9,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-367",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"MD\")",
+  "expect": 23,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-368",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,5,15),DATE(2025,3,10),\"YD\")",
+  "expect": 299,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-369",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"Y\")",
+  "expect": 34,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-370",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"M\")",
+  "expect": 417,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-371",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"D\")",
+  "expect": 12718,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-372",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"YM\")",
+  "expect": 9,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-373",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"MD\")",
+  "expect": 23,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-374",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(1990,5,20),DATE(2025,3,15),\"YD\")",
+  "expect": 299,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-375",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-376",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"M\")",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-377",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"D\")",
+  "expect": 365,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-378",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"YM\")",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-379",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"MD\")",
+  "expect": 30,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-380",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,2,28),\"YD\")",
+  "expect": 365,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-381",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"Y\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-382",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"M\")",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-383",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"D\")",
+  "expect": 366,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-384",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"YM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-385",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"MD\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-386",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,2,29),DATE(2025,3,1),\"YD\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-387",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-388",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"M\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-389",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"D\")",
+  "expect": 59,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-390",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"YM\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-391",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"MD\")",
+  "expect": 28,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-392",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2024,1,31),DATE(2024,3,30),\"YD\")",
+  "expect": 59,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-393",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-394",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"M\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-395",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"D\")",
+  "expect": 29,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-396",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"YM\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-397",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"MD\")",
+  "expect": -2,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel (ревью: в Excel обычно −2)"
+ },
+ {
+  "id": "date-398",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,1,31),DATE(2025,3,1),\"YD\")",
+  "expect": 29,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-399",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"Y\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-400",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"M\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-401",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"D\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-402",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"YM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-403",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"MD\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-404",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2025,3,15),\"YD\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-405",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"Y\")",
+  "expect": 24,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-406",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"M\")",
+  "expect": 288,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-407",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"D\")",
+  "expect": 8766,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-408",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"YM\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-409",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"MD\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-410",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2000,2,29),DATE(2024,2,29),\"YD\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "у MD и YD известные особенности Excel"
+ },
+ {
+  "id": "date-411",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2025,3,15),DATE(2020,1,1),\"Y\")",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-412",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,3,15),\"X\")",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-413",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(DATE(2020,1,1),DATE(2025,3,15),\"y\")",
+  "expect": 5,
+  "source": "inferred",
+  "verify": true,
+  "note": "код единицы без учёта регистра"
+ },
+ {
+  "id": "date-414",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(\"2020-01-01\",\"2025-01-01\",\"Y\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-415",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(\"abc\",45731,\"D\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-416",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(45658,45731,\"D\")",
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-417",
+  "fn": "DATEDIF",
+  "cells": {},
+  "formula": "=DATEDIF(45658,45731)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "date-418",
+  "fn": "DATEDIF",
+  "cells": {
+   "A1": 45658,
+   "A2": 45731
+  },
+  "formula": "=DATEDIF(A1,A2,\"D\")",
+  "expect": 73,
+  "source": "docs",
+  "verify": false
+ }
+]

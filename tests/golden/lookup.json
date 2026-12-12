@@ -1,0 +1,5394 @@
+[
+ {
+  "id": "vlookup-01",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Cherry\",A1:C5,2,FALSE)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-02",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"cHERRY\",A1:C5,2,FALSE)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "vlookup-03",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Cherry\",A1:C5,3,FALSE)",
+  "expect": "c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-04",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Grape\",A1:C5,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-05",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Date\",A1:C5,2,0)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false,
+  "note": "0 = FALSE"
+ },
+ {
+  "id": "vlookup-06",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(35,A1:B5,2,TRUE)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false,
+  "note": "приблизительный: наибольшее ≤"
+ },
+ {
+  "id": "vlookup-07",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(40,A1:B5,2)",
+  "expect": "forty",
+  "source": "docs",
+  "verify": false,
+  "note": "range_lookup опущен = TRUE"
+ },
+ {
+  "id": "vlookup-08",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(5,A1:B5,2,TRUE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "меньше минимума"
+ },
+ {
+  "id": "vlookup-09",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(100,A1:B5,2,TRUE)",
+  "expect": "fifty",
+  "source": "docs",
+  "verify": false,
+  "note": "больше максимума — последняя строка"
+ },
+ {
+  "id": "vlookup-10",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(25,A1:B5,2)",
+  "expect": "twenty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-11",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(25,A1:B5,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "точный поиск 25 не находит"
+ },
+ {
+  "id": "vlookup-12",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(10,A1:B5,2,1)",
+  "expect": "ten",
+  "source": "docs",
+  "verify": false,
+  "note": "1 = TRUE"
+ },
+ {
+  "id": "vlookup-13",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Fig\",A1:C5,4,FALSE)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "note": "col_index больше числа столбцов"
+ },
+ {
+  "id": "vlookup-14",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Fig\",A1:C5,0,FALSE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "col_index < 1"
+ },
+ {
+  "id": "vlookup-15",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Fig\",A1:C5,-1,FALSE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-16",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Ch*\",A1:C5,2,FALSE)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановка *"
+ },
+ {
+  "id": "vlookup-17",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"?ate\",A1:C5,2,FALSE)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановка ?"
+ },
+ {
+  "id": "vlookup-18",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "axb",
+   "A2": "a*b",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=VLOOKUP(\"a~*b\",A1:B2,2,FALSE)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "~* — буквальная звёздочка"
+ },
+ {
+  "id": "vlookup-19",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "axb",
+   "A2": "a*b",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=VLOOKUP(\"a*b\",A1:B2,2,FALSE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "* совпадает с первой подходящей"
+ },
+ {
+  "id": "vlookup-20",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=VLOOKUP(\"20\",A1:B3,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "текст \"20\" не находит число 20"
+ },
+ {
+  "id": "vlookup-21",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "'10",
+   "A2": "'20",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=VLOOKUP(20,A1:B2,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "число 20 не находит текст \"20\""
+ },
+ {
+  "id": "vlookup-22",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 0,
+   "A2": 5,
+   "B1": "zero",
+   "B2": "five"
+  },
+  "formula": "=VLOOKUP(E1,A1:B2,2,FALSE)",
+  "expect": "zero",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая искомая ячейка как 0"
+ },
+ {
+  "id": "vlookup-23",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "B1": "one",
+   "B2": "five"
+  },
+  "formula": "=VLOOKUP(E1,A1:B2,2,FALSE)",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая искомая ячейка, нулей нет"
+ },
+ {
+  "id": "vlookup-24",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "k",
+   "A2": "k",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=VLOOKUP(\"k\",A1:B2,2,FALSE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "дубликаты — первый"
+ },
+ {
+  "id": "vlookup-25",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(#N/A,A1:B5,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vlookup-26",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "B1": 1,
+   "B2": "#DIV/0!"
+  },
+  "formula": "=VLOOKUP(\"y\",A1:B2,2,FALSE)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в найденной ячейке возвращается"
+ },
+ {
+  "id": "vlookup-27",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "B1": 1,
+   "B2": "#DIV/0!"
+  },
+  "formula": "=VLOOKUP(\"x\",A1:B2,2,FALSE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в других строках не мешает"
+ },
+ {
+  "id": "vlookup-28",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": "=A1*10",
+   "B2": "=A2*10"
+  },
+  "formula": "=VLOOKUP(2,A1:B2,2,FALSE)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "note": "формулы в таблице"
+ },
+ {
+  "id": "vlookup-29",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "x",
+   "A2": "y"
+  },
+  "formula": "=VLOOKUP(\"y\",A1:B2,2,FALSE)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "найденная пустая ячейка → 0"
+ },
+ {
+  "id": "vlookup-30",
+  "fn": "VLOOKUP",
+  "cells": {},
+  "formula": "=VLOOKUP(2,{1,\"a\";2,\"b\";3,\"c\"},2,FALSE)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "массив-константа"
+ },
+ {
+  "id": "vlookup-31",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=VLOOKUP(\"Blueberry\",A1:B3,2,TRUE)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "приблизительный по тексту"
+ },
+ {
+  "id": "vlookup-32",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 30,
+   "A3": 20,
+   "B1": "x",
+   "B2": "y",
+   "B3": "z"
+  },
+  "formula": "=VLOOKUP(20,A1:B3,2,TRUE)",
+  "expect": "x",
+  "source": "inferred",
+  "verify": true,
+  "note": "несортированные данные — результат двоичного поиска"
+ },
+ {
+  "id": "vlookup-33",
+  "fn": "VLOOKUP",
+  "cells": {},
+  "formula": "=VLOOKUP(1,A1:B2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "note": "мало аргументов"
+ },
+ {
+  "id": "vlookup-34",
+  "fn": "VLOOKUP",
+  "cells": {},
+  "formula": "=VLOOKUP(1,A1:B2,1,FALSE,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "note": "много аргументов"
+ },
+ {
+  "id": "vlookup-35",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=VLOOKUP(20,A1:B5,2,\"abc\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "range_lookup — не логическое"
+ },
+ {
+  "id": "vlookup-36",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Cherry\",A1:C5,\"2\",FALSE)",
+  "expect": 30,
+  "source": "inferred",
+  "verify": true,
+  "note": "col_index текстом приводится"
+ },
+ {
+  "id": "vlookup-37",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=VLOOKUP(\"Cherry\",A1:C5,2.9,FALSE)",
+  "expect": 30,
+  "source": "inferred",
+  "verify": true,
+  "note": "col_index усекается до 2"
+ },
+ {
+  "id": "vlookup-38",
+  "fn": "VLOOKUP",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": "a",
+    "A2": "b",
+    "B1": 1,
+    "B2": 2
+   }
+  },
+  "formula": "=VLOOKUP(\"b\",Data!A1:B2,2,FALSE)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "таблица на другом листе"
+ },
+ {
+  "id": "vlookup-39",
+  "fn": "VLOOKUP",
+  "cells": {
+   "A1": true,
+   "A2": false,
+   "B1": "t",
+   "B2": "f"
+  },
+  "formula": "=VLOOKUP(FALSE,A1:B2,2,FALSE)",
+  "expect": "f",
+  "source": "inferred",
+  "verify": true,
+  "note": "логические ключи"
+ },
+ {
+  "id": "hlookup-01",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(30,A1:E2,2,FALSE)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-02",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(30,A1:E3,3,FALSE)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-03",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(35,A1:E2,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-04",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(35,A1:E2,2,TRUE)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-05",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(5,A1:E2,2,TRUE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-06",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(100,A1:E2,2)",
+  "expect": "fifty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-07",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(20,A1:E2,2)",
+  "expect": "twenty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-08",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(20,A1:E3,4,FALSE)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-09",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(20,A1:E3,0,FALSE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-10",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "B1": "Banana",
+   "C1": "Cherry",
+   "D1": "Date",
+   "E1": "Fig",
+   "A2": 10,
+   "B2": 20,
+   "C2": 30,
+   "D2": 40,
+   "E2": 50
+  },
+  "formula": "=HLOOKUP(\"cherry\",A1:E2,2,FALSE)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-11",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "B1": "Banana",
+   "C1": "Cherry",
+   "D1": "Date",
+   "E1": "Fig",
+   "A2": 10,
+   "B2": 20,
+   "C2": 30,
+   "D2": 40,
+   "E2": 50
+  },
+  "formula": "=HLOOKUP(\"Ch*\",A1:E2,2,FALSE)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановка"
+ },
+ {
+  "id": "hlookup-12",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "B1": "Banana",
+   "C1": "Cherry",
+   "D1": "Date",
+   "E1": "Fig",
+   "A2": 10,
+   "B2": 20,
+   "C2": 30,
+   "D2": 40,
+   "E2": 50
+  },
+  "formula": "=HLOOKUP(\"*e\",A1:E2,2,FALSE)",
+  "expect": 10,
+  "source": "docs",
+  "verify": false,
+  "note": "первый подходящий — Apple"
+ },
+ {
+  "id": "hlookup-13",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(\"30\",A1:E2,2,FALSE)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "текст не находит число"
+ },
+ {
+  "id": "hlookup-14",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 2,
+   "D1": 3,
+   "A2": "a",
+   "B2": "b",
+   "C2": "c",
+   "D2": "d"
+  },
+  "formula": "=HLOOKUP(2,A1:D2,2,FALSE)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "дубликаты — первый"
+ },
+ {
+  "id": "hlookup-15",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": "x",
+   "B1": "y",
+   "A2": 1,
+   "B2": "#DIV/0!"
+  },
+  "formula": "=HLOOKUP(\"y\",A1:B2,2,FALSE)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-16",
+  "fn": "HLOOKUP",
+  "cells": {},
+  "formula": "=HLOOKUP(1,A1:B2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-17",
+  "fn": "HLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=HLOOKUP(20,A1:E2,\"x\",FALSE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hlookup-18",
+  "fn": "HLOOKUP",
+  "cells": {},
+  "formula": "=HLOOKUP(2,{1,2,3;\"a\",\"b\",\"c\"},2,FALSE)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "массив-константа"
+ },
+ {
+  "id": "match-01",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(30,A1:A5,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-02",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(35,A1:A5,1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-03",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(35,A1:A5)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "match_type по умолчанию 1"
+ },
+ {
+  "id": "match-04",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(5,A1:A5,1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-05",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(100,A1:A5,1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-06",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(35,A1:A5,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-07",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10
+  },
+  "formula": "=MATCH(35,A1:A5,-1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "наименьшее ≥ искомого"
+ },
+ {
+  "id": "match-08",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10
+  },
+  "formula": "=MATCH(30,A1:A5,-1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-09",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10
+  },
+  "formula": "=MATCH(60,A1:A5,-1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-10",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10
+  },
+  "formula": "=MATCH(5,A1:A5,-1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-11",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=MATCH(\"cherry\",A1:A5,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "match-12",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=MATCH(\"B*\",A1:A5,0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановка *"
+ },
+ {
+  "id": "match-13",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=MATCH(\"?ig\",A1:A5,0)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-14",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=MATCH(\"Grape\",A1:A5,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-15",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "a?b",
+   "A2": "axb"
+  },
+  "formula": "=MATCH(\"a~?b\",A1:A2,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "~? — буквальный ?"
+ },
+ {
+  "id": "match-16",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "a*b",
+   "A2": "a-b"
+  },
+  "formula": "=MATCH(\"a*b\",A1:A2,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-17",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 5,
+   "A2": 6
+  },
+  "formula": "=MATCH(\"5\",A1:A2,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "текст ≠ число"
+ },
+ {
+  "id": "match-18",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "'5",
+   "A2": "'6"
+  },
+  "formula": "=MATCH(5,A1:A2,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-19",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "y"
+  },
+  "formula": "=MATCH(\"y\",A1:A3,0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "первое вхождение"
+ },
+ {
+  "id": "match-20",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 20,
+   "A4": 30
+  },
+  "formula": "=MATCH(20,A1:A4,1)",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "дубликаты при type 1 — последнее"
+ },
+ {
+  "id": "match-21",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=MATCH(30,A1:E1,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "горизонтальный диапазон"
+ },
+ {
+  "id": "match-22",
+  "fn": "MATCH",
+  "cells": {},
+  "formula": "=MATCH(TRUE,{FALSE,TRUE},0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-23",
+  "fn": "MATCH",
+  "cells": {},
+  "formula": "=MATCH(2,{1,2,3},0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-24",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=MATCH(5,A1:C3,0)",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true,
+  "note": "двумерный диапазон не допускается"
+ },
+ {
+  "id": "match-25",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(#N/A,A1:A5,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-26",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=MATCH(E1,A1:A2,0)",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая искомая ячейка"
+ },
+ {
+  "id": "match-27",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(30,A1:A5,2)",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "любое положительное = 1"
+ },
+ {
+  "id": "match-28",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(30,A1:A5,0.5)",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "0.5 усекается до 0 — точный"
+ },
+ {
+  "id": "match-29",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(TRUE,A1:A5,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-30",
+  "fn": "MATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry"
+  },
+  "formula": "=MATCH(\"Blueberry\",A1:A3,1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "приблизительный по тексту"
+ },
+ {
+  "id": "match-31",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 1,
+   "A2": "#DIV/0!",
+   "A3": 3
+  },
+  "formula": "=MATCH(3,A1:A3,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в диапазоне пропускается"
+ },
+ {
+  "id": "match-32",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(30,A1:A5,0,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "match-33",
+  "fn": "MATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=MATCH(30,A1:A5,\"x\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "index-01",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,2,3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-02",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,1,1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-03",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,2,0)",
+  "expect": [
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "column=0 — вся строка"
+ },
+ {
+  "id": "index-04",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,0,2)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "row=0 — весь столбец"
+ },
+ {
+  "id": "index-05",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,0,0)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "оба 0 — весь диапазон"
+ },
+ {
+  "id": "index-06",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,4,1)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-07",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,1,4)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-08",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,-1,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-09",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,1,-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-10",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=INDEX(A1:A5,3)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "одномерный — row_num"
+ },
+ {
+  "id": "index-11",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=INDEX(A1:E1,3)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "одна строка — номер как column"
+ },
+ {
+  "id": "index-12",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=INDEX(A1:E1,1,3)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-13",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=INDEX(A1:E1,3,1)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-14",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=INDEX(A1:A5,6)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-15",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=INDEX(A1:A5,0)",
+  "expect": [
+   [
+    10
+   ],
+   [
+    20
+   ],
+   [
+    30
+   ],
+   [
+    40
+   ],
+   [
+    50
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "0 в одномерном — весь массив"
+ },
+ {
+  "id": "index-16",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,2)",
+  "expect": [
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "только row_num в двумерном — вся строка"
+ },
+ {
+  "id": "index-17",
+  "fn": "INDEX",
+  "cells": {},
+  "formula": "=INDEX({1,2;3,4},2,1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-18",
+  "fn": "INDEX",
+  "cells": {},
+  "formula": "=INDEX({1,2;3,4},2,2)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-19",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,2.9,1)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "дробный номер усекается"
+ },
+ {
+  "id": "index-20",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,\"2\",1)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число приводится"
+ },
+ {
+  "id": "index-21",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,\"x\",1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-22",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "A2": null,
+   "A3": 3
+  },
+  "formula": "=INDEX(A1:A3,2)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "index-23",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A",
+   "A3": 3
+  },
+  "formula": "=INDEX(A1:A3,2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-24",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,#N/A,1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-25",
+  "fn": "INDEX",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=INDEX(B1:B5,MATCH(\"Cherry\",A1:A5,0))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "INDEX+MATCH"
+ },
+ {
+  "id": "index-26",
+  "fn": "INDEX",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=INDEX(B1:B5,MATCH(\"Grape\",A1:A5,0))",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-27",
+  "fn": "INDEX",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=INDEX(A1:C5,MATCH(\"Date\",A1:A5,0),3)",
+  "expect": "d",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-28",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(INDEX(A1:C3,0,2))",
+  "expect": 15,
+  "source": "docs",
+  "verify": false,
+  "note": "сумма столбца"
+ },
+ {
+  "id": "index-29",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(INDEX(A1:C3,2,0))",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-30",
+  "fn": "INDEX",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=INDEX(A1:C3,,2)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой аргумент row_num = 0"
+ },
+ {
+  "id": "index-31",
+  "fn": "INDEX",
+  "cells": {},
+  "formula": "=INDEX(A1:A3)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-32",
+  "fn": "INDEX",
+  "cells": {},
+  "formula": "=INDEX(A1:A3,1,1,1,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "index-33",
+  "fn": "INDEX",
+  "cells": {},
+  "formula": "=INDEX({10,20,30},2)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "note": "одномерная константа"
+ },
+ {
+  "id": "index-34",
+  "fn": "INDEX",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 1,
+    "B1": 2,
+    "A2": 3,
+    "B2": 4
+   }
+  },
+  "formula": "=INDEX(Data!A1:B2,2,2)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-01",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Cherry\",A1:A5,B1:B5)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-02",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"cherry\",A1:A5,B1:B5)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "xlookup-03",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Grape\",A1:A5,B1:B5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-04",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Grape\",A1:A5,B1:B5,\"none\")",
+  "expect": "none",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-05",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Grape\",A1:A5,B1:B5,\"\")",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая строка как if_not_found"
+ },
+ {
+  "id": "xlookup-06",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Grape\",A1:A5,B1:B5,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-07",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,B1:B5,\"none\")",
+  "expect": 50,
+  "source": "docs",
+  "verify": false,
+  "note": "найдено — if_not_found не используется"
+ },
+ {
+  "id": "xlookup-08",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Ch*\",A1:A5,B1:B5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "по умолчанию подстановок нет"
+ },
+ {
+  "id": "xlookup-09",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Ch*\",A1:A5,B1:B5,\"x\",2)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "match_mode 2 — подстановки"
+ },
+ {
+  "id": "xlookup-10",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"?ate\",A1:A5,B1:B5,\"x\",2)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-11",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "axb",
+   "A2": "a*b",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=XLOOKUP(\"a~*b\",A1:A2,B1:B2,\"x\",2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "~* при подстановках"
+ },
+ {
+  "id": "xlookup-12",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "axb",
+   "A2": "a*b",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=XLOOKUP(\"a*b\",A1:A2,B1:B2,\"x\",2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-13",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",-1)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false,
+  "note": "точное или следующее меньшее"
+ },
+ {
+  "id": "xlookup-14",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(30,A1:A5,B1:B5,\"x\",-1)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-15",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(5,A1:A5,B1:B5,\"x\",-1)",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-16",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(100,A1:A5,B1:B5,\"x\",-1)",
+  "expect": "fifty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-17",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",1)",
+  "expect": "forty",
+  "source": "docs",
+  "verify": false,
+  "note": "точное или следующее большее"
+ },
+ {
+  "id": "xlookup-18",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(40,A1:A5,B1:B5,\"x\",1)",
+  "expect": "forty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-19",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(60,A1:A5,B1:B5,\"x\",1)",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-20",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(5,A1:A5,B1:B5,\"x\",1)",
+  "expect": "ten",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-21",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 50,
+   "A2": 10,
+   "A3": 40,
+   "A4": 20,
+   "A5": 30,
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": 4,
+   "B5": 5
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",-1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "несортированные: линейный поиск, меньшее 30"
+ },
+ {
+  "id": "xlookup-22",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 50,
+   "A2": 10,
+   "A3": 40,
+   "A4": 20,
+   "A5": 30,
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": 4,
+   "B5": 5
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-23",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "B1": "a",
+   "B2": "b",
+   "B3": "c",
+   "B4": "d"
+  },
+  "formula": "=XLOOKUP(2,A1:A4,B1:B4)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "search_mode 1 — первый"
+ },
+ {
+  "id": "xlookup-24",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "B1": "a",
+   "B2": "b",
+   "B3": "c",
+   "B4": "d"
+  },
+  "formula": "=XLOOKUP(2,A1:A4,B1:B4,\"x\",0,-1)",
+  "expect": "c",
+  "source": "docs",
+  "verify": false,
+  "note": "search_mode -1 — последний"
+ },
+ {
+  "id": "xlookup-25",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "B1": "a",
+   "B2": "b",
+   "B3": "c",
+   "B4": "d"
+  },
+  "formula": "=XLOOKUP(2,A1:A4,B1:B4,\"x\",-1,1)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "точное совпадение — первое"
+ },
+ {
+  "id": "xlookup-26",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(30,A1:A5,B1:B5,\"x\",0,2)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false,
+  "note": "двоичный по возрастанию"
+ },
+ {
+  "id": "xlookup-27",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",-1,2)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-28",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",1,2)",
+  "expect": "forty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-29",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10,
+   "B1": "fifty",
+   "B2": "forty",
+   "B3": "thirty",
+   "B4": "twenty",
+   "B5": "ten"
+  },
+  "formula": "=XLOOKUP(30,A1:A5,B1:B5,\"x\",0,-2)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false,
+  "note": "двоичный по убыванию"
+ },
+ {
+  "id": "xlookup-30",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10,
+   "B1": "fifty",
+   "B2": "forty",
+   "B3": "thirty",
+   "B4": "twenty",
+   "B5": "ten"
+  },
+  "formula": "=XLOOKUP(35,A1:A5,B1:B5,\"x\",1,-2)",
+  "expect": "forty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-31",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10,
+   "B1": "fifty",
+   "B2": "forty",
+   "B3": "thirty",
+   "B4": "twenty",
+   "B5": "ten"
+  },
+  "formula": "=XLOOKUP(99,A1:A5,B1:B5,\"x\",0,-2)",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-32",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Cherry\",A1:A5,B1:C5)",
+  "expect": [
+   [
+    30,
+    "c"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "возврат нескольких столбцов"
+ },
+ {
+  "id": "xlookup-33",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,A1:C5)",
+  "expect": [
+   [
+    "Fig",
+    50,
+    "e"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "вся строка таблицы"
+ },
+ {
+  "id": "xlookup-34",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=XLOOKUP(30,A1:E1,A2:E3)",
+  "expect": [
+   [
+    "thirty"
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "горизонтальный поиск, возврат столбца"
+ },
+ {
+  "id": "xlookup-35",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=XLOOKUP(30,A1:E1,A2:E2)",
+  "expect": "thirty",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-36",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Grape\",A1:A5,B1:C5,\"n/a\")",
+  "expect": "n/a",
+  "source": "inferred",
+  "verify": true,
+  "note": "if_not_found при многостолбцовом возврате"
+ },
+ {
+  "id": "xlookup-37",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(10,A1:A5,B1:B4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "xlookup-38",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:C5,B1:B5)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "двумерный lookup_array"
+ },
+ {
+  "id": "xlookup-39",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,B1:B5,\"x\",3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "недопустимый match_mode"
+ },
+ {
+  "id": "xlookup-40",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,B1:B5,\"x\",0,3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "недопустимый search_mode"
+ },
+ {
+  "id": "xlookup-41",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,B1:B5,\"x\",0,0)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "search_mode 0 недопустим"
+ },
+ {
+  "id": "xlookup-42",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(#N/A,A1:A5,B1:B5,\"x\")",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true,
+  "note": "ошибка искомого пробрасывается"
+ },
+ {
+  "id": "xlookup-43",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(\"20\",A1:A5,B1:B5,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false,
+  "note": "текст ≠ число"
+ },
+ {
+  "id": "xlookup-44",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "'10",
+   "A2": "'20",
+   "B1": "p",
+   "B2": "q"
+  },
+  "formula": "=XLOOKUP(20,A1:A2,B1:B2,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-45",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": "p",
+   "B2": null
+  },
+  "formula": "=XLOOKUP(2,A1:A2,B1:B2)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка результата → 0"
+ },
+ {
+  "id": "xlookup-46",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": "p",
+   "B2": "#DIV/0!"
+  },
+  "formula": "=XLOOKUP(2,A1:A2,B1:B2)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-47",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP(E1,A1:A5,B1:B5,\"nf\")",
+  "expect": "nf",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустое искомое"
+ },
+ {
+  "id": "xlookup-48",
+  "fn": "XLOOKUP",
+  "cells": {},
+  "formula": "=XLOOKUP(TRUE,{FALSE,TRUE},{1,2})",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-49",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XLOOKUP({10,30},A1:A5,B1:B5)",
+  "expect": [
+   [
+    "ten",
+    "thirty"
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "массив искомых значений"
+ },
+ {
+  "id": "xlookup-50",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=XLOOKUP(\"Blueberry\",A1:A3,B1:B3,\"x\",-1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "текст: следующее меньшее"
+ },
+ {
+  "id": "xlookup-51",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=XLOOKUP(\"Blueberry\",A1:A3,B1:B3,\"x\",1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "текст: следующее большее"
+ },
+ {
+  "id": "xlookup-52",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-53",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Fig\",A1:A5,B1:B5,\"x\",0,1,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-54",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(\"Date\",A1:A5,B1:B5,\"x\",0,-1)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-55",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XLOOKUP(XLOOKUP(\"Fig\",A1:A5,C1:C5),C1:C5,B1:B5)",
+  "expect": 50,
+  "source": "docs",
+  "verify": false,
+  "note": "вложенный"
+ },
+ {
+  "id": "xlookup-56",
+  "fn": "XLOOKUP",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": "a",
+    "A2": "b",
+    "B1": 1,
+    "B2": 2
+   }
+  },
+  "formula": "=XLOOKUP(\"b\",Data!A1:A2,Data!B1:B2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xlookup-57",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=SUM(XLOOKUP(\"Cherry\",A1:A5,B1:C5))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "текст в SUM пропускается"
+ },
+ {
+  "id": "xlookup-58",
+  "fn": "XLOOKUP",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": "p",
+   "B2": "q"
+  },
+  "formula": "=XLOOKUP(1.5,A1:A2,B1:B2,\"x\",-1)",
+  "expect": "p",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-01",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(30,A1:A5)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-02",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(35,A1:A5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-03",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(35,A1:A5,-1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-04",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(35,A1:A5,1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-05",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(5,A1:A5,-1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-06",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(60,A1:A5,1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-07",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XMATCH(\"b*\",A1:A5,2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановки"
+ },
+ {
+  "id": "xmatch-08",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XMATCH(\"b*\",A1:A5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "без match_mode подстановок нет"
+ },
+ {
+  "id": "xmatch-09",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": "Apple",
+   "A2": "Banana",
+   "A3": "Cherry",
+   "A4": "Date",
+   "A5": "Fig",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "C1": "a",
+   "C2": "b",
+   "C3": "c",
+   "C4": "d",
+   "C5": "e"
+  },
+  "formula": "=XMATCH(\"cherry\",A1:A5)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-10",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3
+  },
+  "formula": "=XMATCH(2,A1:A4)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-11",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3
+  },
+  "formula": "=XMATCH(2,A1:A4,0,-1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "с конца"
+ },
+ {
+  "id": "xmatch-12",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(30,A1:A5,0,2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "двоичный по возрастанию"
+ },
+ {
+  "id": "xmatch-13",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 50,
+   "A2": 40,
+   "A3": 30,
+   "A4": 20,
+   "A5": 10
+  },
+  "formula": "=XMATCH(30,A1:A5,0,-2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "двоичный по убыванию"
+ },
+ {
+  "id": "xmatch-14",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "B1": 20,
+   "C1": 30,
+   "D1": 40,
+   "E1": 50,
+   "A2": "ten",
+   "B2": "twenty",
+   "C2": "thirty",
+   "D2": "forty",
+   "E2": "fifty",
+   "A3": 1,
+   "B3": 2,
+   "C3": 3,
+   "D3": 4,
+   "E3": 5
+  },
+  "formula": "=XMATCH(40,A1:E1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "горизонтальный"
+ },
+ {
+  "id": "xmatch-15",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=XMATCH(5,A1:C3)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "двумерный диапазон"
+ },
+ {
+  "id": "xmatch-16",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(30,A1:A5,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-17",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(30,A1:A5,0,7)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-18",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(\"30\",A1:A5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "текст ≠ число"
+ },
+ {
+  "id": "xmatch-19",
+  "fn": "XMATCH",
+  "cells": {},
+  "formula": "=XMATCH(TRUE,{FALSE,TRUE})",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-20",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH({10,30},A1:A5)",
+  "expect": [
+   [
+    1,
+    3
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "массив искомых"
+ },
+ {
+  "id": "xmatch-21",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(#N/A,A1:A5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "xmatch-22",
+  "fn": "XMATCH",
+  "cells": {
+   "A1": 10,
+   "A2": 20,
+   "A3": 30,
+   "A4": 40,
+   "A5": 50,
+   "B1": "ten",
+   "B2": "twenty",
+   "B3": "thirty",
+   "B4": "forty",
+   "B5": "fifty"
+  },
+  "formula": "=XMATCH(30)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-01",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(2,\"a\",\"b\",\"c\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-02",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(1,\"a\",\"b\",\"c\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-03",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(3,\"a\",\"b\",\"c\")",
+  "expect": "c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-04",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(0,\"a\",\"b\",\"c\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-05",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(4,\"a\",\"b\",\"c\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-06",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(-1,\"a\",\"b\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-07",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(2.9,\"a\",\"b\",\"c\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "усечение"
+ },
+ {
+  "id": "choose-08",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(\"2\",\"a\",\"b\",\"c\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false,
+  "note": "текст-число"
+ },
+ {
+  "id": "choose-09",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(\"x\",\"a\",\"b\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-10",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(TRUE,\"a\",\"b\")",
+  "expect": "a",
+  "source": "inferred",
+  "verify": true,
+  "note": "TRUE → 1"
+ },
+ {
+  "id": "choose-11",
+  "fn": "CHOOSE",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 10,
+   "B2": 20
+  },
+  "formula": "=SUM(CHOOSE(2,A1:A2,B1:B2))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "диапазон как значение"
+ },
+ {
+  "id": "choose-12",
+  "fn": "CHOOSE",
+  "cells": {
+   "A1": 5,
+   "A2": 7
+  },
+  "formula": "=CHOOSE(2,A1,A2)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "note": "ссылки"
+ },
+ {
+  "id": "choose-13",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(1,\"a\",1/0)",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-14",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(2,1/0,5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-15",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(2,\"a\",1/0)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-16",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(#N/A,\"a\",\"b\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-17",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE({1,2},\"a\",\"b\")",
+  "expect": [
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "массив индексов"
+ },
+ {
+  "id": "choose-18",
+  "fn": "CHOOSE",
+  "cells": {},
+  "formula": "=CHOOSE(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choose-19",
+  "fn": "CHOOSE",
+  "cells": {
+   "A1": null
+  },
+  "formula": "=CHOOSE(1,A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "choose-20",
+  "fn": "CHOOSE",
+  "cells": {
+   "A1": 3
+  },
+  "formula": "=CHOOSE(A1,\"x\",\"y\",\"z\")",
+  "expect": "z",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-01",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(A5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-02",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(C3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-03",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(Z100)",
+  "expect": 100,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-04",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(A1048576)",
+  "expect": 1048576,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-05",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(A5:A7)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "диапазон — вертикальный массив (365)"
+ },
+ {
+  "id": "row-06",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=SUM(ROW(A5:A7))",
+  "expect": 18,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-07",
+  "fn": "ROW",
+  "cells": {
+   "B7": "=ROW()"
+  },
+  "formula": "=B7",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "note": "ROW() — строка ячейки формулы"
+ },
+ {
+  "id": "row-08",
+  "fn": "ROW",
+  "cells": {
+   "D12": "=ROW()+1"
+  },
+  "formula": "=D12",
+  "expect": 13,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-09",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(A1:A3)*10",
+  "expect": [
+   [
+    10
+   ],
+   [
+    20
+   ],
+   [
+    30
+   ]
+  ],
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "row-10",
+  "fn": "ROW",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 1
+   }
+  },
+  "formula": "=ROW(Data!B4)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "row-11",
+  "fn": "ROW",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=ROW(INDEX(A1:A3,3))",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "INDEX возвращает ссылку"
+ },
+ {
+  "id": "row-12",
+  "fn": "ROW",
+  "cells": {},
+  "formula": "=ROW(A1,A2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-01",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(C1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-02",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(A1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-03",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(Z9)",
+  "expect": 26,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-04",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(AA1)",
+  "expect": 27,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-05",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(XFD1)",
+  "expect": 16384,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-06",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=COLUMN(B2:D2)",
+  "expect": [
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "диапазон — горизонтальный массив (365)"
+ },
+ {
+  "id": "column-07",
+  "fn": "COLUMN",
+  "cells": {},
+  "formula": "=SUM(COLUMN(B2:D2))",
+  "expect": 9,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-08",
+  "fn": "COLUMN",
+  "cells": {
+   "D1": "=COLUMN()"
+  },
+  "formula": "=D1",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "COLUMN() — столбец ячейки формулы"
+ },
+ {
+  "id": "column-09",
+  "fn": "COLUMN",
+  "cells": {
+   "AB3": "=COLUMN()*2"
+  },
+  "formula": "=AB3",
+  "expect": 56,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "column-10",
+  "fn": "COLUMN",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 1
+   }
+  },
+  "formula": "=COLUMN(Data!E2)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-01",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS(A1:C5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-02",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS(A1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-03",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS(B2:B10)",
+  "expect": 9,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-04",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS({1,2;3,4;5,6})",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-05",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS({1,2,3})",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-06",
+  "fn": "ROWS",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 1
+   }
+  },
+  "formula": "=ROWS(Data!A1:A4)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-07",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS(A1:A3)+COLUMNS(A1:C1)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rows-08",
+  "fn": "ROWS",
+  "cells": {},
+  "formula": "=ROWS()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-01",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS(A1:C5)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-02",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS(A1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-03",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS(B2:AA2)",
+  "expect": 26,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-04",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS({1,2,3;4,5,6})",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-05",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS({1;2;3})",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "columns-06",
+  "fn": "COLUMNS",
+  "cells": {},
+  "formula": "=COLUMNS(A1:B2,A1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "indirect-01",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5,
+   "A2": 7
+  },
+  "formula": "=INDIRECT(\"A2\")",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-02",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5,
+   "A2": 7
+  },
+  "formula": "=INDIRECT(\"A\"&2)",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-03",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5,
+   "A2": 7,
+   "A3": 9
+  },
+  "formula": "=SUM(INDIRECT(\"A1:A3\"))",
+  "expect": 21,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-04",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5,
+   "B1": "A1"
+  },
+  "formula": "=INDIRECT(B1)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-05",
+  "fn": "INDIRECT",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "B2": 8
+   }
+  },
+  "formula": "=INDIRECT(\"Data!B2\")",
+  "expect": 8,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-06",
+  "fn": "INDIRECT",
+  "cells": {},
+  "sheets": {
+   "My Sheet": {
+    "A1": 3
+   }
+  },
+  "formula": "=INDIRECT(\"'My Sheet'!A1\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-07",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=INDIRECT(\"bad ref!\")",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-08",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=INDIRECT(\"\")",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-09",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5,
+   "B1": 6,
+   "A2": 7,
+   "B2": 8
+  },
+  "formula": "=INDIRECT(\"R2C2\",FALSE)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-10",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=INDIRECT(\"A1\",TRUE)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-11",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=INDIRECT(#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "indirect-12",
+  "fn": "INDIRECT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=INDIRECT(1)",
+  "expect": "#REF!",
+  "source": "inferred",
+  "verify": true,
+  "optional": true,
+  "note": "число — не адрес"
+ },
+ {
+  "id": "offset-01",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,2,1)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-02",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,1,0)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-03",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(B2,-1,-1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-04",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(OFFSET(A1,0,0,3,1))",
+  "expect": 12,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-05",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(OFFSET(A1,1,1,2,2))",
+  "expect": 28,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-06",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(OFFSET(A1:B2,1,1))",
+  "expect": 28,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-07",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,-1,0)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-08",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,0,-1)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-09",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,0,0,0,1)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-10",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,0,0,1,0)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-11",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,0,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-12",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(C3,-2,-2,2,2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "optional": true,
+  "note": "массив из ссылки"
+ },
+ {
+  "id": "offset-13",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,\"x\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "offset-14",
+  "fn": "OFFSET",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "formula": "=OFFSET(A1,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-01",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3)",
+  "expect": "$C$2",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-02",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,1)",
+  "expect": "$C$2",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-03",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,2)",
+  "expect": "C$2",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-04",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,3)",
+  "expect": "$C2",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-05",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,4)",
+  "expect": "C2",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-06",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,1,FALSE)",
+  "expect": "R2C3",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-07",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(2,3,4,FALSE)",
+  "expect": "R[2]C[3]",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-08",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,1,1,TRUE,\"Sheet2\")",
+  "expect": "Sheet2!$A$1",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-09",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,1,4,TRUE,\"My Sheet\")",
+  "expect": "'My Sheet'!A1",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-10",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,27)",
+  "expect": "$AA$1",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-11",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1048576,16384)",
+  "expect": "$XFD$1048576",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-12",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(0,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-13",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,16385)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-14",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,1,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-15",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1,1,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-16",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ },
+ {
+  "id": "address-17",
+  "fn": "ADDRESS",
+  "cells": {},
+  "formula": "=ADDRESS(ROW(B7),COLUMN(B7))",
+  "expect": "$B$7",
+  "source": "docs",
+  "verify": false,
+  "optional": true
+ }
+]

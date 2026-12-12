@@ -1,0 +1,69 @@
+/* Карта окна Excel — стили (этап 18, designer). Только токены темы из app.css. */
+.xm-svg { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-elev); }
+.xm-svg text { font-family: var(--font); fill: var(--text); user-select: none; }
+.xm-t2 { fill: var(--text-2) !important; }
+.xm-bold { font-weight: 600; }
+.xm-ital { font-style: italic; font-weight: 600; }
+.xm-mono { font-family: var(--mono) !important; }
+.xm-acc { fill: var(--accent-text-strong) !important; }
+
+.xm-win { fill: var(--bg-elev); }
+.xm-bar { fill: var(--bg-sidebar); }
+.xm-ribbon { fill: var(--bg-code); }
+.xm-line { stroke: var(--border-strong); stroke-width: 1; }
+.xm-group { fill: var(--bg-elev); stroke: var(--border); stroke-width: 1; }
+.xm-icon { fill: var(--bg-active); stroke: var(--border-strong); stroke-width: 1; }
+.xm-field { fill: var(--bg-elev); stroke: var(--border-strong); stroke-width: 1; }
+.xm-chev { fill: none; stroke: var(--text-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.xm-ico { stroke: var(--text-2); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.xm-ico-o { stroke: var(--text-2); stroke-width: 1.4; fill: none; }
+.xm-toggle { fill: var(--bg-active); stroke: var(--border-strong); }
+.xm-knob { fill: var(--text-3); }
+.xm-knob-solid { fill: var(--accent); }
+.xm-dot { stroke: var(--border-strong); stroke-width: 1; }
+.xm-dot-r { fill: var(--err); opacity: .75; }
+.xm-dot-y { fill: var(--t-id); opacity: .75; }
+.xm-dot-g { fill: var(--ok); opacity: .75; }
+.xm-tab-active { fill: var(--bg-code); stroke: var(--border-strong); stroke-width: 1; }
+.xm-tab-bar { fill: var(--accent); }
+.xm-sheet-active { fill: var(--bg-elev); stroke: var(--border-strong); stroke-width: 1; }
+.xm-dash { fill: none; stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.xm-pane { fill: var(--bg-code); }
+.xm-view { fill: var(--bg-active); stroke: var(--border-strong); }
+.xm-view-on { fill: var(--accent-soft); stroke: var(--accent); }
+
+/* сетка листа */
+.xm-cells { fill: var(--bg-elev); }
+.xm-gl { stroke: var(--grid-line); stroke-width: 1; }
+.xm-head { fill: var(--grid-head-bg); stroke: var(--grid-line); stroke-width: 1; }
+.xm-head-hl { fill: var(--grid-head-hl); }
+.xm-svg text.xm-hd { fill: var(--grid-head-text); }
+.xm-svg text.xm-hh { fill: var(--grid-head-hl-text); font-weight: 600; }
+.xm-tri { fill: var(--text-3); }
+.xm-active { fill: none; stroke: var(--cell-active); stroke-width: 2.5; }
+.xm-fh { fill: var(--cell-active); stroke: var(--bg-elev); stroke-width: 1; }
+
+/* области */
+.xm-hit { fill: transparent; stroke: none; }
+.xm-region > :not(.xm-hit) { pointer-events: none; }
+.xm-region { outline: none; }
+.xm-interactive .xm-region { cursor: pointer; }
+.xm-interactive .xm-region:hover > .xm-hit { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.xm-interactive .xm-region:focus-visible > .xm-hit { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.xm-interactive .xm-region.xm-hl > .xm-hit { fill: var(--accent-soft); }
+.xm-region.xm-hl > .xm-hit { fill: var(--accent-soft); }
+
+/* подсветка и выноска */
+.xm-callout { pointer-events: none; }
+.xm-hl-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; animation: xm-pulse 1.8s ease-in-out infinite; }
+.xm-arrow { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+.xm-arrowhead { fill: var(--accent); }
+.xm-pill { fill: var(--accent); }
+.xm-svg text.xm-pill-t { fill: var(--accent-text); font-weight: 600; }
+@keyframes xm-pulse {
+  0%, 100% { stroke-opacity: 1; fill-opacity: 1; }
+  50% { stroke-opacity: .45; fill-opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-hl-box { animation: none; }
+}

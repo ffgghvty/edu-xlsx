@@ -1,0 +1,8 @@
+node_modules/
+tests/screens/
+.DS_Store
+.claude/settings.local.json
+exel_leraning_program/
+build/
+~$*
+tests/.pw-path

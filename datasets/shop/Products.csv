@@ -1,0 +1,21 @@
+ProductID,Name,Category,Price,Stock
+P01,Green Tea,Tea,4.5,120
+P02,Black Tea,Tea,3.9,0
+P03,Earl Grey,Tea,5.2,45
+P04,Jasmine Tea,Tea,6.1,80
+P05,Herbal Mix,Tea,4.8,
+P06,Espresso Beans,Coffee,12.5,15
+P07,Ground Coffee,Coffee,9.9,0
+P08,Instant Coffee,Coffee,7.3,60
+P09,Decaf Coffee,Coffee,10.4,33
+P10,Cold Brew,Coffee,8.6,
+P11,Dark Chocolate,Sweets,3.2,200
+P12,Milk Chocolate,Sweets,2.9,90
+P13,Caramel Candy,Sweets,1.8,0
+P14,Marshmallow,Sweets,2.4,150
+P15,Biscuits,Sweets,2.1,75
+P16,Whole Milk,Dairy,1.4,40
+P17,Yogurt,Dairy,1.1,0
+P18,Cheddar,Dairy,6.7,28
+P19,Butter,Dairy,3.5,55
+P20,Cream,Dairy,2.6,18

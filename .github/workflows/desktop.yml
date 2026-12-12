@@ -1,0 +1,69 @@
+# Сборка установщиков edu.xlsx на Tauri 2 (этап 25): Windows (.exe NSIS, .msi) и Linux (.AppImage, .deb).
+# Mac собирается своей оболочкой (build.sh), здесь его нет. Запуск: вкладка Actions → «Desktop (Tauri)» → Run workflow,
+# или тег v* (git tag v0.1.0 && git push --tags). Готовые файлы — в Artifacts внизу страницы запуска.
+# Репозиторий приватный: минуты Actions ограничены (Windows ×2), поэтому сборка не запускается на каждый push.
+name: Desktop (Tauri)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            bundles: nsis,msi
+            artifact: edu-xlsx-windows
+          - os: ubuntu-22.04
+            bundles: appimage,deb
+            artifact: edu-xlsx-linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Библиотеки Linux для WebKitGTK
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Проверки приложения (без браузера)
+        if: runner.os == 'Linux'
+        run: bash tests/run-all.sh --fast
+
+      - name: Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+
+      - name: Сборка
+        working-directory: desktop/src-tauri
+        shell: bash  # в PowerShell «nsis,msi» разбивается на два аргумента
+        run: tauri build --bundles "${{ matrix.bundles }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          if-no-files-found: error
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+            desktop/src-tauri/target/release/bundle/msi/*.msi
+            desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+            desktop/src-tauri/target/release/bundle/deb/*.deb

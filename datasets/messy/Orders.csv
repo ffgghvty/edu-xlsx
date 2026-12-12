@@ -1,0 +1,121 @@
+OrderID,OrderDate,Customer,City,Product,Qty,Price,Status
+2001,2025-01-01,Kozlov Nina,Kazan,Notebook,11,4.5,Shipped
+2002,2025-01-03,Sidorov Olga,Samara,Notebook,8,4.5,Shipped
+2003,2025-01-04,Popov Nina,Kazan,Marker,2,1.9,Shipped
+2004,2025-01-04,Sokolov Dmitry,Perm,Folder,12,2.8,Shipped
+2005,2025-01-05,Smirnov Dmitry,kazan,Tape,2,2.2,Shipped
+2003,2025-01-04,Popov Nina,Kazan,Marker,2,1.9,Shipped
+2006,2025-01-14,Sokolov Nina,Perm,Tape,2,2.2,Closed
+2007,2025-01-17,Sokolov Nina,Moscow,Notebook,6,4.5,Paid
+2008,2025-01-20,Volkov Anna,samara,Folder,6,2.8,Closed
+2009,2025-01-21,Kozlov Olga,Samara,Tape,11,2.2,Paid
+2007,2025-01-17,Sokolov Nina,Moscow,Notebook,6,4.5,Paid
+2010,2025-01-22,Sidorov Ivan,Kazan,Marker,5,1.9,Paid
+2011,2025-01-23,Volkov Nina,Moscow,Stapler,3,7.5,Closed
+2012,2025-01-25,Petrov Ivan,Perm,Notebook,2,4.5,Closed
+2013,2025-01-26,Sokolov Dmitry,Omsk,Stapler,1,7.5,New
+2014,2025-01-28,Kuznetsov Maria,Omsk,Tape,10,2.2,New
+2015,2025-01-30,Kozlov Ivan,Perm,Marker,1,1.9,Shipped
+2016,2025-02-01,Sokolov Anna,Moscow,Folder,4,2.8,Paid
+2017,2025-02-01,Volkov Sergey,Moscow,Tape,1,2.2,Shipped
+2018,2025-02-02,Lebedev Maria,samara,Folder,5,2.8,Closed
+2019,2025-02-02,Sidorov Nina,SAMARA,Folder,1,2.8,Paid
+2020,2025-02-04,Petrov Ivan,OMSK,Folder,9,2.8,New
+2021,2025-02-05,Sokolov Petr ,Perm,Pen,11,1.2,Paid
+2022,2025-02-06,Smirnov Dmitry,Omsk,Pen,8,1.2,Paid
+2023,2025-02-07,Smirnov Sergey,Omsk,Stapler,4,7.5,New
+2024,2025-02-09,,Omsk,Notebook,4,4.5,New
+2025,2025-02-10,Volkov Alex,Moscow,Notebook,9,4.5,Closed
+2026,2025-02-16,Sokolov Sergey,Perm,Folder,8,2.8,Paid
+2027,2025-02-16,Popov Dmitry,Samara,Pen,10,1.2,New
+2028,2025-02-19,Popov Dmitry,Kazan,Tape,3,2.2,New
+2029,2025-02-21,Kuznetsov Alex,Perm,Tape,8,2.2,Closed
+2030,2025-02-25,Sokolov Elena,Samara,Pen,12,1.2,Paid
+2031,2025-03-02,Popov Olga,Samara, Marker,1,1.9,Shipped
+2032,2025-03-03,Lebedev Dmitry,Kazan,Notebook,4,4.5,New
+2033,2025-03-08,Petrov Maria,Omsk,Pen,3,1.2,Closed
+2034,2025-03-08,Petrov Dmitry,Perm,Stapler,11,7.5,New
+2028,2025-02-19,Popov Dmitry,Kazan,Tape,3,2.2,New
+2035,2025-03-08,Ivanov Dmitry,Moscow,Tape,3,2.2,Paid
+2036,2025-03-10,Smirnov Petr,KAZAN,Pen,10,1.2,Shipped
+2037,2025-03-12,Popov Nina,Perm,Pen,12,1.2,Paid
+2038,2025-03-17,Kozlov Alex,Perm, Folder,6,2.8,Closed
+2039,2025-03-18,Popov Dmitry,Moscow,Marker,11,,Closed
+2040,2025-03-18,Sidorov Petr,Moscow,Folder,12,2.8,Paid
+2041,2025-03-19,Sidorov Ivan,Samara,Pen,5,1.2,Shipped
+2042,2025-03-20,Petrov Sergey ,Omsk,Pen,4,1.2,Shipped
+2041,2025-03-19,Sidorov Ivan,Samara,Pen,5,1.2,Shipped
+2043,2025-03-22,Volkov Maria,Perm,Tape,12,2.2,
+2037,2025-03-12,Popov Nina,Perm,Pen,12,1.2,Paid
+2044,2025-03-23,Kozlov Elena,Perm,Folder,7,2.8,New
+2045,2025-03-26,Kuznetsov Dmitry,Samara,Notebook,4,4.5,Shipped
+2046,2025-03-26,Volkov Dmitry,Samara,Marker,12,1.9,Shipped
+2047,2025-03-28,Petrov Alex,Perm,Tape,4,2.2,Shipped
+2046,2025-03-26,Volkov Dmitry,Samara,Marker,12,1.9,Shipped
+2048,2025-03-29,Ivanov Ivan,Perm,Marker,1,1.9,Paid
+2049,2025-03-29,Sidorov Ivan,Perm,Tape,7,2.2,New
+2050,2025-03-31,Ivanov Alex,Omsk,Folder,7,2.8,Paid
+2051,2025-03-31,Smirnov Dmitry,Omsk,Tape,12,2.2,Shipped
+2052,2025-04-01,Volkov Anna,Moscow,Stapler,6,7.5,Shipped
+2049,2025-03-29,Sidorov Ivan,Perm,Tape,7,2.2,New
+2053,2025-04-02,Sokolov Sergey,Perm,Pen,5,1.2,Shipped
+2054,2025-04-04,Ivanov Olga,Moscow,Marker,7,1.9,New
+2055,2025-04-05,Popov Sergey,Moscow,Marker,4,1.9,New
+2056,2025-04-10,Kozlov Dmitry,Moscow,Pen,12,1.2,Paid
+2057,2025-04-12,Lebedev Anna,perm,Stapler,3,7.5,Closed
+2058,2025-04-12,Kuznetsov Olga,Samara, Folder,10,2.8,Paid
+2059,2025-04-13,Sidorov Anna,Kazan,Pen,1,1.2,Shipped
+2060,2025-04-14,Petrov  Alex,Kazan,Tape,12,2.2,Shipped
+2061,2025-04-20,Sokolov Elena,SAMARA,Pen,6,1.2,Closed
+2062,2025-04-21,Sidorov Sergey,Perm,Stapler,4,7.5,Shipped
+2056,2025-04-10,Kozlov Dmitry,Moscow,Pen,12,1.2,Paid
+2063,2025-04-21,Sokolov Nina,,Folder,12,2.8,Paid
+2064,2025-04-24,Volkov Dmitry,Kazan,Stapler,8,7.5,Shipped
+2065,2025-04-25,Lebedev Olga,Omsk,Marker,4,1.9,Shipped
+2066,2025-04-26,Popov Nina,Samara,Marker,9,1.9,Closed
+2067,2025-04-30,Sokolov Alex,Kazan,Stapler,4,7.5,New
+2068,2025-05-01,Kozlov Ivan,Omsk,Stapler,5,7.5,Paid
+2069,2025-05-03,Lebedev  Ivan,Kazan,Pen,3,1.2,Closed
+2062,2025-04-21,Sidorov Sergey,Perm,Stapler,4,7.5,Shipped
+2070,2025-05-04,Smirnov Petr,Omsk,Notebook,8,4.5,Closed
+2071,2025-05-04,Volkov Petr,Perm,Pen,1,1.2,Shipped
+2072,2025-05-06,Lebedev Elena,Kazan,Stapler,4,7.5,New
+2073,2025-05-07,Kozlov Anna,Omsk,Notebook,4,4.5,Paid
+2074,2025-05-14,Kuznetsov Dmitry,Samara,Stapler,9,7.5,New
+2075,2025-05-15,Sidorov Dmitry,Samara,Notebook,12,4.5,Shipped
+2076,2025-05-16,Kozlov Alex,Samara,Stapler,10,7.5,New
+2077,2025-05-16,Volkov Olga,Kazan,Notebook,6,4.5,Shipped
+2078,2025-05-17,Petrov Anna ,Omsk,Notebook,11,4.5,New
+2079,2025-05-18,Sidorov Ivan,Moscow,Stapler,11,7.5,Paid
+2080,2025-05-20,Sidorov Nina,Moscow,Folder,12,2.8,New
+2079,2025-05-18,Sidorov Ivan,Moscow,Stapler,11,7.5,Paid
+2073,2025-05-07,Kozlov Anna,Omsk,Notebook,4,4.5,Paid
+2081,2025-05-20,Sokolov Alex,Omsk,Folder,4,2.8,New
+2082,2025-05-21,Popov Anna,Samara,Marker,1,1.9,Shipped
+2083,2025-05-21,Ivanov Dmitry,MOSCOW,Stapler,8,7.5,New
+2084,2025-05-21,Kozlov Maria,Moscow,Marker,11,1.9,New
+2085,2025-05-22,Petrov Petr,Moscow,Notebook,10,4.5,Shipped
+2086,2025-05-23,Sidorov Petr,Kazan,Tape,8,2.2,Shipped
+2087,2025-05-25,Sidorov Maria,Moscow,Stapler,11,7.5,New
+2088,2025-05-25,Lebedev Nina,Kazan,Stapler,7,7.5,Paid
+2089,2025-05-26,Smirnov  Olga,Kazan,Pen,9,1.2,Shipped
+2090,2025-05-26,Popov Alex,Samara,Notebook,5,4.5,New
+2091,2025-05-30,Volkov Dmitry,omsk,Notebook,4,4.5,Closed
+2092,2025-06-02,Popov Sergey,Samara,Marker,10,1.9,Paid
+2087,2025-05-25,Sidorov Maria,Moscow,Stapler,11,7.5,New
+2093,2025-06-02,Kozlov Sergey,Perm,Pen,11,1.2,Closed
+2094,2025-06-06,Popov Elena,Kazan,Marker,6,1.9,Closed
+2095,2025-06-09,Sokolov Anna,omsk,Pen,9,1.2,New
+2096,2025-06-09,Petrov Anna,Moscow,Marker,8,1.9,New
+2097,2025-06-10,Lebedev Alex,Moscow,Notebook,6,4.5,Paid
+2098,2025-06-11,Popov Elena,Moscow,Marker,7,1.9,New
+2099,2025-06-12,Lebedev Dmitry,Omsk,Pen,8,1.2,New
+2100,2025-06-13,Kozlov Ivan,Kazan,Pen,6,1.2,Closed
+2101,2025-06-14,Sokolov  Elena,Moscow,Stapler,3,7.5,Paid
+2102,2025-06-14,Volkov Anna,Samara,Tape,9,2.2,New
+2103,2025-06-15,Sokolov Anna,Moscow,Stapler,7,7.5,Closed
+2104,2025-06-16,Sidorov Nina ,Omsk,Tape,8,2.2,New
+2105,2025-06-20,Ivanov Dmitry,OMSK,Marker,7,1.9,Closed
+2106,2025-06-21,Sokolov Sergey,Perm, Notebook,4,4.5,New
+2107,2025-06-26,Smirnov Nina,Moscow,Tape,7,2.2,Shipped
+2108,2025-06-27,Kozlov Ivan ,Samara,Folder,11,2.8,Paid

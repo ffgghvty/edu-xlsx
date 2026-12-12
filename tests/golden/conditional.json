@@ -1,0 +1,4484 @@
+[
+ {
+  "id": "countif-01",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"яблоко\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "countif-02",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"ЯБЛОКО\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-03",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"банан\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-04",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"груша\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений"
+ },
+ {
+  "id": "countif-05",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"я*\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-06",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"*о\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-07",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"?анан\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-08",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"*л*\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-09",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A5,\"??????\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "ровно 6 символов"
+ },
+ {
+  "id": "countif-10",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"<>яблоко\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "«<>текст» считает и пустые"
+ },
+ {
+  "id": "countif-11",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"<>\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "непустые"
+ },
+ {
+  "id": "countif-12",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"=\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "только пустые"
+ },
+ {
+  "id": "countif-13",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пустые"
+ },
+ {
+  "id": "countif-14",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"*\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "любой текст, пустая не считается"
+ },
+ {
+  "id": "countif-15",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"=яблоко\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-16",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "*",
+   "A2": "x",
+   "A3": "a*b",
+   "A4": "*"
+  },
+  "formula": "=COUNTIF(A1:A4,\"~*\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "~* — звёздочка буквально"
+ },
+ {
+  "id": "countif-17",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "*",
+   "A2": "x",
+   "A3": "a*b",
+   "A4": "*"
+  },
+  "formula": "=COUNTIF(A1:A4,\"a~*b\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-18",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "?",
+   "A2": "a",
+   "A3": "ab",
+   "A4": "?"
+  },
+  "formula": "=COUNTIF(A1:A4,\"~?\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-19",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "?",
+   "A2": "a",
+   "A3": "ab"
+  },
+  "formula": "=COUNTIF(A1:A3,\"?\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "один любой символ"
+ },
+ {
+  "id": "countif-20",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "~",
+   "A2": "a"
+  },
+  "formula": "=COUNTIF(A1:A2,\"~~\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "~~ — буквальная тильда"
+ },
+ {
+  "id": "countif-21",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "яблоко "
+  },
+  "formula": "=COUNTIF(A1:A2,\"яблоко\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пробел в конце ячейки важен"
+ },
+ {
+  "id": "countif-22",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,5)",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "число-критерий совпадает и с текстом «5»"
+ },
+ {
+  "id": "countif-23",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"5\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-критерий совпадает и с числом, и с текстом"
+ },
+ {
+  "id": "countif-24",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"=5\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "countif-25",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\">5\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "текст «5» и пустые не считаются"
+ },
+ {
+  "id": "countif-26",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\">=5\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст «5» не сравнивается числом"
+ },
+ {
+  "id": "countif-27",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"<5\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая не считается"
+ },
+ {
+  "id": "countif-28",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"<=5\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "countif-29",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null
+  },
+  "formula": "=COUNTIF(A1:A6,\"<>5\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "1, 10 и пустая; текст «5» исключён"
+ },
+ {
+  "id": "countif-30",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null,
+   "C1": 5
+  },
+  "formula": "=COUNTIF(A1:A6,\">\"&C1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "конкатенация в критерии"
+ },
+ {
+  "id": "countif-31",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 5,
+   "A3": 10,
+   "A4": 5,
+   "A5": "'5",
+   "A6": null,
+   "C1": ">5"
+  },
+  "formula": "=COUNTIF(A1:A6,C1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "критерий в ячейке"
+ },
+ {
+  "id": "countif-32",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 0,
+   "A2": null,
+   "A3": 1
+  },
+  "formula": "=COUNTIF(A1:A3,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая не равна 0"
+ },
+ {
+  "id": "countif-33",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 0,
+   "A2": null,
+   "A3": 1
+  },
+  "formula": "=COUNTIF(A1:A3,C1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая ячейка-критерий = 0"
+ },
+ {
+  "id": "countif-34",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "'5",
+   "A2": 7
+  },
+  "formula": "=COUNTIF(A1:A2,\">3\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст «5» не больше 3"
+ },
+ {
+  "id": "countif-35",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 0.5,
+   "A2": 0.25,
+   "A3": 0.5
+  },
+  "formula": "=COUNTIF(A1:A3,0.5)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-36",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 12,
+   "A2": "'1a"
+  },
+  "formula": "=COUNTIF(A1:A2,\"1*\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "подстановки только для текста"
+ },
+ {
+  "id": "countif-37",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": true,
+   "A2": false,
+   "A3": 1,
+   "A4": "'TRUE"
+  },
+  "formula": "=COUNTIF(A1:A4,TRUE)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "логический критерий"
+ },
+ {
+  "id": "countif-38",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": true,
+   "A2": false,
+   "A3": 1,
+   "A4": "'TRUE"
+  },
+  "formula": "=COUNTIF(A1:A4,FALSE)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "countif-39",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": true,
+   "A2": 1,
+   "A3": 2
+  },
+  "formula": "=COUNTIF(A1:A3,\">0\")",
+  "expect": 2,
+  "source": "inferred",
+  "verify": true,
+  "note": "TRUE не число"
+ },
+ {
+  "id": "countif-40",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A",
+   "A3": 2
+  },
+  "formula": "=COUNTIF(A1:A3,\">0\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в диапазоне не совпадает"
+ },
+ {
+  "id": "countif-41",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A",
+   "A3": 2
+  },
+  "formula": "=COUNTIF(A1:A3,\"#N/A\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "критерий-ошибка"
+ },
+ {
+  "id": "countif-42",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A",
+   "A3": 2,
+   "C1": "#N/A"
+  },
+  "formula": "=COUNTIF(A1:A3,C1)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "ячейка-критерий с ошибкой"
+ },
+ {
+  "id": "countif-43",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "a",
+   "A2": "b",
+   "A3": "c",
+   "A4": "d",
+   "A5": 5
+  },
+  "formula": "=COUNTIF(A1:A5,\">b\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "текст сравнивается с текстом"
+ },
+ {
+  "id": "countif-44",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "a",
+   "A2": "b",
+   "A3": "c",
+   "A4": "d",
+   "A5": 5
+  },
+  "formula": "=COUNTIF(A1:A5,\"<c\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-45",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "a",
+   "A2": "b",
+   "A3": "c",
+   "A4": "d",
+   "A5": 5
+  },
+  "formula": "=COUNTIF(A1:A5,\">=b\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-46",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,\">=\"&DATE(2025,1,15))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-47",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,\"<\"&DATE(2025,2,1))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-48",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,DATE(2025,1,15))",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-49",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,\">45672\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-50",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,\"<>\"&DATE(2025,1,1))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-51",
+  "fn": "COUNTIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIF(D1:D4,\">=2025-01-15\")",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "дата текстом зависит от региона"
+ },
+ {
+  "id": "countif-52",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 2,
+   "B2": 3
+  },
+  "formula": "=COUNTIF(A1:B2,2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-53",
+  "fn": "COUNTIF",
+  "cells": {},
+  "formula": "=COUNTIF(A1:A5,1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустой диапазон"
+ },
+ {
+  "id": "countif-54",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x"
+  },
+  "formula": "=COUNTIF(A:A,\"x\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "целый столбец"
+ },
+ {
+  "id": "countif-55",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 0,
+   "A2": null,
+   "A3": -1
+  },
+  "formula": "=COUNTIF(A1:A3,\"<=0\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая не считается"
+ },
+ {
+  "id": "countif-56",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": 0,
+   "A2": null,
+   "A3": 1
+  },
+  "formula": "=COUNTIF(A1:A3,\">=0\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countif-57",
+  "fn": "COUNTIF",
+  "cells": {},
+  "formula": "=COUNTIF({1,2,3},2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "inferred",
+  "verify": true,
+  "note": "первый аргумент должен быть ссылкой"
+ },
+ {
+  "id": "countif-58",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "=\"\"",
+   "A2": "x",
+   "A3": null
+  },
+  "formula": "=COUNTIF(A1:A3,\"\")",
+  "expect": 2,
+  "source": "inferred",
+  "verify": true,
+  "note": "\"\" из формулы и пустая"
+ },
+ {
+  "id": "countif-59",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "=\"\"",
+   "A2": "x",
+   "A3": null
+  },
+  "formula": "=COUNTIF(A1:A3,\"=\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "«=» — только по-настоящему пустые"
+ },
+ {
+  "id": "countif-60",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "=\"\"",
+   "A2": "x",
+   "A3": null
+  },
+  "formula": "=COUNTIF(A1:A3,\"<>\")",
+  "expect": 2,
+  "source": "inferred",
+  "verify": true,
+  "note": "\"\" из формулы — непустая для «<>»"
+ },
+ {
+  "id": "countif-61",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "=\"\"",
+   "A2": "x",
+   "A3": null
+  },
+  "formula": "=COUNTIF(A1:A3,\"*\")",
+  "expect": 2,
+  "source": "inferred",
+  "verify": true,
+  "note": "\"*\" считает и пустую строку из формулы"
+ },
+ {
+  "id": "countif-62",
+  "fn": "COUNTIF",
+  "cells": {
+   "A1": "яблоко",
+   "A2": "Банан",
+   "A3": "яблоко",
+   "A4": "вишня",
+   "A5": "Яблоко",
+   "A6": null
+  },
+  "formula": "=SUM(COUNTIF(A1:A5,{\"яблоко\",\"банан\"}))",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "критерий-массив"
+ },
+ {
+  "id": "countifs-01",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\",C1:C6,\"да\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-02",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\")",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-03",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\",B1:B6,\">25\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-04",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\",B1:B6,\">=30\",C1:C6,\"да\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-05",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(B1:B6,\">=20\",B1:B6,\"<=40\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "«между» двумя критериями"
+ },
+ {
+  "id": "countifs-06",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Запад\",C1:C6,\"да\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-07",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\",B1:B5,\">0\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "countifs-08",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "z",
+   "E1": 1,
+   "F1": 1,
+   "G1": 1
+  },
+  "formula": "=COUNTIFS(A1:A3,\"x\",E1:G1,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разная форма"
+ },
+ {
+  "id": "countifs-09",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"С*\",C1:C6,\"да\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-10",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"<>Север\",C1:C6,\"да\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-11",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да",
+   "E1": "Юг",
+   "E2": 15
+  },
+  "formula": "=COUNTIFS(A1:A6,E1,B1:B6,\">\"&E2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "критерии из ячеек"
+ },
+ {
+  "id": "countifs-12",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "x",
+   "A2": null,
+   "A3": "x",
+   "A4": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": null
+  },
+  "formula": "=COUNTIFS(A1:A4,\"x\",B1:B4,\"<>\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-13",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "x",
+   "A2": null,
+   "A3": "x",
+   "A4": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": null
+  },
+  "formula": "=COUNTIFS(A1:A4,\"\",B1:B4,\">0\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-14",
+  "fn": "COUNTIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=COUNTIFS(D1:D4,\">=\"&DATE(2025,1,15),D1:D4,\"<\"&DATE(2025,2,12))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "даты «от и до»"
+ },
+ {
+  "id": "countifs-15",
+  "fn": "COUNTIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700
+  },
+  "formula": "=COUNTIFS(D1:D4,\">=2025-01-15\",D1:D4,\"<=2025-02-01\")",
+  "expect": 2,
+  "source": "inferred",
+  "verify": true,
+  "note": "дата текстом"
+ },
+ {
+  "id": "countifs-16",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "#N/A",
+   "A3": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=COUNTIFS(A1:A3,\"x\",B1:B3,\">0\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-17",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "#N/A",
+   "B3": 3
+  },
+  "formula": "=COUNTIFS(A1:A3,\"x\",B1:B3,\">0\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-18",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(B1:B6,\">10\",B1:B6,\"<50\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-19",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(B1:B6,\"30\",C1:C6,\"нет\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-20",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1,\"Север\",C1,\"да\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "одиночные ячейки"
+ },
+ {
+  "id": "countifs-21",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 3,
+   "B2": 4,
+   "C1": 5,
+   "C2": 0,
+   "D1": 0,
+   "D2": 6
+  },
+  "formula": "=COUNTIFS(A1:B2,\">1\",C1:D2,\">1\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "двумерные диапазоны"
+ },
+ {
+  "id": "countifs-22",
+  "fn": "COUNTIFS",
+  "cells": {},
+  "formula": "=COUNTIFS({1,2,3},2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "countifs-23",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Ю?\",C1:C6,\"да\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "countifs-24",
+  "fn": "COUNTIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=COUNTIFS(A1:A6,\"Север\",C1:C6,\"да\",B1:B6,\">100\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-01",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"Север\",B1:B6)",
+  "expect": 150,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-02",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"Юг\",B1:B6)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-03",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(B1:B6,\">25\")",
+  "expect": 180,
+  "source": "docs",
+  "verify": false,
+  "note": "без sum_range"
+ },
+ {
+  "id": "sumif-04",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(B1:B6,30)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-05",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(B1:B6,\"<=20\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-06",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"Запад\",B1:B6)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений → 0"
+ },
+ {
+  "id": "sumif-07",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A3,\"Север\",B2:B4)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false,
+  "note": "сдвинутый sum_range"
+ },
+ {
+  "id": "sumif-08",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A3,\"Север\",B1)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false,
+  "note": "sum_range — левая верхняя ячейка, размер от range"
+ },
+ {
+  "id": "sumif-09",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"Север\",B1:B3)",
+  "expect": 150,
+  "source": "docs",
+  "verify": false,
+  "note": "размер sum_range берётся от range"
+ },
+ {
+  "id": "sumif-10",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "abc",
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false,
+  "note": "текст в sum_range пропускается"
+ },
+ {
+  "id": "sumif-11",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "'5",
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": 40,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число в sum_range пропускается"
+ },
+ {
+  "id": "sumif-12",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": null,
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-13",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "#N/A",
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true,
+  "note": "ошибка в подходящей строке"
+ },
+ {
+  "id": "sumif-14",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x",
+   "B1": 10,
+   "B2": "#N/A",
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": 40,
+  "source": "inferred",
+  "verify": true,
+  "note": "ошибка в неподходящей строке"
+ },
+ {
+  "id": "sumif-15",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"С*\",B1:B6)",
+  "expect": 150,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-16",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"*г\",B1:B6)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-17",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да",
+   "E1": "Юг"
+  },
+  "formula": "=SUMIF(A1:A6,E1,B1:B6)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false,
+  "note": "критерий-ячейка"
+ },
+ {
+  "id": "sumif-18",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"<>Север\",B1:B6)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-19",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": null,
+   "A3": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=SUMIF(A1:A3,\"<>\",B1:B3)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-20",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": null,
+   "A3": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=SUMIF(A1:A3,\"\",B1:B3)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-21",
+  "fn": "SUMIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=SUMIF(D1:D4,\">=\"&DATE(2025,1,15),B1:B4)",
+  "expect": 90,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-22",
+  "fn": "SUMIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=SUMIF(D1:D4,\">2025-01-15\",B1:B4)",
+  "expect": 70,
+  "source": "inferred",
+  "verify": true,
+  "note": "дата текстом"
+ },
+ {
+  "id": "sumif-23",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": true,
+   "B3": 30
+  },
+  "formula": "=SUMIF(A1:A3,\"x\",B1:B3)",
+  "expect": 40,
+  "source": "inferred",
+  "verify": true,
+  "note": "TRUE в sum_range игнорируется"
+ },
+ {
+  "id": "sumif-24",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x"
+  },
+  "formula": "=SUMIF(A1:A3,\"x\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "сумма текста = 0"
+ },
+ {
+  "id": "sumif-25",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": -5,
+   "A2": -3,
+   "A3": 4
+  },
+  "formula": "=SUMIF(A1:A3,\"<0\")",
+  "expect": -8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-26",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 3,
+   "B2": 4
+  },
+  "formula": "=SUMIF(A1:B2,\">1\")",
+  "expect": 9,
+  "source": "docs",
+  "verify": false,
+  "note": "двумерный диапазон"
+ },
+ {
+  "id": "sumif-27",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 3,
+   "B2": 4,
+   "C1": 10,
+   "C2": 30,
+   "D1": 20,
+   "D2": 40
+  },
+  "formula": "=SUMIF(A1:B2,\">2\",C1:D2)",
+  "expect": 60,
+  "source": "docs",
+  "verify": false,
+  "note": "sum_range той же формы"
+ },
+ {
+  "id": "sumif-28",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": 5,
+   "A2": "#N/A",
+   "A3": 7,
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=SUMIF(A1:A3,\">0\",B1:B3)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в range не совпадает"
+ },
+ {
+  "id": "sumif-29",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIF(A1:A6,\"abc\",B1:B6)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumif-30",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": 5,
+   "A2": "'5",
+   "B1": 10,
+   "B2": 20
+  },
+  "formula": "=SUMIF(A1:A2,\"5\",B1:B2)",
+  "expect": 30,
+  "source": "inferred",
+  "verify": true,
+  "note": "критерий «5» подходит числу и тексту"
+ },
+ {
+  "id": "sumif-31",
+  "fn": "SUMIF",
+  "cells": {
+   "A1": 0.1,
+   "A2": 0.2,
+   "B1": 0.1,
+   "B2": 0.2
+  },
+  "formula": "=SUMIF(A1:A2,\">0\")",
+  "expect": 0.3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-01",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"Север\",C1:C6,\"да\")",
+  "expect": 70,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-02",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"Юг\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-03",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"Север\",B1:B6,\">25\")",
+  "expect": 140,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-04",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,B1:B6,\">=20\",B1:B6,\"<=40\")",
+  "expect": 90,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-05",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"Запад\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-06",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A5,\"Север\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "sumifs-07",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B5,A1:A6,\"Север\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-08",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"С*\",C1:C6,\"нет\")",
+  "expect": 80,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-09",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,\"<>Север\",C1:C6,\"да\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-10",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да",
+   "E1": "Север",
+   "E2": "нет"
+  },
+  "formula": "=SUMIFS(B1:B6,A1:A6,E1,C1:C6,E2)",
+  "expect": 80,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-11",
+  "fn": "SUMIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=SUMIFS(B1:B4,D1:D4,\">=\"&DATE(2025,1,15),D1:D4,\"<\"&DATE(2025,2,12))",
+  "expect": 50,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-12",
+  "fn": "SUMIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=SUMIFS(B1:B4,D1:D4,\">=2025-01-15\",D1:D4,\"<=2025-02-01\")",
+  "expect": 50,
+  "source": "inferred",
+  "verify": true,
+  "note": "дата текстом"
+ },
+ {
+  "id": "sumifs-13",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "#N/A",
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"x\")",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "sumifs-14",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x",
+   "B1": 1,
+   "B2": "#N/A",
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "sumifs-15",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "#N/A",
+   "A3": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-16",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "abc",
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-17",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": null,
+   "A3": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-18",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,B1:B6,\">20\",B1:B6,\"<60\")",
+  "expect": 120,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-19",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1:B6,B1:B6,\"30\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-20",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 3,
+   "B2": 4,
+   "C1": 10,
+   "C2": 30,
+   "D1": 20,
+   "D2": 40,
+   "E1": 1,
+   "E2": 0,
+   "F1": 1,
+   "F2": 1
+  },
+  "formula": "=SUMIFS(C1:D2,A1:B2,\">1\",E1:F2,\">0\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false,
+  "note": "двумерные диапазоны"
+ },
+ {
+  "id": "sumifs-21",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "E1": 1,
+   "F1": 1,
+   "G1": 1
+  },
+  "formula": "=SUMIFS(A1:A3,E1:G1,\">0\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разная форма"
+ },
+ {
+  "id": "sumifs-22",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMIFS(B1,A1,\"Север\")",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumifs-23",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "'5",
+   "B3": 3
+  },
+  "formula": "=SUMIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число пропускается"
+ },
+ {
+  "id": "sumifs-24",
+  "fn": "SUMIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "B1": 2,
+   "B2": 3,
+   "C1": 1,
+   "C2": 1
+  },
+  "formula": "=SUMIFS(B1:B2,A1:A2,\"x\",C1:C2,2)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-01",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(A1:A6,\"Север\",B1:B6)",
+  "expect": 37.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-02",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(B1:B6,\">25\")",
+  "expect": 45,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-03",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(A1:A6,\"Запад\",B1:B6)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений"
+ },
+ {
+  "id": "averageif-04",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(B1:B6,\">100\")",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-05",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": null,
+   "B3": 30
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"x\",B1:B3)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "note": "пустые в average_range пропускаются"
+ },
+ {
+  "id": "averageif-06",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "abc",
+   "B3": 30
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"x\",B1:B3)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "note": "текст пропускается"
+ },
+ {
+  "id": "averageif-07",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "B1": null,
+   "B2": null
+  },
+  "formula": "=AVERAGEIF(A1:A2,\"x\",B1:B2)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "все подходящие пустые"
+ },
+ {
+  "id": "averageif-08",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "#N/A",
+   "B3": 30
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"x\",B1:B3)",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "averageif-09",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"Север\",B2:B4)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "note": "сдвинутый average_range"
+ },
+ {
+  "id": "averageif-10",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(A1:A6,\"С*\",B1:B6)",
+  "expect": 37.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-11",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIF(A1:A6,\"<>Север\",B1:B6)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-12",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=AVERAGEIF(D1:D4,\">=\"&DATE(2025,1,15),B1:B4)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-13",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "'20",
+   "B3": 30
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"x\",B1:B3)",
+  "expect": 20,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число пропускается"
+ },
+ {
+  "id": "averageif-14",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": true,
+   "B3": 30
+  },
+  "formula": "=AVERAGEIF(A1:A3,\"x\",B1:B3)",
+  "expect": 20,
+  "source": "inferred",
+  "verify": true,
+  "note": "TRUE пропускается"
+ },
+ {
+  "id": "averageif-15",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 4
+  },
+  "formula": "=AVERAGEIF(A1:A3,\">0\")",
+  "expect": 2.3333333333333335,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageif-16",
+  "fn": "AVERAGEIF",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "B1": 1,
+   "B2": 2
+  },
+  "formula": "=AVERAGEIF(A1:A2,\"y\",B1:B2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-01",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,A1:A6,\"Север\",C1:C6,\"да\")",
+  "expect": 35,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-02",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,A1:A6,\"Запад\",C1:C6,\"да\")",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-03",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,A1:A6,\"Юг\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-04",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,A1:A5,\"Юг\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "averageifs-05",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": null,
+   "B3": 30
+  },
+  "formula": "=AVERAGEIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-06",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "B1": null,
+   "B2": null
+  },
+  "formula": "=AVERAGEIFS(B1:B2,A1:A2,\"x\")",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-07",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "#N/A",
+   "B3": 30
+  },
+  "formula": "=AVERAGEIFS(B1:B3,A1:A3,\"x\")",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "averageifs-08",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 10,
+   "B2": "abc",
+   "B3": 30
+  },
+  "formula": "=AVERAGEIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-09",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,B1:B6,\">=20\",B1:B6,\"<=40\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-10",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=AVERAGEIFS(B1:B6,A1:A6,\"С*\",B1:B6,\">=50\")",
+  "expect": 55,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-11",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=AVERAGEIFS(B1:B4,D1:D4,\">=\"&DATE(2025,1,15),D1:D4,\"<\"&DATE(2025,2,12))",
+  "expect": 25,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "averageifs-12",
+  "fn": "AVERAGEIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": "a",
+   "B2": "b",
+   "B3": "c"
+  },
+  "formula": "=AVERAGEIFS(B1:B3,A1:A3,\"x\")",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет чисел"
+ },
+ {
+  "id": "maxifs-01",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,\"Север\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-02",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,\"Юг\")",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-03",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,\"Запад\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений → 0"
+ },
+ {
+  "id": "maxifs-04",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,\"Север\",C1:C6,\"нет\")",
+  "expect": 50,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-05",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": -5,
+   "B2": -3,
+   "B3": -8
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": -3,
+  "source": "docs",
+  "verify": false,
+  "note": "все отрицательные"
+ },
+ {
+  "id": "maxifs-06",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "y",
+   "B1": -5
+  },
+  "formula": "=MAXIFS(B1:B1,A1:A1,\"x\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений при отрицательных → 0"
+ },
+ {
+  "id": "maxifs-07",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "abc",
+   "B3": 3
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-08",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 5,
+   "B2": null,
+   "B3": -2
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-09",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": -5,
+   "B2": null,
+   "B3": -2
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": -2,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая не считается нулём"
+ },
+ {
+  "id": "maxifs-10",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A5,\"Север\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "maxifs-11",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "#N/A",
+   "B3": 3
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "maxifs-12",
+  "fn": "MAXIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=MAXIFS(B1:B4,D1:D4,\"<\"&DATE(2025,2,1))",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-13",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,\"Ю*\")",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-14",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,B1:B6,\">25\")",
+  "expect": 60,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-15",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да",
+   "E1": "Юг"
+  },
+  "formula": "=MAXIFS(B1:B6,A1:A6,E1)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "maxifs-16",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": "a",
+   "B2": "b",
+   "B3": "c"
+  },
+  "formula": "=MAXIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "в подходящих только текст"
+ },
+ {
+  "id": "maxifs-17",
+  "fn": "MAXIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MAXIFS(B1:B6,B1:B6,\">=20\",B1:B6,\"<=40\")",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-01",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"Север\")",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-02",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"Юг\")",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-03",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"Запад\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "нет совпадений → 0"
+ },
+ {
+  "id": "minifs-04",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"Север\",C1:C6,\"нет\")",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-05",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 5,
+   "B2": 3,
+   "B3": 8
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-06",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": -5,
+   "B2": -3,
+   "B3": -8
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": -8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-07",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "abc",
+   "B3": 3
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-08",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": null,
+   "B2": 5,
+   "B3": 3
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая не считается нулём"
+ },
+ {
+  "id": "minifs-09",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A5,\"Север\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "minifs-10",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": 1,
+   "B2": "#N/A",
+   "B3": 3
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": "#N/A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "minifs-11",
+  "fn": "MINIFS",
+  "cells": {
+   "D1": 45658,
+   "D2": 45672,
+   "D3": 45689,
+   "D4": 45700,
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40
+  },
+  "formula": "=MINIFS(B1:B4,D1:D4,\">=\"&DATE(2025,1,15))",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-12",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"Ю*\",B1:B6,\">20\")",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-13",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,B1:B6,\">=20\",B1:B6,\"<=40\")",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-14",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=MINIFS(B1:B6,A1:A6,\"З*\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "minifs-15",
+  "fn": "MINIFS",
+  "cells": {
+   "A1": "x",
+   "A2": "x",
+   "A3": "x",
+   "B1": "a",
+   "B2": "b",
+   "B3": "c"
+  },
+  "formula": "=MINIFS(B1:B3,A1:A3,\"x\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "sumproduct-01",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B3)",
+  "expect": 32,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-02",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=SUMPRODUCT(A1:A3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-03",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": "a",
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B3)",
+  "expect": 22,
+  "source": "docs",
+  "verify": false,
+  "note": "текст = 0"
+ },
+ {
+  "id": "sumproduct-04",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": null,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B3)",
+  "expect": 22,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая = 0"
+ },
+ {
+  "id": "sumproduct-05",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "разные размеры"
+ },
+ {
+  "id": "sumproduct-06",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x",
+   "A4": "y",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": 4
+  },
+  "formula": "=SUMPRODUCT((A1:A4=\"x\")*B1:B4)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "условие через массив"
+ },
+ {
+  "id": "sumproduct-07",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x",
+   "A4": "y",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": 4
+  },
+  "formula": "=SUMPRODUCT(--(A1:A4=\"x\"),B1:B4)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-08",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=SUMPRODUCT(A1:A3>1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "логические не числа"
+ },
+ {
+  "id": "sumproduct-09",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 3,
+   "B2": 4,
+   "C1": 5,
+   "C2": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A2,B1:B2,C1:C2)",
+  "expect": 63,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-10",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 3,
+   "B1": 2,
+   "B2": 4,
+   "C1": 5,
+   "C2": 7,
+   "D1": 6,
+   "D2": 8
+  },
+  "formula": "=SUMPRODUCT(A1:B2,C1:D2)",
+  "expect": 70,
+  "source": "docs",
+  "verify": false,
+  "note": "двумерные массивы"
+ },
+ {
+  "id": "sumproduct-11",
+  "fn": "SUMPRODUCT",
+  "cells": {},
+  "formula": "=SUMPRODUCT({1,2,3},{4,5,6})",
+  "expect": 32,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-12",
+  "fn": "SUMPRODUCT",
+  "cells": {},
+  "formula": "=SUMPRODUCT(5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-13",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A",
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B3)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-14",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": "a",
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6
+  },
+  "formula": "=SUMPRODUCT(A1:A3*B1:B3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "умножение на текст — ошибка"
+ },
+ {
+  "id": "sumproduct-15",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": "'3",
+   "A3": 3
+  },
+  "formula": "=SUMPRODUCT(A1:A3)",
+  "expect": 4,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число в диапазоне = 0"
+ },
+ {
+  "id": "sumproduct-16",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "x",
+   "A4": "x",
+   "B1": 1,
+   "B2": 2,
+   "B3": 3,
+   "B4": 4,
+   "C1": 10,
+   "C2": 20,
+   "C3": 30,
+   "C4": 40
+  },
+  "formula": "=SUMPRODUCT((A1:A4=\"x\")*(B1:B4>1)*C1:C4)",
+  "expect": 70,
+  "source": "docs",
+  "verify": false,
+  "note": "два условия"
+ },
+ {
+  "id": "sumproduct-17",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=SUMPRODUCT(A1:A3,A1:B2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "1D и 2D"
+ },
+ {
+  "id": "sumproduct-18",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "C1": 1,
+   "D1": 1,
+   "E1": 1
+  },
+  "formula": "=SUMPRODUCT(A1:A3,C1:E1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "столбец и строка"
+ },
+ {
+  "id": "sumproduct-19",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": true,
+   "A2": 2,
+   "A3": 3,
+   "B1": 1,
+   "B2": 1,
+   "B3": 1
+  },
+  "formula": "=SUMPRODUCT(A1:A3,B1:B3)",
+  "expect": 5,
+  "source": "inferred",
+  "verify": true,
+  "note": "TRUE в диапазоне = 0"
+ },
+ {
+  "id": "sumproduct-20",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4
+  },
+  "formula": "=SUMPRODUCT(--(A1:A4>=2),--(A1:A4<=3))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "аналог COUNTIFS"
+ },
+ {
+  "id": "sumproduct-21",
+  "fn": "SUMPRODUCT",
+  "cells": {},
+  "formula": "=SUMPRODUCT(A1:A3)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустой диапазон"
+ },
+ {
+  "id": "sumproduct-22",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": 1,
+   "A2": "a",
+   "A3": 3
+  },
+  "formula": "=SUMPRODUCT(--ISNUMBER(A1:A3))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-23",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": "ab",
+   "A2": "c",
+   "A3": ""
+  },
+  "formula": "=SUMPRODUCT(LEN(A1:A3))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-24",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": -1,
+   "A2": 2,
+   "B1": 3,
+   "B2": -4
+  },
+  "formula": "=SUMPRODUCT(A1:A2,B1:B2)",
+  "expect": -11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sumproduct-25",
+  "fn": "SUMPRODUCT",
+  "cells": {
+   "A1": "Север",
+   "A2": "Юг",
+   "A3": "Север",
+   "A4": "Юг",
+   "A5": "Север",
+   "A6": "Север",
+   "B1": 10,
+   "B2": 20,
+   "B3": 30,
+   "B4": 40,
+   "B5": 50,
+   "B6": 60,
+   "C1": "да",
+   "C2": "да",
+   "C3": "нет",
+   "C4": "да",
+   "C5": "нет",
+   "C6": "да"
+  },
+  "formula": "=SUMPRODUCT((A1:A6=\"Север\")*(C1:C6=\"да\"),B1:B6)",
+  "expect": 70,
+  "source": "docs",
+  "verify": false,
+  "note": "аналог SUMIFS"
+ },
+ {
+  "id": "sumproduct-26",
+  "fn": "SUMPRODUCT",
+  "cells": {},
+  "formula": "=SUMPRODUCT(\"a\")",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст как прямой аргумент"
+ }
+]

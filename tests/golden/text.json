@@ -1,0 +1,2770 @@
+[
+ {
+  "id": "text-01",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"Excel\",2)",
+  "expect": "Ex",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-02",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"Excel\")",
+  "expect": "E",
+  "source": "docs",
+  "verify": false,
+  "note": "num_chars по умолчанию 1"
+ },
+ {
+  "id": "text-03",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(1234,2)",
+  "expect": "12",
+  "source": "docs",
+  "verify": false,
+  "note": "число как текст, результат — текст"
+ },
+ {
+  "id": "text-04",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"abc\",10)",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-05",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"abc\",0)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-06",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"abc\",-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-07",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"abc\",1.9)",
+  "expect": "a",
+  "source": "inferred",
+  "verify": true,
+  "note": "дробное усекается"
+ },
+ {
+  "id": "text-08",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(A1,2)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка"
+ },
+ {
+  "id": "text-09",
+  "fn": "LEFT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=LEFT(A1,2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-10",
+  "fn": "LEFT",
+  "cells": {},
+  "formula": "=LEFT(\"abc\",\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-11",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"Excel\",3)",
+  "expect": "cel",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-12",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"Excel\")",
+  "expect": "l",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-13",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(1234,2)",
+  "expect": "34",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-14",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"abc\",10)",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-15",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"abc\",0)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-16",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"abc\",-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-17",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(A1,2)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка"
+ },
+ {
+  "id": "text-18",
+  "fn": "RIGHT",
+  "cells": {},
+  "formula": "=RIGHT(\"a b \",2)",
+  "expect": "b ",
+  "source": "docs",
+  "verify": false,
+  "note": "пробелы сохраняются"
+ },
+ {
+  "id": "text-19",
+  "fn": "RIGHT",
+  "cells": {
+   "A1": "#VALUE!"
+  },
+  "formula": "=RIGHT(A1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-20",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"Excel\",2,3)",
+  "expect": "xce",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-21",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",0,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "start_num < 1"
+ },
+ {
+  "id": "text-22",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",5,2)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "start за пределами текста"
+ },
+ {
+  "id": "text-23",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",2,-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-24",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",2,100)",
+  "expect": "bc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-25",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(12345,2,2)",
+  "expect": "23",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-26",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",1.9,1)",
+  "expect": "a",
+  "source": "inferred",
+  "verify": true,
+  "note": "дробное усекается"
+ },
+ {
+  "id": "text-27",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",2,0)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-28",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(A1,1,2)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка"
+ },
+ {
+  "id": "text-29",
+  "fn": "MID",
+  "cells": {},
+  "formula": "=MID(\"abc\",2,A2)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая num_chars = 0"
+ },
+ {
+  "id": "text-30",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(\"abc\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-31",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(123)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-32",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-33",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(\"\")",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-34",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(\" a \")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "пробелы считаются"
+ },
+ {
+  "id": "text-35",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(1.50)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "1.5 → \"1.5\""
+ },
+ {
+  "id": "text-36",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(TRUE)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-37",
+  "fn": "LEN",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=LEN(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-38",
+  "fn": "LEN",
+  "cells": {},
+  "formula": "=LEN(-5)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-39",
+  "fn": "LEN",
+  "cells": {
+   "A1": "'1234"
+  },
+  "formula": "=LEN(A1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "текст-число"
+ },
+ {
+  "id": "text-40",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"c\",\"abcabc\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-41",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"c\",\"abcabc\",4)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-42",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"C\",\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "регистрозависим"
+ },
+ {
+  "id": "text-43",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"?\",\"a?b\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "подстановочных знаков нет"
+ },
+ {
+  "id": "text-44",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"*\",\"a*b\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-45",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"\",\"abc\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой искомый → 1"
+ },
+ {
+  "id": "text-46",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"x\",\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-47",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"a\",\"abc\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-48",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"a\",\"abc\",5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-49",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(2,\"1234\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "число как текст"
+ },
+ {
+  "id": "text-50",
+  "fn": "FIND",
+  "cells": {},
+  "formula": "=FIND(\"a\",\"abc\",-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-51",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"C\",\"abc\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "text-52",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"a?c\",\"xabc\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "? — один любой символ"
+ },
+ {
+  "id": "text-53",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"a*c\",\"xabbc\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "note": "* — любая последовательность"
+ },
+ {
+  "id": "text-54",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"~?\",\"what?\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "~? — буквальный ?"
+ },
+ {
+  "id": "text-55",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"~*\",\"a*b\")",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-56",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"x\",\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-57",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"\",\"abc\")",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-58",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"b\",\"abcb\",3)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-59",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"?\",\"\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-60",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"?\",\"a?b\")",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "? совпадает с любым символом"
+ },
+ {
+  "id": "text-61",
+  "fn": "SEARCH",
+  "cells": {},
+  "formula": "=SEARCH(\"a\",\"abc\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-62",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(\"  a   b  \")",
+  "expect": "a b",
+  "source": "docs",
+  "verify": false,
+  "note": "лишние пробелы, в т.ч. внутри"
+ },
+ {
+  "id": "text-63",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-64",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(123)",
+  "expect": "123",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-65",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(\" \")",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-66",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(CHAR(160)&\"a\")",
+  "expect": " a",
+  "source": "inferred",
+  "verify": true,
+  "note": "неразрывный пробел не удаляется"
+ },
+ {
+  "id": "text-67",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(\"a\"&CHAR(9)&\"b\")",
+  "expect": "a\tb",
+  "source": "inferred",
+  "verify": true,
+  "note": "табуляция не пробел"
+ },
+ {
+  "id": "text-68",
+  "fn": "TRIM",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=TRIM(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-69",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(\"abc\")",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-70",
+  "fn": "TRIM",
+  "cells": {},
+  "formula": "=TRIM(\"   \")&\"|\"",
+  "expect": "|",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-71",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(\"a\"&CHAR(10)&\"b\")",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-72",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(\"a\"&CHAR(7)&\"b\")",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-73",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(\"abc\")",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-74",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(CHAR(9)&\"a\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-75",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(123)",
+  "expect": "123",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-76",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-77",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(\"a b\")",
+  "expect": "a b",
+  "source": "docs",
+  "verify": false,
+  "note": "обычный пробел остаётся"
+ },
+ {
+  "id": "text-78",
+  "fn": "CLEAN",
+  "cells": {},
+  "formula": "=CLEAN(CHAR(160)&\"a\")",
+  "expect": " a",
+  "source": "inferred",
+  "verify": true,
+  "note": "nbsp не удаляется"
+ },
+ {
+  "id": "text-79",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(\"abc d\")",
+  "expect": "ABC D",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-80",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(123)",
+  "expect": "123",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-81",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-82",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(TRUE)",
+  "expect": "TRUE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-83",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(\"привет\")",
+  "expect": "ПРИВЕТ",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-84",
+  "fn": "UPPER",
+  "cells": {
+   "A1": "#VALUE!"
+  },
+  "formula": "=UPPER(A1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-85",
+  "fn": "UPPER",
+  "cells": {},
+  "formula": "=UPPER(\"a1b2\")",
+  "expect": "A1B2",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-86",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(\"ABC D\")",
+  "expect": "abc d",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-87",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(\"ÀB\")",
+  "expect": "àb",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-88",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(\"ПРИВЕТ\")",
+  "expect": "привет",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-89",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-90",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(1.5)",
+  "expect": "1.5",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-91",
+  "fn": "LOWER",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=LOWER(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-92",
+  "fn": "LOWER",
+  "cells": {},
+  "formula": "=LOWER(FALSE)",
+  "expect": "false",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-93",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"hello world\")",
+  "expect": "Hello World",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-94",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"HELLO\")",
+  "expect": "Hello",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-95",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"o'brien\")",
+  "expect": "O'Brien",
+  "source": "inferred",
+  "verify": true,
+  "note": "буква после апострофа — заглавная"
+ },
+ {
+  "id": "text-96",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"it's\")",
+  "expect": "It'S",
+  "source": "inferred",
+  "verify": true,
+  "note": "известная особенность Excel"
+ },
+ {
+  "id": "text-97",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"2nd place\")",
+  "expect": "2Nd Place",
+  "source": "inferred",
+  "verify": true,
+  "note": "буква после цифры — заглавная"
+ },
+ {
+  "id": "text-98",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"a1b\")",
+  "expect": "A1B",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-99",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"mcdonald-smith\")",
+  "expect": "Mcdonald-Smith",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-100",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-101",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"x_y.z\")",
+  "expect": "X_Y.Z",
+  "source": "inferred",
+  "verify": true,
+  "note": "_ и . — разделители слов"
+ },
+ {
+  "id": "text-102",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(123)",
+  "expect": "123",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-103",
+  "fn": "PROPER",
+  "cells": {},
+  "formula": "=PROPER(\"иван ПЕТРОВ\")",
+  "expect": "Иван Петров",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-104",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a-b-c\",\"-\",\"+\")",
+  "expect": "a+b+c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-105",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a-b-c\",\"-\",\"+\",2)",
+  "expect": "a-b+c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-106",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a-b-c\",\"-\",\"+\",5)",
+  "expect": "a-b-c",
+  "source": "docs",
+  "verify": false,
+  "note": "нет такого вхождения — без изменений"
+ },
+ {
+  "id": "text-107",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a-b\",\"-\",\"+\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-108",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"Abc\",\"a\",\"x\")",
+  "expect": "Abc",
+  "source": "docs",
+  "verify": false,
+  "note": "регистрозависим"
+ },
+ {
+  "id": "text-109",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"abc\",\"\",\"x\")",
+  "expect": "abc",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой old_text"
+ },
+ {
+  "id": "text-110",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(12345,3,\"x\")",
+  "expect": "12x45",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-111",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a b c\",\" \",\"\")",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-112",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(A1,\"a\",\"b\")",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-113",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"aaa\",\"aa\",\"b\")",
+  "expect": "ba",
+  "source": "docs",
+  "verify": false,
+  "note": "без перекрытий"
+ },
+ {
+  "id": "text-114",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a-b\",\"-\",\"+\",-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-115",
+  "fn": "SUBSTITUTE",
+  "cells": {},
+  "formula": "=SUBSTITUTE(\"a*b\",\"*\",\"+\")",
+  "expect": "a+b",
+  "source": "docs",
+  "verify": false,
+  "note": "без подстановочных знаков"
+ },
+ {
+  "id": "text-116",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abcdef\",2,3,\"X\")",
+  "expect": "aXef",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-117",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",1,0,\"X\")",
+  "expect": "Xabc",
+  "source": "docs",
+  "verify": false,
+  "note": "вставка"
+ },
+ {
+  "id": "text-118",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",10,1,\"X\")",
+  "expect": "abcX",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-119",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",0,1,\"X\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-120",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",2,-1,\"X\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-121",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(12345,1,2,\"\")",
+  "expect": "345",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-122",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",2,100,\"Z\")",
+  "expect": "aZ",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-123",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(A1,1,1,\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-124",
+  "fn": "REPLACE",
+  "cells": {},
+  "formula": "=REPLACE(\"abc\",2,1,12)",
+  "expect": "a12c",
+  "source": "docs",
+  "verify": false,
+  "note": "число как new_text"
+ },
+ {
+  "id": "text-125",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"ab\",3)",
+  "expect": "ababab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-126",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"a\",0)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-127",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"a\",-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-128",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"a\",2.9)",
+  "expect": "aa",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-129",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(1,3)",
+  "expect": "111",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-130",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"\",5)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-131",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"ab\",A1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-132",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"a\",\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-133",
+  "fn": "REPT",
+  "cells": {},
+  "formula": "=REPT(\"-\",3)&\">\"",
+  "expect": "--->",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-134",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"123\")",
+  "expect": 123,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-135",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"1,000\")",
+  "expect": 1000,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-136",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"50%\")",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-137",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"$5\")",
+  "expect": 5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-138",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\" 12 \")",
+  "expect": 12,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-139",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-140",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-141",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-142",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-143",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"1E3\")",
+  "expect": 1000,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-144",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"-5.5\")",
+  "expect": -5.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-145",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"$1,234.50\")",
+  "expect": 1234.5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-146",
+  "fn": "VALUE",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=VALUE(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-147",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"2023-03-15\")",
+  "expect": 45000,
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-дата → серийное число"
+ },
+ {
+  "id": "text-148",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"12:00\")",
+  "expect": 0.5,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-149",
+  "fn": "VALUE",
+  "cells": {},
+  "formula": "=VALUE(\"1 2\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-150",
+  "fn": "CONCAT",
+  "cells": {},
+  "formula": "=CONCAT(\"a\",\"b\",1)",
+  "expect": "ab1",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-151",
+  "fn": "CONCAT",
+  "cells": {
+   "A1": "x",
+   "A2": "y",
+   "A3": "z"
+  },
+  "formula": "=CONCAT(A1:A3)",
+  "expect": "xyz",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-152",
+  "fn": "CONCAT",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=CONCAT(A1:B2)",
+  "expect": "abcd",
+  "source": "docs",
+  "verify": false,
+  "note": "построчно"
+ },
+ {
+  "id": "text-153",
+  "fn": "CONCAT",
+  "cells": {},
+  "formula": "=CONCAT(A1,B1)",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-154",
+  "fn": "CONCAT",
+  "cells": {},
+  "formula": "=CONCAT(TRUE,1)",
+  "expect": "TRUE1",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-155",
+  "fn": "CONCAT",
+  "cells": {
+   "A1": "x",
+   "A2": "#N/A"
+  },
+  "formula": "=CONCAT(A1:A3)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-156",
+  "fn": "CONCAT",
+  "cells": {
+   "A1": 1,
+   "A3": "x"
+  },
+  "formula": "=CONCAT(A1:A3,\"!\")",
+  "expect": "1x!",
+  "source": "docs",
+  "verify": false,
+  "note": "пустые пропускаются"
+ },
+ {
+  "id": "text-157",
+  "fn": "CONCAT",
+  "cells": {},
+  "formula": "=CONCAT(\"a\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-158",
+  "fn": "CONCAT",
+  "cells": {},
+  "formula": "=CONCAT(1.5,\"\")",
+  "expect": "1.5",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-159",
+  "fn": "CONCAT",
+  "cells": {
+   "A1": "'1",
+   "A2": 2
+  },
+  "formula": "=CONCAT(A1:A2)",
+  "expect": "12",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-160",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(\"a\",\"b\")",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-161",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(1,2)",
+  "expect": "12",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-162",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(\"a\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-163",
+  "fn": "CONCATENATE",
+  "cells": {
+   "A1": "x",
+   "B1": "y"
+  },
+  "formula": "=CONCATENATE(A1,\"-\",B1)",
+  "expect": "x-y",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-164",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(A1,\"-\")",
+  "expect": "-",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-165",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(TRUE,\"x\")",
+  "expect": "TRUEx",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-166",
+  "fn": "CONCATENATE",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=CONCATENATE(\"a\",A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-167",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(0.1+0.2,\"\")",
+  "expect": "0.3",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-168",
+  "fn": "CONCATENATE",
+  "cells": {},
+  "formula": "=CONCATENATE(\"\",\"\")",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-169",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\",\",TRUE,\"a\",\"\",\"b\")",
+  "expect": "a,b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-170",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\",\",FALSE,\"a\",\"\",\"b\")",
+  "expect": "a,,b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-171",
+  "fn": "TEXTJOIN",
+  "cells": {
+   "A1": "a",
+   "A3": "c"
+  },
+  "formula": "=TEXTJOIN(\", \",TRUE,A1:A4)",
+  "expect": "a, c",
+  "source": "docs",
+  "verify": false,
+  "note": "пустые пропущены"
+ },
+ {
+  "id": "text-172",
+  "fn": "TEXTJOIN",
+  "cells": {
+   "A1": "a",
+   "A3": "c"
+  },
+  "formula": "=TEXTJOIN(\", \",FALSE,A1:A4)",
+  "expect": "a, , c, ",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-173",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\"\",TRUE,\"a\",\"b\")",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-174",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\"-\",TRUE,1,2,3)",
+  "expect": "1-2-3",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-175",
+  "fn": "TEXTJOIN",
+  "cells": {
+   "A1": "a",
+   "A2": "#N/A"
+  },
+  "formula": "=TEXTJOIN(\",\",TRUE,A1:A2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-176",
+  "fn": "TEXTJOIN",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=TEXTJOIN(\", \",TRUE,A1:B2)",
+  "expect": "a, b, c, d",
+  "source": "docs",
+  "verify": false,
+  "note": "построчно"
+ },
+ {
+  "id": "text-177",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\",\",TRUE,A1:A3)",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "note": "все пусто"
+ },
+ {
+  "id": "text-178",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(\",\",1,\"a\",\"\",\"b\")",
+  "expect": "a,b",
+  "source": "inferred",
+  "verify": true,
+  "note": "ignore_empty числом"
+ },
+ {
+  "id": "text-179",
+  "fn": "TEXTJOIN",
+  "cells": {},
+  "formula": "=TEXTJOIN(A1,TRUE,\"a\",\"b\")",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false,
+  "note": "пустой разделитель"
+ },
+ {
+  "id": "text-180",
+  "fn": "TEXTJOIN",
+  "cells": {
+   "A1": "=\"\"",
+   "A2": "=\"\""
+  },
+  "formula": "=TEXTJOIN(\",\",TRUE,A1:A2)",
+  "expect": "",
+  "source": "inferred",
+  "verify": true,
+  "note": "\"\" из формулы тоже пропускается"
+ },
+ {
+  "id": "text-181",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(\"a\",\"a\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-182",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(\"a\",\"A\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-183",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(1,\"1\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-184",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(A1,A2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-185",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(\"\",\"\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-186",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(\"a \",\"a\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-187",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(A1,\"\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-188",
+  "fn": "EXACT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=EXACT(A1,\"a\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-189",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(1.0,1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-190",
+  "fn": "EXACT",
+  "cells": {},
+  "formula": "=EXACT(TRUE,\"TRUE\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-191",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b-c\",\"-\")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-192",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b-c\",\"-\",2)",
+  "expect": "a-b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-193",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b-c\",\"-\",-1)",
+  "expect": "a-b",
+  "source": "docs",
+  "verify": false,
+  "note": "с конца"
+ },
+ {
+  "id": "text-194",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b-c\",\"-\",-2)",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-195",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"abc\",\"-\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "не найдено"
+ },
+ {
+  "id": "text-196",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b-c\",\"-\",3)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-197",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"aXb\",\"x\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "по умолчанию регистрозависим"
+ },
+ {
+  "id": "text-198",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"aXb\",\"x\",1,1)",
+  "expect": "a",
+  "source": "docs",
+  "verify": false,
+  "note": "match_mode 1 — без регистра"
+ },
+ {
+  "id": "text-199",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"abc\",\"-\",1,0,0,\"none\")",
+  "expect": "none",
+  "source": "docs",
+  "verify": false,
+  "note": "if_not_found"
+ },
+ {
+  "id": "text-200",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b\",\"-\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-201",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"abc\",\"\")",
+  "expect": "",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой разделитель"
+ },
+ {
+  "id": "text-202",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a-b\",\"-\",2,0,1)",
+  "expect": "a-b",
+  "source": "inferred",
+  "verify": true,
+  "note": "match_end=1: конец текста как разделитель"
+ },
+ {
+  "id": "text-203",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(12345,3)",
+  "expect": "12",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-204",
+  "fn": "TEXTBEFORE",
+  "cells": {},
+  "formula": "=TEXTBEFORE(\"a, b\",\", \")",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-205",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b-c\",\"-\")",
+  "expect": "b-c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-206",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b-c\",\"-\",2)",
+  "expect": "c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-207",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b-c\",\"-\",-1)",
+  "expect": "c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-208",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b-c\",\"-\",-2)",
+  "expect": "b-c",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-209",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"abc\",\"-\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-210",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b-c\",\"-\",4)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-211",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a--b\",\"--\")",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-212",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b\",\"-\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-213",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"aXb\",\"x\",1,1)",
+  "expect": "b",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-214",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"abc\",\"\")",
+  "expect": "abc",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-215",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"a-b\",\"-\",2,0,1)",
+  "expect": "",
+  "source": "inferred",
+  "verify": true,
+  "note": "match_end=1"
+ },
+ {
+  "id": "text-216",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"abc\",\"-\",1,0,0,\"?\")",
+  "expect": "?",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-217",
+  "fn": "TEXTAFTER",
+  "cells": {},
+  "formula": "=TEXTAFTER(\"user@mail.example\",\"@\")",
+  "expect": "mail.example",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-218",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(65)",
+  "expect": "A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-219",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(97)",
+  "expect": "a",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-220",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(32)",
+  "expect": " ",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-221",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-222",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(256)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-223",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(10)",
+  "expect": "\n",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-224",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(65.9)",
+  "expect": "A",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-225",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(\"66\")",
+  "expect": "B",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-226",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-227",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(A1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-228",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(128)",
+  "expect": "€",
+  "source": "inferred",
+  "verify": true,
+  "note": "Windows-1252; на Mac иначе"
+ },
+ {
+  "id": "text-229",
+  "fn": "CHAR",
+  "cells": {},
+  "formula": "=CHAR(255)",
+  "expect": "ÿ",
+  "source": "inferred",
+  "verify": true,
+  "note": "Windows-1252; на Mac иначе"
+ },
+ {
+  "id": "text-230",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(\"A\")",
+  "expect": 65,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-231",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(\"ABC\")",
+  "expect": 65,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-232",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(\"\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-233",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(1)",
+  "expect": 49,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-234",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(\" \")",
+  "expect": 32,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-235",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(\"a\")",
+  "expect": 97,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-236",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(A1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-237",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(CHAR(200))",
+  "expect": 200,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-238",
+  "fn": "CODE",
+  "cells": {},
+  "formula": "=CODE(TRUE)",
+  "expect": 84,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-239",
+  "fn": "CODE",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=CODE(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-240",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.567,\"0\")",
+  "expect": "1235",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-241",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.567,\"0.00\")",
+  "expect": "1234.57",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-242",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.567,\"#,##0\")",
+  "expect": "1,235",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-243",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.567,\"#,##0.00\")",
+  "expect": "1,234.57",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-244",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.256,\"0%\")",
+  "expect": "26%",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-245",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.256,\"0.0%\")",
+  "expect": "25.6%",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-246",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"yyyy-mm-dd\")",
+  "expect": "2023-03-15",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-247",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"dd.mm.yyyy\")",
+  "expect": "15.03.2023",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-248",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"mm/dd/yyyy\")",
+  "expect": "03/15/2023",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-249",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"d mmm yyyy\")",
+  "expect": "15 Mar 2023",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-250",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"mmmm\")",
+  "expect": "March",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-251",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"mmm\")",
+  "expect": "Mar",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-252",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"dddd\")",
+  "expect": "Wednesday",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-253",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"ddd\")",
+  "expect": "Wed",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-254",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.5,\"hh:mm\")",
+  "expect": "12:00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-255",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.75,\"hh:mm:ss\")",
+  "expect": "18:00:00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-256",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000.5,\"yyyy-mm-dd hh:mm\")",
+  "expect": "2023-03-15 12:00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-257",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(5,\"General\")",
+  "expect": "5",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-258",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1.5,\"General\")",
+  "expect": "1.5",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-259",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(5,\"0000\")",
+  "expect": "0005",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-260",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(-5,\"0.00\")",
+  "expect": "-5.00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-261",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0,\"0.00\")",
+  "expect": "0.00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-262",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.5,\"0\")",
+  "expect": "1",
+  "source": "docs",
+  "verify": false,
+  "note": "округление .5 вверх"
+ },
+ {
+  "id": "text-263",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(2.5,\"0\")",
+  "expect": "3",
+  "source": "docs",
+  "verify": false,
+  "note": "не банковское округление"
+ },
+ {
+  "id": "text-264",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234,\"#,##0.00\")",
+  "expect": "1,234.00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-265",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234567,\"#,##0\")",
+  "expect": "1,234,567",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-266",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(\"abc\",\"0\")",
+  "expect": "abc",
+  "source": "docs",
+  "verify": false,
+  "note": "текст возвращается как есть"
+ },
+ {
+  "id": "text-267",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(\"12\",\"0.00\")",
+  "expect": "12.00",
+  "source": "inferred",
+  "verify": true,
+  "note": "текст-число приводится"
+ },
+ {
+  "id": "text-268",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(A1,\"0\")",
+  "expect": "0",
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка = 0"
+ },
+ {
+  "id": "text-269",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(5,\"0 \"\"pcs\"\"\")",
+  "expect": "5 pcs",
+  "source": "docs",
+  "verify": false,
+  "note": "литерал в кавычках"
+ },
+ {
+  "id": "text-270",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(5,\"0\\x\")",
+  "expect": "5x",
+  "source": "inferred",
+  "verify": true,
+  "note": "литерал через обратную косую"
+ },
+ {
+  "id": "text-271",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.5,\"$#,##0.00\")",
+  "expect": "$1,234.50",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-272",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(TRUE,\"0\")",
+  "expect": "TRUE",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-273",
+  "fn": "TEXT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=TEXT(A1,\"0\")",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-274",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(-1234.5,\"#,##0.00\")",
+  "expect": "-1,234.50",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-275",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.05,\"0%\")",
+  "expect": "5%",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-276",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1,\"0.0\")",
+  "expect": "1.0",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-277",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"yy\")",
+  "expect": "23",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-278",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"m/d/yyyy\")",
+  "expect": "3/15/2023",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-279",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"dd\")",
+  "expect": "15",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-280",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"mm\")",
+  "expect": "03",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-281",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.5,\"h:mm AM/PM\")",
+  "expect": "12:00 PM",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-282",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.1234,\"0.0\")",
+  "expect": "0.1",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-283",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(12,\"00.0\")",
+  "expect": "12.0",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-284",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.5,\"#.00\")",
+  "expect": ".50",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "text-285",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.256,\"0.00%\")",
+  "expect": "25.60%",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-286",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(-0.001,\"0.00\")",
+  "expect": "-0.00",
+  "source": "inferred",
+  "verify": true,
+  "note": "Excel сохраняет знак минус"
+ },
+ {
+  "id": "text-287",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(0.00001,\"0.00\")",
+  "expect": "0.00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-288",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.567,\"#,##0.0\")",
+  "expect": "1,234.6",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-289",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000,\"dddd, d mmmm yyyy\")",
+  "expect": "Wednesday, 15 March 2023",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-290",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(45000.75,\"hh:mm\")",
+  "expect": "18:00",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-291",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=TEXT(1234.5,\"\")",
+  "expect": "",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой формат"
+ },
+ {
+  "id": "text-292",
+  "fn": "TEXT",
+  "cells": {},
+  "formula": "=\"Total: \"&TEXT(1234.5,\"#,##0.00\")",
+  "expect": "Total: 1,234.50",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "text-293",
+  "fn": "TEXT",
+  "cells": {
+   "A1": 0.05
+  },
+  "formula": "=TEXT(A1,\"0.0%\")",
+  "expect": "5.0%",
+  "source": "docs",
+  "verify": false
+ }
+]

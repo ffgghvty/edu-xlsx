@@ -1,0 +1,9617 @@
+[
+ {
+  "id": "filter-01",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:C5,B1:B5=\"East\")",
+  "expect": [
+   [
+    "Ann",
+    "East",
+    10
+   ],
+   [
+    "Cat",
+    "East",
+    30
+   ],
+   [
+    "Eve",
+    "East",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-02",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>15)",
+  "expect": [
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-03",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,(B1:B5=\"East\")*(C1:C5>5))",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "И через умножение"
+ },
+ {
+  "id": "filter-04",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,(B1:B5=\"West\")+(C1:C5>25))",
+  "expect": [
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ИЛИ через сложение"
+ },
+ {
+  "id": "filter-05",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>100)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "note": "пустой результат без if_empty"
+ },
+ {
+  "id": "filter-06",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>100,\"none\")",
+  "expect": [
+   [
+    "none"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-07",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>100,0)",
+  "expect": [
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-08",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,B1:B5=\"east\")",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра"
+ },
+ {
+  "id": "filter-09",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,A1:A5=\"Bob\")",
+  "expect": [
+   [
+    "Bob"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "одно совпадение — массив 1×1"
+ },
+ {
+  "id": "filter-10",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>0)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "все строки"
+ },
+ {
+  "id": "filter-11",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C3>0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "размеры include и array не совпадают"
+ },
+ {
+  "id": "filter-12",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,B1:B5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "include — текст"
+ },
+ {
+  "id": "filter-13",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(C1:C5,B1:B5=\"East\")",
+  "expect": [
+   [
+    10
+   ],
+   [
+    30
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-14",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:C5,C1:C5=20)",
+  "expect": [
+   [
+    "Bob",
+    "West",
+    20
+   ],
+   [
+    "Dan",
+    "West",
+    20
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ничья: порядок исходный"
+ },
+ {
+  "id": "filter-15",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:C5,(C1:C5>=10)*(C1:C5<=20))",
+  "expect": [
+   [
+    "Ann",
+    "East",
+    10
+   ],
+   [
+    "Bob",
+    "West",
+    20
+   ],
+   [
+    "Dan",
+    "West",
+    20
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-16",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,ISNUMBER(C1:C5))",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-17",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,NOT(B1:B5=\"East\"))",
+  "expect": [
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-18",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SUM(FILTER(C1:C5,B1:B5=\"East\"))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-19",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=ROWS(FILTER(A1:A5,C1:C5>15))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-20",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=COUNTA(FILTER(A1:A5,C1:C5>100,\"\"))",
+  "expect": 1,
+  "source": "docs",
+  "verify": true,
+  "note": "if_empty=\"\" даёт одну ячейку; COUNTA считает \"\" как непустую"
+ },
+ {
+  "id": "filter-21",
+  "fn": "FILTER",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "E1": 5,
+   "A2": 1,
+   "B2": 0,
+   "C2": 1,
+   "D2": 0,
+   "E2": 1
+  },
+  "formula": "=FILTER(A1:E1,A2:E2)",
+  "expect": [
+   [
+    1,
+    3,
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "фильтр по столбцам"
+ },
+ {
+  "id": "filter-22",
+  "fn": "FILTER",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "E1": 5,
+   "A2": 0,
+   "B2": 0,
+   "C2": 0,
+   "D2": 0,
+   "E2": 0
+  },
+  "formula": "=FILTER(A1:E1,A2:E2)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-23",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 1,
+   "A2": "Bob",
+   "A3": "Cat",
+   "B3": 1
+  },
+  "formula": "=FILTER(A1:A3,B1:B3)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пустая include = FALSE"
+ },
+ {
+  "id": "filter-24",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 2,
+   "A2": "Bob",
+   "B2": 0,
+   "A3": "Cat",
+   "B3": -1
+  },
+  "formula": "=FILTER(A1:A3,B1:B3)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "любое ненулевое = TRUE"
+ },
+ {
+  "id": "filter-25",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 10,
+   "A2": "Bob",
+   "B2": "'5",
+   "A3": "Cat",
+   "B3": 3
+  },
+  "formula": "=FILTER(A1:A3,B1:B3>5)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "текст-число \"5\" > 5 истинно (текст больше числа)"
+ },
+ {
+  "id": "filter-26",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 10,
+   "A2": "Bob",
+   "B2": 20,
+   "A3": "Cat",
+   "B3": 30
+  },
+  "formula": "=FILTER(A1:A3,B1:B3=20)",
+  "expect": [
+   [
+    "Bob"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-27",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": true,
+   "A2": "Bob",
+   "B2": false,
+   "A3": "Cat",
+   "B3": true
+  },
+  "formula": "=FILTER(A1:A3,B1:B3)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "include — логические"
+ },
+ {
+  "id": "filter-28",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 10,
+   "B2": 20,
+   "A3": "Cat",
+   "B3": 30
+  },
+  "formula": "=FILTER(A1:B3,B1:B3>15)",
+  "expect": [
+   [
+    0,
+    20
+   ],
+   [
+    "Cat",
+    30
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустая ячейка в результате показывается как 0"
+ },
+ {
+  "id": "filter-29",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": 1,
+   "A2": "Bob",
+   "B2": "=NA()"
+  },
+  "formula": "=FILTER(A1:A2,B1:B2)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "ошибка в include: в Excel результат — ошибка в соответствующей строке? проверить"
+ },
+ {
+  "id": "filter-30",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,C1:C5>15,\"n\")",
+  "expect": [
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "if_empty не используется, если результат есть"
+ },
+ {
+  "id": "filter-31",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=FILTER(A1:A5,LEN(A1:A5)=3)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "filter-32",
+  "fn": "FILTER",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=COUNT(FILTER(C1:C5,B1:B5=\"West\"))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-01",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2,
+   "A4": 5,
+   "A5": 4
+  },
+  "formula": "=SORT(A1:A5)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-02",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2,
+   "A4": 5,
+   "A5": 4
+  },
+  "formula": "=SORT(A1:A5,1,-1)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    3
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-03",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2,
+   "A4": 5,
+   "A5": 4
+  },
+  "formula": "=SORT(A1:A5,,-1)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    3
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пропущенный sort_index = 1"
+ },
+ {
+  "id": "sort-04",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6)",
+  "expect": [
+   [
+    "a",
+    3
+   ],
+   [
+    "a",
+    1
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "b",
+    3
+   ],
+   [
+    "c",
+    1
+   ],
+   [
+    "c",
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ничьи по столбцу 1 сохраняют исходный порядок"
+ },
+ {
+  "id": "sort-05",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,2)",
+  "expect": [
+   [
+    "c",
+    1
+   ],
+   [
+    "a",
+    1
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "c",
+    2
+   ],
+   [
+    "a",
+    3
+   ],
+   [
+    "b",
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "устойчивая сортировка"
+ },
+ {
+  "id": "sort-06",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,2,-1)",
+  "expect": [
+   [
+    "a",
+    3
+   ],
+   [
+    "b",
+    3
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "c",
+    2
+   ],
+   [
+    "c",
+    1
+   ],
+   [
+    "a",
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "убывание: ничьи в исходном порядке"
+ },
+ {
+  "id": "sort-07",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,1,-1)",
+  "expect": [
+   [
+    "c",
+    1
+   ],
+   [
+    "c",
+    2
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "b",
+    3
+   ],
+   [
+    "a",
+    3
+   ],
+   [
+    "a",
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-08",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "sort_index вне диапазона"
+ },
+ {
+  "id": "sort-09",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-10",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,1,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "sort_order только 1 или -1"
+ },
+ {
+  "id": "sort-11",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "a",
+   "B2": 3,
+   "A3": "c",
+   "B3": 1,
+   "A4": "a",
+   "B4": 1,
+   "A5": "b",
+   "B5": 3,
+   "A6": "c",
+   "B6": 2
+  },
+  "formula": "=SORT(A1:B6,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-12",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "A2": "A",
+   "A3": "B",
+   "A4": "c"
+  },
+  "formula": "=SORT(A1:A4)",
+  "expect": [
+   [
+    "A"
+   ],
+   [
+    "b"
+   ],
+   [
+    "B"
+   ],
+   [
+    "c"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра; b и B — ничья, исходный порядок"
+ },
+ {
+  "id": "sort-13",
+  "fn": "SORT",
+  "cells": {
+   "A1": "b",
+   "A2": "A",
+   "A3": "B",
+   "A4": "c"
+  },
+  "formula": "=SORT(A1:A4,1,-1)",
+  "expect": [
+   [
+    "c"
+   ],
+   [
+    "b"
+   ],
+   [
+    "B"
+   ],
+   [
+    "A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-14",
+  "fn": "SORT",
+  "cells": {
+   "A1": "x",
+   "A2": 5,
+   "A3": true,
+   "A4": 2
+  },
+  "formula": "=SORT(A1:A4)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    "x"
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "числа < текст < логические"
+ },
+ {
+  "id": "sort-15",
+  "fn": "SORT",
+  "cells": {
+   "A1": "x",
+   "A2": 5,
+   "A3": true,
+   "A4": 2
+  },
+  "formula": "=SORT(A1:A4,1,-1)",
+  "expect": [
+   [
+    true
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-16",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A3": 1
+  },
+  "formula": "=SORT(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустые — в конец, показываются как 0"
+ },
+ {
+  "id": "sort-17",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A3": 1
+  },
+  "formula": "=SORT(A1:A3,1,-1)",
+  "expect": [
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустые в конце и при убывании"
+ },
+ {
+  "id": "sort-18",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "B1": 1,
+   "C1": 4,
+   "D1": 2
+  },
+  "formula": "=SORT(A1:D1,1,1,TRUE)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "by_col"
+ },
+ {
+  "id": "sort-19",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "B1": 1,
+   "C1": 4,
+   "D1": 2
+  },
+  "formula": "=SORT(A1:D1,1,-1,TRUE)",
+  "expect": [
+   [
+    4,
+    3,
+    2,
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-20",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "B1": 1,
+   "C1": 4,
+   "D1": 2
+  },
+  "formula": "=SORT(A1:D1)",
+  "expect": [
+   [
+    3,
+    1,
+    4,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "одна строка: сортировать нечего"
+ },
+ {
+  "id": "sort-21",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "B1": 1,
+   "C1": 2,
+   "A2": "c",
+   "B2": "a",
+   "C2": "b"
+  },
+  "formula": "=SORT(A1:C2,2,1,TRUE)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    "a",
+    "b",
+    "c"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "сортировка столбцов по 2-й строке"
+ },
+ {
+  "id": "sort-22",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "B1": 1,
+   "C1": 2,
+   "A2": "c",
+   "B2": "a",
+   "C2": "b"
+  },
+  "formula": "=SORT(A1:C2,3,1,TRUE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-23",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2
+  },
+  "formula": "=SORT(A1:A3,1,1,FALSE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-24",
+  "fn": "SORT",
+  "cells": {
+   "A1": 10,
+   "A2": 9,
+   "A3": 100,
+   "A4": 1
+  },
+  "formula": "=SORT(A1:A4)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    100
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "числа — по значению"
+ },
+ {
+  "id": "sort-25",
+  "fn": "SORT",
+  "cells": {
+   "A1": "'10",
+   "A2": "'9",
+   "A3": "'100",
+   "A4": "'1"
+  },
+  "formula": "=SORT(A1:A4)",
+  "expect": [
+   [
+    "1"
+   ],
+   [
+    "10"
+   ],
+   [
+    "100"
+   ],
+   [
+    "9"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "текст-числа сортируются как текст"
+ },
+ {
+  "id": "sort-26",
+  "fn": "SORT",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=SORT(A1)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-27",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2
+  },
+  "formula": "=SUM(SORT(A1:A3))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-28",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2
+  },
+  "formula": "=INDEX(SORT(A1:A3),1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "минимум"
+ },
+ {
+  "id": "sort-29",
+  "fn": "SORT",
+  "cells": {
+   "A1": 3,
+   "A2": 1,
+   "A3": 2
+  },
+  "formula": "=INDEX(SORT(A1:A3,1,-1),1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-30",
+  "fn": "SORT",
+  "cells": {
+   "A1": -1,
+   "A2": -10,
+   "A3": 0,
+   "A4": 5
+  },
+  "formula": "=SORT(A1:A4)",
+  "expect": [
+   [
+    -10
+   ],
+   [
+    -1
+   ],
+   [
+    0
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-31",
+  "fn": "SORT",
+  "cells": {
+   "A1": 1.5,
+   "A2": 1.25,
+   "A3": 1.75
+  },
+  "formula": "=SORT(A1:A3,1,-1)",
+  "expect": [
+   [
+    1.75
+   ],
+   [
+    1.5
+   ],
+   [
+    1.25
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sort-32",
+  "fn": "SORT",
+  "cells": {
+   "A1": "=NA()",
+   "A2": 1,
+   "A3": "a"
+  },
+  "formula": "=SORT(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "a"
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "ошибки — в конец"
+ },
+ {
+  "id": "sortby-01",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,C1:C5)",
+  "expect": [
+   [
+    "Eve"
+   ],
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ничья Bob/Dan — исходный порядок"
+ },
+ {
+  "id": "sortby-02",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,C1:C5,-1)",
+  "expect": [
+   [
+    "Cat"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Ann"
+   ],
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "при убывании ничья сохраняет порядок"
+ },
+ {
+  "id": "sortby-03",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,B1:B5,1,C1:C5,-1)",
+  "expect": [
+   [
+    "Cat"
+   ],
+   [
+    "Ann"
+   ],
+   [
+    "Eve"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "два ключа"
+ },
+ {
+  "id": "sortby-04",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,B1:B5,-1,C1:C5,1)",
+  "expect": [
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Eve"
+   ],
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sortby-05",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:C5,C1:C5,-1)",
+  "expect": [
+   [
+    "Cat",
+    "East",
+    30
+   ],
+   [
+    "Bob",
+    "West",
+    20
+   ],
+   [
+    "Dan",
+    "West",
+    20
+   ],
+   [
+    "Ann",
+    "East",
+    10
+   ],
+   [
+    "Eve",
+    "East",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sortby-06",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(C1:C5,A1:A5,-1)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    20
+   ],
+   [
+    30
+   ],
+   [
+    20
+   ],
+   [
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ключ не входит в результат"
+ },
+ {
+  "id": "sortby-07",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,C1:C4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "ключ другой длины"
+ },
+ {
+  "id": "sortby-08",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,B1:C5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "ключ — не вектор"
+ },
+ {
+  "id": "sortby-09",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,C1:C5,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "sortby-10",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,C1:C5,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "sortby-11",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,B1:B5)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Cat"
+   ],
+   [
+    "Eve"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ключ-текст"
+ },
+ {
+  "id": "sortby-12",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORTBY(A1:A5,LEN(A1:A5)*0+C1:C5)",
+  "expect": [
+   [
+    "Eve"
+   ],
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Dan"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ключ — вычисляемый массив"
+ },
+ {
+  "id": "sortby-13",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 20,
+   "B2": 10,
+   "C2": 40,
+   "D2": 30
+  },
+  "formula": "=SORTBY(A1:D1,A2:D2)",
+  "expect": [
+   [
+    2,
+    1,
+    4,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "горизонтально"
+ },
+ {
+  "id": "sortby-14",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 20,
+   "B2": 10,
+   "C2": 40,
+   "D2": 30
+  },
+  "formula": "=SORTBY(A1:D1,A2:D2,-1)",
+  "expect": [
+   [
+    3,
+    4,
+    1,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sortby-15",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 20,
+   "B2": 10,
+   "C2": 40,
+   "D2": 30
+  },
+  "formula": "=SORTBY(A1:A4,A2:D2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "ориентации array и ключа не совпадают"
+ },
+ {
+  "id": "sortby-16",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "b",
+   "B1": 1,
+   "A2": "A",
+   "B2": 1,
+   "A3": "B",
+   "B3": 1
+  },
+  "formula": "=SORTBY(A1:A3,B1:B3)",
+  "expect": [
+   [
+    "b"
+   ],
+   [
+    "A"
+   ],
+   [
+    "B"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "все ключи равны — порядок исходный"
+ },
+ {
+  "id": "sortby-17",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "b",
+   "B1": 2,
+   "A2": "A",
+   "B2": 1,
+   "A3": "B",
+   "B3": 2
+  },
+  "formula": "=SORTBY(A1:A3,A1:A3)",
+  "expect": [
+   [
+    "A"
+   ],
+   [
+    "b"
+   ],
+   [
+    "B"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "сортировка по самому себе, без учёта регистра"
+ },
+ {
+  "id": "sortby-18",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "x",
+   "B1": 5,
+   "A2": "y",
+   "B2": 2,
+   "A3": "z",
+   "B3": 9
+  },
+  "formula": "=TAKE(SORTBY(A1:B3,B1:B3,-1),2)",
+  "expect": [
+   [
+    "z",
+    9
+   ],
+   [
+    "x",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "топ-2"
+ },
+ {
+  "id": "sortby-19",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "x",
+   "B1": 1,
+   "C1": "b",
+   "A2": "y",
+   "B2": 1,
+   "C2": "a",
+   "A3": "z",
+   "B3": 0,
+   "C3": "c"
+  },
+  "formula": "=SORTBY(A1:A3,B1:B3,-1,C1:C3,1)",
+  "expect": [
+   [
+    "y"
+   ],
+   [
+    "x"
+   ],
+   [
+    "z"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sortby-20",
+  "fn": "SORTBY",
+  "cells": {
+   "A1": "x",
+   "B1": 3,
+   "A2": "y",
+   "A3": "z",
+   "B3": 1
+  },
+  "formula": "=SORTBY(A1:A3,B1:B3)",
+  "expect": [
+   [
+    "z"
+   ],
+   [
+    "x"
+   ],
+   [
+    "y"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустой ключ — в конец"
+ },
+ {
+  "id": "unique-01",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=UNIQUE(A1:A7)",
+  "expect": [
+   [
+    "a"
+   ],
+   [
+    "B"
+   ],
+   [
+    "c"
+   ],
+   [
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "без учёта регистра, первое вхождение"
+ },
+ {
+  "id": "unique-02",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=UNIQUE(A1:A7,FALSE,TRUE)",
+  "expect": [
+   [
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "exactly_once"
+ },
+ {
+  "id": "unique-03",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=COUNTA(UNIQUE(A1:A7))",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-04",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=ROWS(UNIQUE(A1:A7,,TRUE))",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-05",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=SORT(UNIQUE(A1:A7))",
+  "expect": [
+   [
+    "a"
+   ],
+   [
+    "B"
+   ],
+   [
+    "c"
+   ],
+   [
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-06",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "A2": "B",
+   "A3": "b",
+   "A4": "c",
+   "A5": "A",
+   "A6": "c",
+   "A7": "d"
+  },
+  "formula": "=SORT(UNIQUE(A1:A7),1,-1)",
+  "expect": [
+   [
+    "d"
+   ],
+   [
+    "c"
+   ],
+   [
+    "B"
+   ],
+   [
+    "a"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-07",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "A5": 3,
+   "A6": 3,
+   "A7": 4
+  },
+  "formula": "=UNIQUE(A1:A7)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-08",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "A5": 3,
+   "A6": 3,
+   "A7": 4
+  },
+  "formula": "=UNIQUE(A1:A7,FALSE,TRUE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-09",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "A5": 3,
+   "A6": 3,
+   "A7": 4
+  },
+  "formula": "=UNIQUE(A1:A7,0,0)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-10",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 2,
+   "A4": 3,
+   "A5": 3,
+   "A6": 3,
+   "A7": 4
+  },
+  "formula": "=SUM(UNIQUE(A1:A7))",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-11",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": 1
+  },
+  "formula": "=UNIQUE(A1:A2,FALSE,TRUE)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет значений, встречающихся один раз"
+ },
+ {
+  "id": "unique-12",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=UNIQUE(A1)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-13",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "B1": 1,
+   "A2": "a",
+   "B2": 2,
+   "A3": "a",
+   "B3": 1,
+   "A4": "b",
+   "B4": 1,
+   "A5": "b",
+   "B5": 1
+  },
+  "formula": "=UNIQUE(A1:B5)",
+  "expect": [
+   [
+    "a",
+    1
+   ],
+   [
+    "a",
+    2
+   ],
+   [
+    "b",
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "уникальны строки целиком"
+ },
+ {
+  "id": "unique-14",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "B1": 1,
+   "A2": "a",
+   "B2": 2,
+   "A3": "a",
+   "B3": 1,
+   "A4": "b",
+   "B4": 1,
+   "A5": "b",
+   "B5": 1
+  },
+  "formula": "=UNIQUE(A1:B5,FALSE,TRUE)",
+  "expect": [
+   [
+    "a",
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-15",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "a",
+   "B1": 1,
+   "A2": "a",
+   "B2": 2,
+   "A3": "a",
+   "B3": 1,
+   "A4": "b",
+   "B4": 1,
+   "A5": "b",
+   "B5": 1
+  },
+  "formula": "=UNIQUE(A1:A5)",
+  "expect": [
+   [
+    "a"
+   ],
+   [
+    "b"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-16",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 1,
+   "D1": 3,
+   "E1": 2
+  },
+  "formula": "=UNIQUE(A1:E1,TRUE)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "by_col"
+ },
+ {
+  "id": "unique-17",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 1,
+   "D1": 3,
+   "E1": 2
+  },
+  "formula": "=UNIQUE(A1:E1,TRUE,TRUE)",
+  "expect": [
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-18",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 1,
+   "D1": 3,
+   "E1": 2
+  },
+  "formula": "=UNIQUE(A1:E1)",
+  "expect": [
+   [
+    1,
+    2,
+    1,
+    3,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "по строкам: одна строка — всё уникально"
+ },
+ {
+  "id": "unique-19",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 1,
+   "A2": "x",
+   "B2": "y",
+   "C2": "x"
+  },
+  "formula": "=UNIQUE(A1:C2,TRUE)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    "x",
+    "y"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "уникальные столбцы"
+ },
+ {
+  "id": "unique-20",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A4": 1
+  },
+  "formula": "=UNIQUE(A1:A4)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустые считаются одним значением, показываются 0"
+ },
+ {
+  "id": "unique-21",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "A2": "'1",
+   "A3": 1
+  },
+  "formula": "=UNIQUE(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "1"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "число 1 и текст \"1\" — разные"
+ },
+ {
+  "id": "unique-22",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": true,
+   "A2": false,
+   "A3": true,
+   "A4": 1
+  },
+  "formula": "=UNIQUE(A1:A4)",
+  "expect": [
+   [
+    true
+   ],
+   [
+    false
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "TRUE и 1 — разные"
+ },
+ {
+  "id": "unique-23",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "x",
+   "A2": "X",
+   "A3": "x "
+  },
+  "formula": "=UNIQUE(A1:A3)",
+  "expect": [
+   [
+    "x"
+   ],
+   [
+    "x "
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пробел в конце различает"
+ },
+ {
+  "id": "unique-24",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "x",
+   "A2": "X",
+   "A3": "x "
+  },
+  "formula": "=COUNTA(UNIQUE(A1:A3))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-25",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=UNIQUE(B1:B5)",
+  "expect": [
+   [
+    "East"
+   ],
+   [
+    "West"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-26",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=ROWS(UNIQUE(B1:B5))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-27",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=UNIQUE(FILTER(B1:B5,C1:C5>=10))",
+  "expect": [
+   [
+    "East"
+   ],
+   [
+    "West"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "DISTINCT … WHERE"
+ },
+ {
+  "id": "unique-28",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SORT(UNIQUE(FILTER(C1:C5,C1:C5>=10)))",
+  "expect": [
+   [
+    10
+   ],
+   [
+    20
+   ],
+   [
+    30
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "unique-29",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=UNIQUE(C1:C5,FALSE,TRUE)",
+  "expect": [
+   [
+    10
+   ],
+   [
+    30
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "20 встречается дважды"
+ },
+ {
+  "id": "unique-30",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": "=NA()",
+   "A2": "=NA()",
+   "A3": 1
+  },
+  "formula": "=UNIQUE(A1:A3)",
+  "expect": [
+   [
+    "#N/A"
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "одинаковые ошибки считаются равными"
+ },
+ {
+  "id": "unique-31",
+  "fn": "UNIQUE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=UNIQUE(A1:B2,TRUE,TRUE)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-01",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(5)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-02",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,3)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "по строкам"
+ },
+ {
+  "id": "sequence-03",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(1,4)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-04",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,1,10)",
+  "expect": [
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-05",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,2,1,2)",
+  "expect": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-06",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,1,10,-5)",
+  "expect": [
+   [
+    10
+   ],
+   [
+    5
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-07",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,2,0,0.5)",
+  "expect": [
+   [
+    0,
+    0.5
+   ],
+   [
+    1,
+    1.5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-08",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,,5)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "cols пропущен = 1"
+ },
+ {
+  "id": "sequence-09",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,2,,2)",
+  "expect": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "start пропущен = 1"
+ },
+ {
+  "id": "sequence-10",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,1,1,0)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-11",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,1,-1)",
+  "expect": [
+   [
+    -1
+   ],
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-12",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,3,10,10)",
+  "expect": [
+   [
+    10,
+    20,
+    30
+   ],
+   [
+    40,
+    50,
+    60
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-13",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-14",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "отрицательное rows: #VALUE! или #CALC!? (0 → #CALC!)"
+ },
+ {
+  "id": "sequence-15",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(1,0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-16",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-17",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2.9)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "нецелое число строк усекается"
+ },
+ {
+  "id": "sequence-18",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(1)",
+  "expect": [
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-19",
+  "fn": "SEQUENCE",
+  "cells": {
+   "A1": 3
+  },
+  "formula": "=SEQUENCE(A1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-20",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3)*2",
+  "expect": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-21",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SUM(SEQUENCE(10))",
+  "expect": 55,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-22",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SUM(SEQUENCE(4)^2)",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-23",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(3,1,DATE(2024,1,1))",
+  "expect": [
+   [
+    45292
+   ],
+   [
+    45293
+   ],
+   [
+    45294
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "даты — числа"
+ },
+ {
+  "id": "sequence-24",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(1,3,1,1)+SEQUENCE(2,1,0,10)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    11,
+    12,
+    13
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "строка + столбец = таблица"
+ },
+ {
+  "id": "sequence-25",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=ROWS(SEQUENCE(7,2))",
+  "expect": 7,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-26",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=COLUMNS(SEQUENCE(7,2))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-27",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,2,5,-1)",
+  "expect": [
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-28",
+  "fn": "SEQUENCE",
+  "cells": {
+   "A1": true
+  },
+  "formula": "=SEQUENCE(A1)",
+  "expect": [
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "TRUE как число"
+ },
+ {
+  "id": "sequence-29",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=INDEX(SEQUENCE(5),3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sequence-30",
+  "fn": "SEQUENCE",
+  "cells": {},
+  "formula": "=SEQUENCE(2,2,1,0.1)",
+  "expect": [
+   [
+    1,
+    1.1
+   ],
+   [
+    1.2,
+    1.3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-01",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-02",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,1,3)",
+  "expect": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-03",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,-1)",
+  "expect": [
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "отрицательный индекс — с конца"
+ },
+ {
+  "id": "choosecols-04",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,4,1)",
+  "expect": [
+   [
+    4,
+    1
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    12,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "порядок как в аргументах"
+ },
+ {
+  "id": "choosecols-05",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,2,2)",
+  "expect": [
+   [
+    2,
+    2
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "повторы разрешены"
+ },
+ {
+  "id": "choosecols-06",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,-1,-4)",
+  "expect": [
+   [
+    4,
+    1
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    12,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-07",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-08",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-09",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,-5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-10",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,1,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "одна ошибка — весь результат ошибка"
+ },
+ {
+  "id": "choosecols-11",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-12",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=SUM(CHOOSECOLS(A1:D3,2,4))",
+  "expect": 42,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-13",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,1,2,3,4)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-14",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSECOLS(A1:D3,2.9)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    6
+   ],
+   [
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "нецелый индекс усекается"
+ },
+ {
+  "id": "choosecols-15",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=CHOOSECOLS(A1:C5,3,1)",
+  "expect": [
+   [
+    10,
+    "Ann"
+   ],
+   [
+    20,
+    "Bob"
+   ],
+   [
+    30,
+    "Cat"
+   ],
+   [
+    20,
+    "Dan"
+   ],
+   [
+    5,
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-16",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=CHOOSECOLS(A1:A3,1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-17",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=CHOOSECOLS(A1:A3,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "choosecols-18",
+  "fn": "CHOOSECOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=CHOOSECOLS(A1:B2,2)",
+  "expect": [
+   [
+    0
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "chooserows-01",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,1)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-02",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,3,1)",
+  "expect": [
+   [
+    9,
+    10,
+    11,
+    12
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-03",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,-1)",
+  "expect": [
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-04",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,2,2)",
+  "expect": [
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-05",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,1,-1)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-06",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,-1,-2,-3)",
+  "expect": [
+   [
+    9,
+    10,
+    11,
+    12
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-07",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-08",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-09",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,-4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-10",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=CHOOSEROWS(A1:D3,1,0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-11",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=SUM(CHOOSEROWS(A1:D3,1,3))",
+  "expect": 52,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-12",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=CHOOSEROWS(A1:C5,2,4)",
+  "expect": [
+   [
+    "Bob",
+    "West",
+    20
+   ],
+   [
+    "Dan",
+    "West",
+    20
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-13",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=CHOOSEROWS(A1:A5,-2)",
+  "expect": [
+   [
+    "Dan"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-14",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3
+  },
+  "formula": "=CHOOSEROWS(A1:C1,1)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "chooserows-15",
+  "fn": "CHOOSEROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3
+  },
+  "formula": "=CHOOSEROWS(A1:C1,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-01",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,1)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-02",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,2)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-03",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,-1)",
+  "expect": [
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-04",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,-2)",
+  "expect": [
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-05",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,,2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "rows пропущен — все строки"
+ },
+ {
+  "id": "take-06",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,,-1)",
+  "expect": [
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-07",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,2,2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-08",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,-2,-2)",
+  "expect": [
+   [
+    7,
+    8
+   ],
+   [
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-09",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,1,-2)",
+  "expect": [
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-10",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,10)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "больше, чем есть — берётся всё"
+ },
+ {
+  "id": "take-11",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,-10,10)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-12",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,2,10)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-13",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-14",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,,0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-15",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,1,0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-16",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-17",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=TAKE(A1:D3,2.7)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "нецелое усекается"
+ },
+ {
+  "id": "take-18",
+  "fn": "TAKE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TAKE(SORTBY(A1:C5,C1:C5,-1),2)",
+  "expect": [
+   [
+    "Cat",
+    "East",
+    30
+   ],
+   [
+    "Bob",
+    "West",
+    20
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "топ-N: LIMIT"
+ },
+ {
+  "id": "take-19",
+  "fn": "TAKE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TAKE(SORT(C1:C5,1,-1),3)",
+  "expect": [
+   [
+    30
+   ],
+   [
+    20
+   ],
+   [
+    20
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-20",
+  "fn": "TAKE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TAKE(A1:A5,3)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-21",
+  "fn": "TAKE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TAKE(A1:A5,-1)",
+  "expect": [
+   [
+    "Eve"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-22",
+  "fn": "TAKE",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SUM(TAKE(C1:C5,2))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-23",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4
+  },
+  "formula": "=TAKE(A1:D1,,2)",
+  "expect": [
+   [
+    1,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-24",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4
+  },
+  "formula": "=TAKE(A1:D1,1,-1)",
+  "expect": [
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "take-25",
+  "fn": "TAKE",
+  "cells": {
+   "A1": 5
+  },
+  "formula": "=TAKE(A1,1)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-01",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,1)",
+  "expect": [
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-02",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,-1)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-03",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,,1)",
+  "expect": [
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-04",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,,-1)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    9,
+    10,
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-05",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,1,1)",
+  "expect": [
+   [
+    6,
+    7,
+    8
+   ],
+   [
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-06",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,-1,-1)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    5,
+    6,
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-07",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,1,-1)",
+  "expect": [
+   [
+    5,
+    6,
+    7
+   ],
+   [
+    9,
+    10,
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-08",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,2)",
+  "expect": [
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-09",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,0)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "0 — ничего не убирать"
+ },
+ {
+  "id": "drop-10",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,0,0)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-11",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,3)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "note": "убрали всё"
+ },
+ {
+  "id": "drop-12",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,10)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-13",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,,4)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-14",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,-3)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-15",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,1,4)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-16",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "A2": 5,
+   "B2": 6,
+   "C2": 7,
+   "D2": 8,
+   "A3": 9,
+   "B3": 10,
+   "C3": 11,
+   "D3": 12
+  },
+  "formula": "=DROP(A1:D3,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-17",
+  "fn": "DROP",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=DROP(A1:C5,1,1)",
+  "expect": [
+   [
+    "West",
+    20
+   ],
+   [
+    "East",
+    30
+   ],
+   [
+    "West",
+    20
+   ],
+   [
+    "East",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-18",
+  "fn": "DROP",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=DROP(SORT(C1:C5),1)",
+  "expect": [
+   [
+    10
+   ],
+   [
+    20
+   ],
+   [
+    20
+   ],
+   [
+    30
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "без минимума"
+ },
+ {
+  "id": "drop-19",
+  "fn": "DROP",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=DROP(A1:A5,-2)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "Cat"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-20",
+  "fn": "DROP",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=ROWS(DROP(A1:C5,2))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-21",
+  "fn": "DROP",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=COLUMNS(DROP(A1:C5,,1))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "drop-22",
+  "fn": "DROP",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4
+  },
+  "formula": "=DROP(A1:D1,,2)",
+  "expect": [
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-01",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5
+  },
+  "formula": "=VSTACK(A1:A3,B1:B2)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-02",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(A1:B2,D1:D2)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ],
+   [
+    "x",
+    "#N/A"
+   ],
+   [
+    "y",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "разная ширина — дополнение #N/A"
+ },
+ {
+  "id": "vstack-03",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(D1:D2,A1:B2)",
+  "expect": [
+   [
+    "x",
+    "#N/A"
+   ],
+   [
+    "y",
+    "#N/A"
+   ],
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-04",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(A1:B1,5)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    5,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-05",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(5,A1:B1)",
+  "expect": [
+   [
+    5,
+    "#N/A"
+   ],
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-06",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(A1:B2)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "один аргумент"
+ },
+ {
+  "id": "vstack-07",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(A1:B1,A2:B2,A1:B1)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ],
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-08",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=VSTACK(D1,D2,\"z\",TRUE)",
+  "expect": [
+   [
+    "x"
+   ],
+   [
+    "y"
+   ],
+   [
+    "z"
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-09",
+  "fn": "VSTACK",
+  "cells": {},
+  "formula": "=VSTACK(1,2,3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-10",
+  "fn": "VSTACK",
+  "cells": {},
+  "formula": "=VSTACK(SEQUENCE(2),SEQUENCE(2,1,10))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-11",
+  "fn": "VSTACK",
+  "cells": {},
+  "formula": "=VSTACK(SEQUENCE(1,3),SEQUENCE(1,2))",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-12",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d",
+   "D1": "x",
+   "D2": "y"
+  },
+  "formula": "=SUM(VSTACK(1,2,3))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-13",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": 1,
+   "A3": 3
+  },
+  "formula": "=VSTACK(A1:A3,A1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "vstack-14",
+  "fn": "VSTACK",
+  "cells": {},
+  "formula": "=VSTACK(NA(),1)",
+  "expect": [
+   [
+    "#N/A"
+   ],
+   [
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "ошибка как значение"
+ },
+ {
+  "id": "vstack-15",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=VSTACK(A1:B2,A1:B2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "UNION ALL"
+ },
+ {
+  "id": "vstack-16",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "Ann",
+   "A2": "Bob"
+  },
+  "formula": "=UNIQUE(VSTACK(A1:A2,A1:A2))",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "UNION"
+ },
+ {
+  "id": "vstack-17",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": "Ann",
+   "A2": "Bob"
+  },
+  "formula": "=ROWS(VSTACK(A1:A2,A1:A2,A1:A2))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "vstack-18",
+  "fn": "VSTACK",
+  "cells": {
+   "A1": 3,
+   "A2": 1
+  },
+  "formula": "=SORT(VSTACK(A1:A2,2))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-01",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(A1:A3,C1:C3)",
+  "expect": [
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-02",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(A1:A3,B1:B2)",
+  "expect": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "разная высота — дополнение #N/A"
+ },
+ {
+  "id": "hstack-03",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(B1:B2,A1:A3)",
+  "expect": [
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    "#N/A",
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-04",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(A1:A3,B1:B2,C1:C3)",
+  "expect": [
+   [
+    1,
+    4,
+    7
+   ],
+   [
+    2,
+    5,
+    8
+   ],
+   [
+    3,
+    "#N/A",
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-05",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-06",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(A1:A3,5)",
+  "expect": [
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    "#N/A"
+   ],
+   [
+    3,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-07",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=HSTACK(5,A1:A3)",
+  "expect": [
+   [
+    5,
+    1
+   ],
+   [
+    "#N/A",
+    2
+   ],
+   [
+    "#N/A",
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-08",
+  "fn": "HSTACK",
+  "cells": {},
+  "formula": "=HSTACK(1,2,3)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-09",
+  "fn": "HSTACK",
+  "cells": {},
+  "formula": "=HSTACK(SEQUENCE(2),SEQUENCE(2,1,10))",
+  "expect": [
+   [
+    1,
+    10
+   ],
+   [
+    2,
+    11
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-10",
+  "fn": "HSTACK",
+  "cells": {},
+  "formula": "=HSTACK(SEQUENCE(2,2),SEQUENCE(1,1,9))",
+  "expect": [
+   [
+    1,
+    2,
+    9
+   ],
+   [
+    3,
+    4,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-11",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "C1": 7,
+   "C2": 8,
+   "C3": 9
+  },
+  "formula": "=SUM(HSTACK(A1:A3,C1:C3))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-12",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=HSTACK(A1:A5,SEQUENCE(5))",
+  "expect": [
+   [
+    "Ann",
+    1
+   ],
+   [
+    "Bob",
+    2
+   ],
+   [
+    "Cat",
+    3
+   ],
+   [
+    "Dan",
+    4
+   ],
+   [
+    "Eve",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "нумерация"
+ },
+ {
+  "id": "hstack-13",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=HSTACK(A1:A5,C1:C5*2)",
+  "expect": [
+   [
+    "Ann",
+    20
+   ],
+   [
+    "Bob",
+    40
+   ],
+   [
+    "Cat",
+    60
+   ],
+   [
+    "Dan",
+    40
+   ],
+   [
+    "Eve",
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "вычисляемый столбец"
+ },
+ {
+  "id": "hstack-14",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1
+  },
+  "formula": "=HSTACK(A1:A2,A1:A2)",
+  "expect": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустые → 0"
+ },
+ {
+  "id": "hstack-15",
+  "fn": "HSTACK",
+  "cells": {},
+  "formula": "=HSTACK(\"a\",\"b\")",
+  "expect": [
+   [
+    "a",
+    "b"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "hstack-16",
+  "fn": "HSTACK",
+  "cells": {
+   "A1": 1,
+   "B1": 2
+  },
+  "formula": "=HSTACK(A1:B1,A1:B1)",
+  "expect": [
+   [
+    1,
+    2,
+    1,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-01",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "по строкам"
+ },
+ {
+  "id": "tocol-02",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2,0,TRUE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    3
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "scan_by_column"
+ },
+ {
+  "id": "tocol-03",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2,,TRUE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    3
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ignore пропущен"
+ },
+ {
+  "id": "tocol-04",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2,0,FALSE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-05",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOCOL(A1:C2,1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "#N/A"
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ignore 1 — пустые"
+ },
+ {
+  "id": "tocol-06",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOCOL(A1:C2,3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ignore 3 — пустые и ошибки"
+ },
+ {
+  "id": "tocol-07",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOCOL(A1:C2,2)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "ignore 2 — ошибки; пустые → 0"
+ },
+ {
+  "id": "tocol-08",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOCOL(A1:C2)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    "#N/A"
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "ничего не пропускается"
+ },
+ {
+  "id": "tocol-09",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOCOL(A1:C2,3,TRUE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "x"
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "по столбцам: 1,x,(пусто,5),(#N/A,пусто) → 1,x,5"
+ },
+ {
+  "id": "tocol-10",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=COUNTA(TOCOL(A1:C2,3))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-11",
+  "fn": "TOCOL",
+  "cells": {},
+  "formula": "=TOCOL(5)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-12",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=TOCOL(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-13",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3
+  },
+  "formula": "=TOCOL(A1:C1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-14",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2,4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "ignore только 0–3"
+ },
+ {
+  "id": "tocol-15",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOCOL(A1:C2,-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "tocol-16",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": "=NA()",
+   "B1": "=NA()"
+  },
+  "formula": "=TOCOL(A1:B1,2)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "note": "всё пропущено"
+ },
+ {
+  "id": "tocol-17",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": "a",
+   "C1": true
+  },
+  "formula": "=TOCOL(A1:C1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    "a"
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-18",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=SUM(TOCOL(A1:C2))",
+  "expect": 21,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-19",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=ROWS(TOCOL(A1:C2))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-20",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TOCOL(A1:B2)",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "East"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "West"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-21",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=UNIQUE(TOCOL(A1:B2,0,TRUE))",
+  "expect": [
+   [
+    "Ann"
+   ],
+   [
+    "Bob"
+   ],
+   [
+    "East"
+   ],
+   [
+    "West"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "tocol-22",
+  "fn": "TOCOL",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=TOCOL(A1:B2,0,TRUE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    2
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-01",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOROW(A1:C2)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-02",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOROW(A1:C2,0,TRUE)",
+  "expect": [
+   [
+    1,
+    4,
+    2,
+    5,
+    3,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-03",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOROW(A1:C2,,TRUE)",
+  "expect": [
+   [
+    1,
+    4,
+    2,
+    5,
+    3,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-04",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOROW(A1:C2,1)",
+  "expect": [
+   [
+    1,
+    "#N/A",
+    "x",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-05",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOROW(A1:C2,3)",
+  "expect": [
+   [
+    1,
+    "x",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-06",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOROW(A1:C2,2)",
+  "expect": [
+   [
+    1,
+    0,
+    "x",
+    5,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "torow-07",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "C1": "=NA()",
+   "A2": "x",
+   "B2": 5
+  },
+  "formula": "=TOROW(A1:C2,3,TRUE)",
+  "expect": [
+   [
+    1,
+    "x",
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "по столбцам: 1,x,5"
+ },
+ {
+  "id": "torow-08",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=TOROW(A1:A3)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-09",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3
+  },
+  "formula": "=TOROW(A1:C1)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-10",
+  "fn": "TOROW",
+  "cells": {},
+  "formula": "=TOROW(5)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-11",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TOROW(A1:C2,4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "torow-12",
+  "fn": "TOROW",
+  "cells": {
+   "A1": "=NA()",
+   "B1": "=NA()"
+  },
+  "formula": "=TOROW(A1:B1,2)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "torow-13",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=COLUMNS(TOROW(A1:C2))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-14",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=SUM(TOROW(A1:C2))",
+  "expect": 21,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "torow-15",
+  "fn": "TOROW",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=TOROW(UNIQUE(B1:B5))",
+  "expect": [
+   [
+    "East",
+    "West"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "список значений в строку"
+ },
+ {
+  "id": "torow-16",
+  "fn": "TOROW",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=TOROW(A1:B2,0,TRUE)",
+  "expect": [
+   [
+    1,
+    3,
+    2,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-01",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,3)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "pad по умолчанию #N/A"
+ },
+ {
+  "id": "wraprows-02",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,3,0)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    0,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-03",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,3,\"-\")",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    "-",
+    "-"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-04",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A6,2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-05",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A6,6)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-06",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A3,10)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    "#N/A",
+    "#N/A",
+    "#N/A",
+    "#N/A",
+    "#N/A",
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-07",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A4,1)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-08",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,7)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-09",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "E1": 5,
+   "F1": 6,
+   "G1": 7
+  },
+  "formula": "=WRAPROWS(A1:G1,3)",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ],
+   [
+    7,
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "вектор-строка"
+ },
+ {
+  "id": "wraprows-10",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "wraprows-11",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,-2)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "wraprows-12",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=WRAPROWS(A1:C2,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "не вектор"
+ },
+ {
+  "id": "wraprows-13",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-14",
+  "fn": "WRAPROWS",
+  "cells": {},
+  "formula": "=WRAPROWS(SEQUENCE(6),2)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-15",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPROWS(A1:A7,2.9)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "нецелое усекается"
+ },
+ {
+  "id": "wraprows-16",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=ROWS(WRAPROWS(A1:A7,3))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wraprows-17",
+  "fn": "WRAPROWS",
+  "cells": {},
+  "formula": "=WRAPROWS(5,2)",
+  "expect": [
+   [
+    5,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "скаляр"
+ },
+ {
+  "id": "wraprows-18",
+  "fn": "WRAPROWS",
+  "cells": {
+   "A1": "a",
+   "A2": "b",
+   "A3": "c",
+   "A4": "d"
+  },
+  "formula": "=WRAPROWS(A1:A4,2)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-01",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A7,3)",
+  "expect": [
+   [
+    1,
+    4,
+    7
+   ],
+   [
+    2,
+    5,
+    "#N/A"
+   ],
+   [
+    3,
+    6,
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "заполнение по столбцам"
+ },
+ {
+  "id": "wrapcols-02",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A7,3,0)",
+  "expect": [
+   [
+    1,
+    4,
+    7
+   ],
+   [
+    2,
+    5,
+    0
+   ],
+   [
+    3,
+    6,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-03",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A6,2)",
+  "expect": [
+   [
+    1,
+    3,
+    5
+   ],
+   [
+    2,
+    4,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-04",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A6,6)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-05",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A3,5)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    "#N/A"
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-06",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A4,1)",
+  "expect": [
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-07",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "D1": 4,
+   "E1": 5
+  },
+  "formula": "=WRAPCOLS(A1:E1,2,\"x\")",
+  "expect": [
+   [
+    1,
+    3,
+    5
+   ],
+   [
+    2,
+    4,
+    "x"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-08",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=WRAPCOLS(A1:A7,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "wrapcols-09",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=WRAPCOLS(A1:C2,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "wrapcols-10",
+  "fn": "WRAPCOLS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "A4": 4,
+   "A5": 5,
+   "A6": 6,
+   "A7": 7
+  },
+  "formula": "=COLUMNS(WRAPCOLS(A1:A7,3))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-11",
+  "fn": "WRAPCOLS",
+  "cells": {},
+  "formula": "=WRAPCOLS(SEQUENCE(6),3)",
+  "expect": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "wrapcols-12",
+  "fn": "WRAPCOLS",
+  "cells": {},
+  "formula": "=WRAPCOLS(5,2)",
+  "expect": [
+   [
+    5
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-01",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,3,3)",
+  "expect": [
+   [
+    "a",
+    "b",
+    "#N/A"
+   ],
+   [
+    "c",
+    "d",
+    "#N/A"
+   ],
+   [
+    "#N/A",
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-02",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=EXPAND(A1:B2,3,,0)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "cols пропущен — столько же"
+ },
+ {
+  "id": "expand-03",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 3,
+   "B2": 4
+  },
+  "formula": "=EXPAND(A1:B2,,3,0)",
+  "expect": [
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    3,
+    4,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "rows пропущен"
+ },
+ {
+  "id": "expand-04",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,2,3,\"-\")",
+  "expect": [
+   [
+    "a",
+    "b",
+    "-"
+   ],
+   [
+    "c",
+    "d",
+    "-"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-05",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,2,2)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-06",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,1,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "меньше исходного"
+ },
+ {
+  "id": "expand-07",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,2,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-08",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-09",
+  "fn": "EXPAND",
+  "cells": {},
+  "formula": "=EXPAND(5,2,2,0)",
+  "expect": [
+   [
+    5,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-10",
+  "fn": "EXPAND",
+  "cells": {},
+  "formula": "=EXPAND(5,1,1)",
+  "expect": [
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-11",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=EXPAND(A1:A2,2,4)",
+  "expect": [
+   [
+    1,
+    "#N/A",
+    "#N/A",
+    "#N/A"
+   ],
+   [
+    2,
+    "#N/A",
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-12",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=EXPAND(A1:A2,4,1,0)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-13",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=EXPAND(A1:A2,4,2,\"\")",
+  "expect": [
+   [
+    1,
+    ""
+   ],
+   [
+    2,
+    ""
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-14",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=ROWS(EXPAND(A1:A2,5))",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "rows без cols"
+ },
+ {
+  "id": "expand-15",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=SUM(EXPAND(A1:A2,4,2,0))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "expand-16",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": 1
+  },
+  "formula": "=EXPAND(A1:A2,3,1,9)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "пустая ячейка исходного → 0"
+ },
+ {
+  "id": "expand-17",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,3,2.5)",
+  "expect": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "c",
+    "d"
+   ],
+   [
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "нецелое усекается"
+ },
+ {
+  "id": "expand-18",
+  "fn": "EXPAND",
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "A2": "c",
+   "B2": "d"
+  },
+  "formula": "=EXPAND(A1:B2,3,3,NA())",
+  "expect": [
+   [
+    "a",
+    "b",
+    "#N/A"
+   ],
+   [
+    "c",
+    "d",
+    "#N/A"
+   ],
+   [
+    "#N/A",
+    "#N/A",
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-01",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3*B1:B3",
+  "expect": [
+   [
+    4
+   ],
+   [
+    10
+   ],
+   [
+    18
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "поэлементно"
+ },
+ {
+  "id": "arrayops-02",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=SUM(A1:A3*B1:B3)",
+  "expect": 32,
+  "source": "docs",
+  "verify": false,
+  "note": "сумма произведений"
+ },
+ {
+  "id": "arrayops-03",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=MAX(A1:A3*B1:B3)",
+  "expect": 18,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-04",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3+1",
+  "expect": [
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-05",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3&\"x\"",
+  "expect": [
+   [
+    "1x"
+   ],
+   [
+    "2x"
+   ],
+   [
+    "3x"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-06",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3>1",
+  "expect": [
+   [
+    false
+   ],
+   [
+    true
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-07",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=-A1:A3",
+  "expect": [
+   [
+    -1
+   ],
+   [
+    -2
+   ],
+   [
+    -3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-08",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=IF(A1:A3>1,\"y\",\"n\")",
+  "expect": [
+   [
+    "n"
+   ],
+   [
+    "y"
+   ],
+   [
+    "y"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-09",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3*C1:E1",
+  "expect": [
+   [
+    10,
+    20,
+    30
+   ],
+   [
+    20,
+    40,
+    60
+   ],
+   [
+    30,
+    60,
+    90
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "столбец × строка = таблица"
+ },
+ {
+  "id": "arrayops-10",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3*B1:B2",
+  "expect": [
+   [
+    4
+   ],
+   [
+    10
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "разные размеры — #N/A в лишних"
+ },
+ {
+  "id": "arrayops-11",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=SUM(--(A1:A3>1))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-12",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=SUM((A1:A3>1)*B1:B3)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-13",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SUM((B1:B5=\"East\")*C1:C5)",
+  "expect": 45,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-14",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": "Ann",
+   "B1": "East",
+   "C1": 10,
+   "A2": "Bob",
+   "B2": "West",
+   "C2": 20,
+   "A3": "Cat",
+   "B3": "East",
+   "C3": 30,
+   "A4": "Dan",
+   "B4": "West",
+   "C4": 20,
+   "A5": "Eve",
+   "B5": "East",
+   "C5": 5
+  },
+  "formula": "=SUM((B1:B5=\"East\")*(C1:C5>5))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-15",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3^2",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-16",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3=B1:B3-3",
+  "expect": [
+   [
+    true
+   ],
+   [
+    true
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-17",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=ROWS(A1:A3*B1:B3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-18",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": "'a",
+   "A3": 3
+  },
+  "formula": "=A1:A3*2",
+  "expect": [
+   [
+    2
+   ],
+   [
+    "#VALUE!"
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка только в одном элементе"
+ },
+ {
+  "id": "arrayops-19",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A3": 3
+  },
+  "formula": "=A1:A3*2",
+  "expect": [
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пустая = 0"
+ },
+ {
+  "id": "arrayops-20",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=SUM(SEQUENCE(3)*B1:B3)",
+  "expect": 32,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "arrayops-21",
+  "fn": "ARRAYOPS",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3,
+   "B1": 4,
+   "B2": 5,
+   "B3": 6,
+   "C1": 10,
+   "D1": 20,
+   "E1": 30
+  },
+  "formula": "=A1:A3*2+B1:B3",
+  "expect": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "transpose-01",
+  "fn": "TRANSPOSE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "formula": "=TRANSPOSE(A1:C2)",
+  "expect": [
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "2×3 → 3×2"
+ },
+ {
+  "id": "transpose-02",
+  "fn": "TRANSPOSE",
+  "cells": {},
+  "formula": "=TRANSPOSE({1,2,3})",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "строка → столбец"
+ },
+ {
+  "id": "transpose-03",
+  "fn": "TRANSPOSE",
+  "cells": {
+   "A1": "'x"
+  },
+  "formula": "=TRANSPOSE(A1:A2)",
+  "expect": [
+   [
+    "x",
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка → 0"
+ },
+ {
+  "id": "transpose-04",
+  "fn": "TRANSPOSE",
+  "cells": {},
+  "formula": "=TRANSPOSE(5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "скаляр"
+ },
+ {
+  "id": "transpose-05",
+  "fn": "TRANSPOSE",
+  "cells": {
+   "A1": "#DIV/0!",
+   "B1": 2
+  },
+  "formula": "=TRANSPOSE(A1:B1)",
+  "expect": [
+   [
+    "#DIV/0!"
+   ],
+   [
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "ошибки переносятся как значения"
+ },
+ {
+  "id": "transpose-06",
+  "fn": "TRANSPOSE",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3
+  },
+  "formula": "=SUM(TRANSPOSE(A1:C1))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "transpose-07",
+  "fn": "TRANSPOSE",
+  "cells": {
+   "A1": 1
+  },
+  "formula": "=ISBLANK(INDEX(TRANSPOSE(A1:B1),2,1))",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка внутри массива — 0, а не пусто"
+ }
+]

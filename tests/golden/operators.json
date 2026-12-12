@@ -1,0 +1,1422 @@
+[
+ {
+  "id": "operators-01",
+  "cells": {},
+  "formula": "=1+2",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-02",
+  "cells": {},
+  "formula": "=5-8",
+  "expect": -3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-03",
+  "cells": {},
+  "formula": "=3*4",
+  "expect": 12,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-04",
+  "cells": {},
+  "formula": "=10/4",
+  "expect": 2.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-05",
+  "cells": {},
+  "formula": "=2^10",
+  "expect": 1024,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-06",
+  "cells": {},
+  "formula": "=1/0",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-07",
+  "cells": {},
+  "formula": "=0/0",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-08",
+  "cells": {},
+  "formula": "=-2^2",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "унарный минус сильнее ^"
+ },
+ {
+  "id": "operators-09",
+  "cells": {},
+  "formula": "=2^-1",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-10",
+  "cells": {},
+  "formula": "=-(2^2)",
+  "expect": -4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-11",
+  "cells": {},
+  "formula": "=2^3^2",
+  "expect": 64,
+  "source": "docs",
+  "verify": false,
+  "note": "^ левоассоциативен"
+ },
+ {
+  "id": "operators-12",
+  "cells": {},
+  "formula": "=10-2-3",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-13",
+  "cells": {},
+  "formula": "=2+3*4",
+  "expect": 14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-14",
+  "cells": {},
+  "formula": "=(2+3)*4",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-15",
+  "cells": {},
+  "formula": "=50%",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-16",
+  "cells": {},
+  "formula": "=200*5%",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-17",
+  "cells": {},
+  "formula": "=10%%",
+  "expect": 0.001,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-18",
+  "cells": {},
+  "formula": "=-50%",
+  "expect": -0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-19",
+  "cells": {},
+  "formula": "=--5",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-20",
+  "cells": {},
+  "formula": "=+5",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-21",
+  "cells": {},
+  "formula": "=-\"3\"",
+  "expect": -3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-22",
+  "cells": {},
+  "formula": "=-TRUE",
+  "expect": -1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-23",
+  "cells": {},
+  "formula": "=-\"a\"",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-24",
+  "cells": {},
+  "formula": "=1.5+.5",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-25",
+  "cells": {},
+  "formula": "=1E3",
+  "expect": 1000,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-26",
+  "cells": {},
+  "formula": "=1E3+1",
+  "expect": 1001,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-27",
+  "cells": {},
+  "formula": "=2*3^2",
+  "expect": 18,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-28",
+  "cells": {},
+  "formula": "=-2^-2",
+  "expect": 0.25,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-29",
+  "cells": {},
+  "formula": "=5%*2",
+  "expect": 0.1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-30",
+  "cells": {},
+  "formula": "=8/2*4",
+  "expect": 16,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-31",
+  "cells": {},
+  "formula": "=10/4/5",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-32",
+  "cells": {},
+  "formula": "=1+1=2",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "сравнение — последнее"
+ },
+ {
+  "id": "operators-33",
+  "cells": {},
+  "formula": "=1+2&3",
+  "expect": "33",
+  "source": "docs",
+  "verify": false,
+  "note": "+ сильнее &"
+ },
+ {
+  "id": "operators-34",
+  "cells": {},
+  "formula": "=1&2+3",
+  "expect": "15",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-35",
+  "cells": {},
+  "formula": "=\"a\"&\"b\"=\"ab\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-36",
+  "cells": {},
+  "formula": "=1E308*10",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-37",
+  "cells": {},
+  "formula": "=2^1024",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-38",
+  "cells": {},
+  "formula": "=\"3\"+1",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-39",
+  "cells": {},
+  "formula": "=TRUE+1",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-40",
+  "cells": {},
+  "formula": "=\"abc\"+1",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-41",
+  "cells": {},
+  "formula": "=\"\"+1",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-42",
+  "cells": {},
+  "formula": "=\"5\"*\"2\"",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-43",
+  "cells": {},
+  "formula": "=\"TRUE\"+1",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-44",
+  "cells": {},
+  "formula": "=\" 5\"+1",
+  "expect": 6,
+  "source": "inferred",
+  "verify": true,
+  "note": "пробелы по краям допустимы"
+ },
+ {
+  "id": "operators-45",
+  "cells": {},
+  "formula": "=\"1E2\"+1",
+  "expect": 101,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-46",
+  "cells": {},
+  "formula": "=A1+1",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-47",
+  "cells": {},
+  "formula": "=A1*2",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-48",
+  "cells": {},
+  "formula": "=A1&\"x\"",
+  "expect": "x",
+  "source": "docs",
+  "verify": false,
+  "note": "пусто = \"\" в &"
+ },
+ {
+  "id": "operators-49",
+  "cells": {
+   "A1": true
+  },
+  "formula": "=A1+1",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-50",
+  "cells": {
+   "A1": true
+  },
+  "formula": "=A1&\"\"",
+  "expect": "TRUE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-51",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=A1+1",
+  "expect": 124,
+  "source": "docs",
+  "verify": false,
+  "note": "текст \"123\" приводится"
+ },
+ {
+  "id": "operators-52",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=A1=123",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-53",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=A1=\"123\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-54",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=A1&\"\"",
+  "expect": "123",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-55",
+  "cells": {},
+  "formula": "=1&2",
+  "expect": "12",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-56",
+  "cells": {},
+  "formula": "=1/3&\"\"",
+  "expect": "0.333333333333333",
+  "source": "inferred",
+  "verify": true,
+  "note": "15 значащих цифр"
+ },
+ {
+  "id": "operators-57",
+  "cells": {},
+  "formula": "=2/3&\"\"",
+  "expect": "0.666666666666667",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-58",
+  "cells": {},
+  "formula": "=100/3&\"\"",
+  "expect": "33.3333333333333",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-59",
+  "cells": {},
+  "formula": "=TRUE&\"\"",
+  "expect": "TRUE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-60",
+  "cells": {},
+  "formula": "=1.5&\"\"",
+  "expect": "1.5",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-61",
+  "cells": {},
+  "formula": "=1E-7&\"\"",
+  "expect": "1E-07",
+  "source": "inferred",
+  "verify": true,
+  "note": "формат General"
+ },
+ {
+  "id": "operators-62",
+  "cells": {},
+  "formula": "=123456789012345678&\"\"",
+  "expect": "1.23456789012346E+17",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-63",
+  "cells": {},
+  "formula": "=A9",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ссылка → 0"
+ },
+ {
+  "id": "operators-64",
+  "cells": {},
+  "formula": "=A9&\"\"",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-65",
+  "cells": {},
+  "formula": "=1=1",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-66",
+  "cells": {},
+  "formula": "=1<>2",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-67",
+  "cells": {},
+  "formula": "=2>1",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-68",
+  "cells": {},
+  "formula": "=1<=1",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-69",
+  "cells": {},
+  "formula": "=2>=3",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-70",
+  "cells": {},
+  "formula": "=\"a\"=\"A\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-71",
+  "cells": {},
+  "formula": "=\"a\"<\"B\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-72",
+  "cells": {},
+  "formula": "=\"apple\"<\"Banana\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-73",
+  "cells": {},
+  "formula": "=\"abc\"<\"abd\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-74",
+  "cells": {},
+  "formula": "=1<\"a\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "число < текст"
+ },
+ {
+  "id": "operators-75",
+  "cells": {},
+  "formula": "=\"a\"<TRUE",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "текст < логическое"
+ },
+ {
+  "id": "operators-76",
+  "cells": {},
+  "formula": "=TRUE>5",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-77",
+  "cells": {},
+  "formula": "=TRUE=1",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-78",
+  "cells": {},
+  "formula": "=\"1\"=1",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-79",
+  "cells": {},
+  "formula": "=\"10\"<\"9\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-80",
+  "cells": {},
+  "formula": "=10<9",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-81",
+  "cells": {},
+  "formula": "=\"a\">100",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-82",
+  "cells": {},
+  "formula": "=A1=0",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-83",
+  "cells": {},
+  "formula": "=A1=\"\"",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-84",
+  "cells": {},
+  "formula": "=A1=FALSE",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-85",
+  "cells": {},
+  "formula": "=A1<1",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-86",
+  "cells": {},
+  "formula": "=A1>-1",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-87",
+  "cells": {},
+  "formula": "=A1>\"a\"",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-88",
+  "cells": {},
+  "formula": "=0.1+0.2=0.3",
+  "expect": true,
+  "source": "inferred",
+  "verify": true,
+  "note": "сравнение до 15 значащих цифр"
+ },
+ {
+  "id": "operators-89",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=A1=1",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-90",
+  "cells": {
+   "A1": "#N/A",
+   "B1": "#DIV/0!"
+  },
+  "formula": "=A1+B1",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "побеждает первая слева"
+ },
+ {
+  "id": "operators-91",
+  "cells": {
+   "A1": "#N/A",
+   "B1": "#DIV/0!"
+  },
+  "formula": "=B1+A1",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-92",
+  "cells": {},
+  "formula": "=#N/A",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-93",
+  "cells": {},
+  "formula": "=#DIV/0!",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-94",
+  "cells": {},
+  "formula": "=1+#N/A",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-95",
+  "cells": {},
+  "formula": "=SUM(1,#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-96",
+  "cells": {
+   "A1": "=1/0"
+  },
+  "formula": "=A1+1",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-97",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=A1&\"x\"",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-98",
+  "cells": {},
+  "formula": "=\"a\"&\"b\"",
+  "expect": "ab",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-99",
+  "cells": {},
+  "formula": "=\"He said \"\"hi\"\"\"",
+  "expect": "He said \"hi\"",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-100",
+  "cells": {},
+  "formula": "=\"\"",
+  "expect": "",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-101",
+  "cells": {},
+  "formula": "=\"x\"&1&TRUE",
+  "expect": "x1TRUE",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-102",
+  "cells": {
+   "A1": 5,
+   "A2": "=A1*2",
+   "A3": "=A2+A1"
+  },
+  "formula": "=A3",
+  "expect": 15,
+  "source": "docs",
+  "verify": false,
+  "note": "цепочка формул"
+ },
+ {
+  "id": "operators-103",
+  "cells": {
+   "A1": 1,
+   "A2": 2
+  },
+  "formula": "=$A$1+A$2",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-104",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "=Data!A1+1",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "note": "другой лист"
+ },
+ {
+  "id": "operators-105",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "='My Sheet'!A1",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "note": "лист с пробелом"
+ },
+ {
+  "id": "operators-106",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "=SUM(Data!A1:A2)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false,
+  "note": "диапазон на листе"
+ },
+ {
+  "id": "operators-107",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "=Data!A9",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-108",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "='My Sheet'!B2",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-109",
+  "cells": {},
+  "sheets": {
+   "Data": {
+    "A1": 5,
+    "A2": 6
+   },
+   "My Sheet": {
+    "A1": 7,
+    "B2": "x"
+   }
+  },
+  "formula": "=Missing!A1",
+  "expect": "#REF!",
+  "source": "inferred",
+  "verify": true,
+  "note": "нет такого листа"
+ },
+ {
+  "id": "operators-110",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 100
+  },
+  "formula": "=SUM(A:A)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-111",
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "A2": 10
+  },
+  "formula": "=SUM(1:1)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-112",
+  "cells": {
+   "A1": 1,
+   "A2": "x",
+   "A3": 5
+  },
+  "formula": "=COUNT(A:A)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-113",
+  "cells": {},
+  "formula": "={1,2;3,4}",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-114",
+  "cells": {},
+  "formula": "={1,2,3}*2",
+  "expect": [
+   [
+    2,
+    4,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-115",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=A1:A3*2",
+  "expect": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-116",
+  "cells": {
+   "A1": 1,
+   "B1": 2
+  },
+  "formula": "=A1:B1+1",
+  "expect": [
+   [
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-117",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "B1": 10,
+   "B2": 20
+  },
+  "formula": "=A1:A2+B1:B2",
+  "expect": [
+   [
+    11
+   ],
+   [
+    22
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-118",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=A1:A3+A1:A2",
+  "expect": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    "#N/A"
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "разный размер → #N/A в лишних"
+ },
+ {
+  "id": "operators-119",
+  "cells": {},
+  "formula": "={1;2;3}+{10,20,30}",
+  "expect": [
+   [
+    11,
+    21,
+    31
+   ],
+   [
+    12,
+    22,
+    32
+   ],
+   [
+    13,
+    23,
+    33
+   ]
+  ],
+  "source": "inferred",
+  "verify": true,
+  "note": "расширение строки и столбца"
+ },
+ {
+  "id": "operators-120",
+  "cells": {},
+  "formula": "={\"a\",\"b\"}&\"x\"",
+  "expect": [
+   [
+    "ax",
+    "bx"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-121",
+  "cells": {},
+  "formula": "={1,2}=1",
+  "expect": [
+   [
+    true,
+    false
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-122",
+  "cells": {},
+  "formula": "=-{1,-2}",
+  "expect": [
+   [
+    -1,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-123",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=A1:A3>1",
+  "expect": [
+   [
+    false
+   ],
+   [
+    true
+   ],
+   [
+    true
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-124",
+  "cells": {},
+  "formula": "={1,\"a\"}+1",
+  "expect": [
+   [
+    2,
+    "#VALUE!"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-125",
+  "cells": {},
+  "formula": "={1,2,3}",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-126",
+  "cells": {},
+  "formula": "=FOO(1)",
+  "expect": "#NAME?",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-127",
+  "cells": {},
+  "formula": "=UNKNOWNNAME",
+  "expect": "#NAME?",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-128",
+  "cells": {},
+  "formula": "=sum(1,2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-129",
+  "cells": {},
+  "formula": "=Abs(-3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-130",
+  "cells": {},
+  "formula": "=A0",
+  "expect": "#NAME?",
+  "source": "inferred",
+  "verify": true,
+  "note": "A0 — не ссылка"
+ },
+ {
+  "id": "operators-131",
+  "cells": {},
+  "formula": "=1+",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-132",
+  "cells": {},
+  "formula": "=(1+2",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-133",
+  "cells": {},
+  "formula": "=SUM(1,2",
+  "expect": {
+   "syntax": true
+  },
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-134",
+  "cells": {},
+  "formula": "=1+*2",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-135",
+  "cells": {},
+  "formula": "=ABS()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-136",
+  "cells": {},
+  "formula": "=ABS(1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-137",
+  "cells": {},
+  "formula": "=IF(TRUE)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-138",
+  "cells": {},
+  "formula": "=\"abc",
+  "expect": {
+   "syntax": true
+  },
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-139",
+  "cells": {},
+  "formula": "=)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "operators-140",
+  "cells": {},
+  "formula": "=A1:",
+  "expect": {
+   "syntax": true
+  },
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "operators-141",
+  "cells": {},
+  "formula": "=1++2",
+  "expect": 3,
+  "source": "inferred",
+  "verify": true,
+  "note": "второй + — унарный"
+ },
+ {
+  "id": "operators-142",
+  "cells": {},
+  "formula": "=REPT(\"a\",32767)&\"b\"",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст в ячейке — не длиннее 32 767 символов"
+ },
+ {
+  "id": "operators-143",
+  "cells": {},
+  "formula": "=LEN(REPT(\"a\",32766)&\"b\")",
+  "expect": 32767,
+  "source": "docs",
+  "verify": false,
+  "note": "ровно на пределе — можно"
+ },
+ {
+  "id": "operators-144",
+  "cells": {},
+  "formula": "=(1/0)&REPT(\"a\",32767)&\"b\"",
+  "expect": "#DIV/0!",
+  "source": "inferred",
+  "verify": false,
+  "note": "ошибка левого операнда приоритетнее переполнения"
+ }
+]

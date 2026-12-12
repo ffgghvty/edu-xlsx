@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>edu.xlsx</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/excel-map.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="main">
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <!-- Порядок скриптов важен: app.js первым (создаёт App), запуск — на DOMContentLoaded, когда всё загружено. -->
+  <script src="js/app.js"></script>
+
+  <!-- Ядро -->
+  <script src="js/core/util.js"></script>
+  <!-- Языки (этап 16): i18n.js, затем словари зон core / views-a / views-b на ru, en, pl -->
+  <script src="js/i18n/i18n.js"></script>
+  <script src="js/i18n/ru/core.js"></script>
+  <script src="js/i18n/en/core.js"></script>
+  <script src="js/i18n/pl/core.js"></script>
+  <script src="js/i18n/ru/views-a.js"></script>
+  <script src="js/i18n/en/views-a.js"></script>
+  <script src="js/i18n/pl/views-a.js"></script>
+  <script src="js/i18n/ru/views-b.js"></script>
+  <script src="js/i18n/ru/onboarding.js"></script>
+  <script src="js/i18n/en/views-b.js"></script>
+  <script src="js/i18n/en/onboarding.js"></script>
+  <script src="js/i18n/pl/views-b.js"></script>
+  <script src="js/i18n/pl/onboarding.js"></script>
+  <script src="js/i18n/ru/uimap.js"></script>
+  <script src="js/i18n/en/uimap.js"></script>
+  <script src="js/i18n/pl/uimap.js"></script>
+  <script src="js/i18n/ru/sandbox.js"></script>
+  <script src="js/i18n/en/sandbox.js"></script>
+  <script src="js/i18n/pl/sandbox.js"></script>
+  <script src="js/core/personalize.js"></script>
+  <script src="js/core/richtext.js"></script>
+  <script src="js/core/files.js"></script>
+  <script src="js/core/onboarding.js"></script>
+
+  <!-- Движок формул (этап 2): engine/values → lexer → parser → evaluator → workbook → functions/* -->
+  <script src="js/engine/values.js"></script>
+  <script src="js/engine/lexer.js"></script>
+  <script src="js/engine/parser.js"></script>
+  <script src="js/engine/evaluator.js"></script>
+  <script src="js/engine/workbook.js"></script>
+  <script src="js/engine/refs.js"></script>
+  <script src="js/engine/functions/math.js"></script>
+  <script src="js/engine/functions/statistical.js"></script>
+  <script src="js/engine/functions/logical.js"></script>
+  <script src="js/engine/functions/text.js"></script>
+  <script src="js/engine/functions/date.js"></script>
+  <script src="js/engine/functions/info.js"></script>
+  <script src="js/engine/functions/conditional.js"></script>
+  <script src="js/engine/functions/lookup.js"></script>
+  <script src="js/engine/functions/array.js"></script>
+  <script src="js/engine/functions/array-shape.js"></script>
+  <script src="js/engine/functions/lambda.js"></script>
+  <script src="js/engine/functions/groupby.js"></script>
+  <script src="js/engine/functions/finance.js"></script>
+
+  <!-- Данные -->
+  <script src="js/data/glossary.js"></script>
+  <script src="js/data/ui-terms.js"></script>
+  <script src="js/data/tasks/registry.js"></script>
+  <script src="js/data/tasks/00-demo.js"></script>
+  <script src="js/data/tasks/00-start.js"></script>
+  <script src="js/data/tasks/01-data.js"></script>
+  <script src="js/data/tasks/02-formulas.js"></script>
+  <script src="js/data/tasks/03-functions.js"></script>
+  <script src="js/data/tasks/04-logic.js"></script>
+  <script src="js/data/tasks/05-text.js"></script>
+  <script src="js/data/tasks/06-dates.js"></script>
+  <script src="js/data/tasks/07-conditional.js"></script>
+  <script src="js/data/tasks/08-lookup.js"></script>
+  <script src="js/data/tasks/09-tables.js"></script>
+  <script src="js/data/tasks/10-dynamic.js"></script>
+  <script src="js/data/tasks/11-pivots.js"></script>
+  <script src="js/data/tasks/12-lambda.js"></script>
+  <script src="js/data/tasks/13-whatif.js"></script>
+  <script src="js/data/tasks/14-power-query.js"></script>
+  <script src="js/data/tasks/15-data-model.js"></script>
+  <script src="js/data/tasks/16-automation.js"></script>
+  <script src="js/data/tasks/17-projects.js"></script>
+  <script src="js/data/tasks/17-exam-mo200.js"></script>
+  <script src="js/data/tasks/17-exam-mo201.js"></script>
+  <script src="js/data/placement.js"></script>
+  <script src="js/data/datasets/shop.js"></script>
+  <script src="js/data/datasets/messy.js"></script>
+  <script src="js/data/registry.js"></script>
+  <script src="js/data/course/00-start.js"></script>
+  <script src="js/data/course/01-data.js"></script>
+  <script src="js/data/course/02-formulas.js"></script>
+  <script src="js/data/course/03-functions.js"></script>
+  <script src="js/data/course/04-logic.js"></script>
+  <script src="js/data/course/05-text.js"></script>
+  <script src="js/data/course/06-dates.js"></script>
+  <script src="js/data/course/07-conditional.js"></script>
+  <script src="js/data/course/08-lookup.js"></script>
+  <script src="js/data/course/09-tables.js"></script>
+  <script src="js/data/course/10-dynamic.js"></script>
+  <script src="js/data/course/11-pivots.js"></script>
+  <script src="js/data/course/12-lambda.js"></script>
+  <script src="js/data/course/13-whatif.js"></script>
+  <script src="js/data/course/14-power-query.js"></script>
+  <script src="js/data/course/15-data-model.js"></script>
+  <script src="js/data/course/16-automation.js"></script>
+  <script src="js/data/course/17-final.js"></script>
+  <script src="js/data/reference/10-functions.js"></script>
+  <script src="js/data/reference/11-text.js"></script>
+  <script src="js/data/reference/12-date.js"></script>
+  <script src="js/data/reference/14-lookup.js"></script>
+  <script src="js/data/reference/15-tables.js"></script>
+  <script src="js/data/reference/16-dynamic.js"></script>
+  <script src="js/data/reference/17-pivots.js"></script>
+  <script src="js/data/reference/18-lambda.js"></script>
+  <script src="js/data/reference/19-finance.js"></script>
+  <script src="js/data/reference/21-power-query.js"></script>
+  <script src="js/data/reference/22-data-model.js"></script>
+  <script src="js/data/reference/23-automation.js"></script>
+  <script src="js/data/reference/20-errors.js"></script>
+  <script src="js/data/reference/30-interface.js"></script>
+  <script src="js/data/reference/40-shortcuts.js"></script>
+
+  <!-- Практика -->
+  <script src="js/practice/progress.js"></script>
+  <script src="js/practice/checker.js"></script>
+  <script src="js/practice/placement.js"></script>
+
+  <!-- Интерфейс -->
+  <script src="js/ui/theme.js"></script>
+  <script src="js/ui/search.js"></script>
+  <script src="js/ui/glossary.js"></script>
+  <script src="js/ui/excel-map.js"></script>
+  <script src="js/ui/ui-hint.js"></script>
+  <script src="js/ui/sidebar.js"></script>
+  <script src="js/ui/layout.js"></script>
+  <script src="js/ui/grid.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/entry.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/task.js"></script>
+  <script src="js/views/practice.js"></script>
+  <script src="js/views/session.js"></script>
+  <script src="js/views/question.js"></script>
+  <script src="js/views/exam.js"></script>
+  <script src="js/views/cheatsheet.js"></script>
+  <script src="js/views/activity.js"></script>
+  <script src="js/views/goal.js"></script>
+  <script src="js/views/welcome.js"></script>
+  <script src="js/views/excel-map.js"></script>
+  <script src="js/views/sandbox.js"></script>
+</body>
+</html>

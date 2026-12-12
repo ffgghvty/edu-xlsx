@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Главное окно: только ядро Tauri (свои команды приложения разрешены по умолчанию). Диалоги вызываются из Rust.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,704 @@
+[
+ {
+  "id": "info-01",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-02",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(\"1\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-03",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-04",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(TRUE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-05",
+  "fn": "ISNUMBER",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISNUMBER(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-06",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(DATE(2025,1,1))",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "дата — число"
+ },
+ {
+  "id": "info-07",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(\"\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-08",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER({1,\"a\"})",
+  "expect": [
+   [
+    true,
+    false
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-09",
+  "fn": "ISNUMBER",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=ISNUMBER(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "число-текст"
+ },
+ {
+  "id": "info-10",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(0)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-11",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-12",
+  "fn": "ISNUMBER",
+  "cells": {},
+  "formula": "=ISNUMBER(1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-13",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(\"a\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-14",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-15",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-16",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(\"\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-17",
+  "fn": "ISTEXT",
+  "cells": {
+   "A1": "'123"
+  },
+  "formula": "=ISTEXT(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-18",
+  "fn": "ISTEXT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISTEXT(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-19",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(1&\"\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-20",
+  "fn": "ISTEXT",
+  "cells": {},
+  "formula": "=ISTEXT(TRUE)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-21",
+  "fn": "ISBLANK",
+  "cells": {},
+  "formula": "=ISBLANK(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-22",
+  "fn": "ISBLANK",
+  "cells": {
+   "A1": null
+  },
+  "formula": "=ISBLANK(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-23",
+  "fn": "ISBLANK",
+  "cells": {
+   "A1": "=\"\""
+  },
+  "formula": "=ISBLANK(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "формула с \"\" — не пусто"
+ },
+ {
+  "id": "info-24",
+  "fn": "ISBLANK",
+  "cells": {
+   "A1": 0
+  },
+  "formula": "=ISBLANK(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-25",
+  "fn": "ISBLANK",
+  "cells": {
+   "A1": "=B1"
+  },
+  "formula": "=ISBLANK(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "ячейка с формулой не пуста"
+ },
+ {
+  "id": "info-26",
+  "fn": "ISBLANK",
+  "cells": {},
+  "formula": "=ISBLANK(\"\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-27",
+  "fn": "ISBLANK",
+  "cells": {
+   "A1": "'"
+  },
+  "formula": "=ISBLANK(A1)",
+  "expect": false,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустой текст-апостроф"
+ },
+ {
+  "id": "info-28",
+  "fn": "ISERROR",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISERROR(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-29",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(1/0)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-30",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-31",
+  "fn": "ISERROR",
+  "cells": {
+   "A1": "'#N/A"
+  },
+  "formula": "=ISERROR(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "note": "текст, не ошибка"
+ },
+ {
+  "id": "info-32",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(FOO())",
+  "expect": true,
+  "source": "inferred",
+  "verify": true,
+  "note": "#NAME?"
+ },
+ {
+  "id": "info-33",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(SQRT(-1))",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-34",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-35",
+  "fn": "ISERROR",
+  "cells": {},
+  "formula": "=ISERROR(\"abc\"+1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-36",
+  "fn": "ISNA",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISNA(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-37",
+  "fn": "ISNA",
+  "cells": {},
+  "formula": "=ISNA(1/0)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-38",
+  "fn": "ISNA",
+  "cells": {},
+  "formula": "=ISNA(NA())",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-39",
+  "fn": "ISNA",
+  "cells": {},
+  "formula": "=ISNA(1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-40",
+  "fn": "ISNA",
+  "cells": {
+   "A1": "#VALUE!"
+  },
+  "formula": "=ISNA(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-41",
+  "fn": "ISLOGICAL",
+  "cells": {},
+  "formula": "=ISLOGICAL(TRUE)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-42",
+  "fn": "ISLOGICAL",
+  "cells": {},
+  "formula": "=ISLOGICAL(\"TRUE\")",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-43",
+  "fn": "ISLOGICAL",
+  "cells": {},
+  "formula": "=ISLOGICAL(1>0)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-44",
+  "fn": "ISLOGICAL",
+  "cells": {},
+  "formula": "=ISLOGICAL(1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-45",
+  "fn": "ISLOGICAL",
+  "cells": {},
+  "formula": "=ISLOGICAL(A1)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-46",
+  "fn": "ISLOGICAL",
+  "cells": {
+   "A1": true
+  },
+  "formula": "=ISLOGICAL(A1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-47",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-48",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(3)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-49",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(0)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-50",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(-2)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-51",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(2.9)",
+  "expect": true,
+  "source": "inferred",
+  "verify": true,
+  "note": "дробная часть отбрасывается"
+ },
+ {
+  "id": "info-52",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(\"4\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-53",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-54",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(A1)",
+  "expect": true,
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая = 0"
+ },
+ {
+  "id": "info-55",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN(TRUE)",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "info-56",
+  "fn": "ISEVEN",
+  "cells": {},
+  "formula": "=ISEVEN()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-57",
+  "fn": "ISEVEN",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISEVEN(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-58",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-59",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(-1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-60",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(1.9)",
+  "expect": true,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "info-61",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(0)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-62",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(4)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-63",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-64",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(\"7\")",
+  "expect": true,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-65",
+  "fn": "ISODD",
+  "cells": {},
+  "formula": "=ISODD(A1)",
+  "expect": false,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "info-66",
+  "fn": "ISODD",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ISODD(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-67",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=NA()",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-68",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=NA()+1",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-69",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=IFERROR(NA(),0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-70",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=IFNA(NA(),\"x\")",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-71",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=NA(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "info-72",
+  "fn": "NA",
+  "cells": {},
+  "formula": "=SUM(1,NA())",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ }
+]

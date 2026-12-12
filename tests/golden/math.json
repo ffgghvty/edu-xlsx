@@ -1,0 +1,1972 @@
+[
+ {
+  "id": "sum-01",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM(1,2,3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sum-02",
+  "fn": "SUM",
+  "cells": {
+   "A1": 1,
+   "A2": 2,
+   "A3": 3
+  },
+  "formula": "=SUM(A1:A3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sum-03",
+  "fn": "SUM",
+  "cells": {
+   "A1": 1,
+   "A2": "'3",
+   "A3": true,
+   "A4": 2
+  },
+  "formula": "=SUM(A1:A4)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "текст и TRUE в диапазоне пропускаются"
+ },
+ {
+  "id": "sum-04",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM(\"3\",TRUE)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "note": "прямые аргументы приводятся"
+ },
+ {
+  "id": "sum-05",
+  "fn": "SUM",
+  "cells": {
+   "A1": 5,
+   "A2": null,
+   "A3": 7
+  },
+  "formula": "=SUM(A1:A3)",
+  "expect": 12,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая ячейка пропускается"
+ },
+ {
+  "id": "sum-06",
+  "fn": "SUM",
+  "cells": {
+   "A1": 1,
+   "A2": "#N/A"
+  },
+  "formula": "=SUM(A1:A2)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка в диапазоне пробрасывается"
+ },
+ {
+  "id": "sum-07",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "нечисловой текст прямым аргументом"
+ },
+ {
+  "id": "sum-08",
+  "fn": "SUM",
+  "cells": {
+   "A1": "'5"
+  },
+  "formula": "=SUM(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "текст в ссылке пропускается"
+ },
+ {
+  "id": "sum-09",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM({1,2;3,4})",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sum-10",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "note": "нужен хотя бы один аргумент"
+ },
+ {
+  "id": "sum-11",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM(-5,5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sum-12",
+  "fn": "SUM",
+  "cells": {
+   "A1": 1,
+   "A2": "=A1*2",
+   "B1": 3,
+   "B2": "=B1+A2"
+  },
+  "formula": "=SUM(A1:B2)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false,
+  "note": "формулы в диапазоне"
+ },
+ {
+  "id": "sum-13",
+  "fn": "SUM",
+  "cells": {
+   "A1": true
+  },
+  "formula": "=SUM(1,A1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "логическое в ссылке пропускается"
+ },
+ {
+  "id": "sum-14",
+  "fn": "SUM",
+  "cells": {},
+  "formula": "=SUM(\"\")",
+  "expect": "#VALUE!",
+  "source": "inferred",
+  "verify": true,
+  "note": "пустая строка прямым аргументом не приводится к числу"
+ },
+ {
+  "id": "product-01",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(2,3,4)",
+  "expect": 24,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-02",
+  "fn": "PRODUCT",
+  "cells": {
+   "A1": 2,
+   "A2": 3,
+   "A3": 4
+  },
+  "formula": "=PRODUCT(A1:A3)",
+  "expect": 24,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-03",
+  "fn": "PRODUCT",
+  "cells": {
+   "A1": 2,
+   "A2": null,
+   "A3": 5
+  },
+  "formula": "=PRODUCT(A1:A3)",
+  "expect": 10,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая пропускается"
+ },
+ {
+  "id": "product-04",
+  "fn": "PRODUCT",
+  "cells": {
+   "A1": 2,
+   "A2": "'3",
+   "A3": 4
+  },
+  "formula": "=PRODUCT(A1:A3)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false,
+  "note": "текст в диапазоне пропускается"
+ },
+ {
+  "id": "product-05",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(2,\"3\")",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-06",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(2,TRUE)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-07",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(A1:A3)",
+  "expect": 0,
+  "source": "inferred",
+  "verify": true,
+  "note": "нет чисел → 0"
+ },
+ {
+  "id": "product-08",
+  "fn": "PRODUCT",
+  "cells": {
+   "A1": 2,
+   "A2": "#DIV/0!"
+  },
+  "formula": "=PRODUCT(A1:A2)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-09",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(-2,3)",
+  "expect": -6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-10",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(0,5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-11",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-12",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-13",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT({1,2;3,4})",
+  "expect": 24,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "product-14",
+  "fn": "PRODUCT",
+  "cells": {},
+  "formula": "=PRODUCT(1E200,1E200)",
+  "expect": "#NUM!",
+  "source": "inferred",
+  "verify": true,
+  "note": "переполнение"
+ },
+ {
+  "id": "round-01",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(2.5,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-02",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(-2.5,0)",
+  "expect": -3,
+  "source": "docs",
+  "verify": false,
+  "note": "от нуля"
+ },
+ {
+  "id": "round-03",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(2.15,1)",
+  "expect": 2.2,
+  "source": "inferred",
+  "verify": true,
+  "note": "Excel округляет по десятичному представлению"
+ },
+ {
+  "id": "round-04",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(1.005,2)",
+  "expect": 1.01,
+  "source": "inferred",
+  "verify": true,
+  "note": "как предыдущее"
+ },
+ {
+  "id": "round-05",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(1234.5678,-2)",
+  "expect": 1200,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-06",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(2.149,1)",
+  "expect": 2.1,
+  "source": "docs",
+  "verify": false,
+  "note": "docs"
+ },
+ {
+  "id": "round-07",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(-1.475,2)",
+  "expect": -1.48,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "round-08",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(21.5,-1)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-09",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(\"2.567\",2)",
+  "expect": 2.57,
+  "source": "docs",
+  "verify": false,
+  "note": "текст-число прямым аргументом"
+ },
+ {
+  "id": "round-10",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(\"a\",1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-11",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(A1,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая = 0"
+ },
+ {
+  "id": "round-12",
+  "fn": "ROUND",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ROUND(A1,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-13",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(2.5)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "note": "мало аргументов"
+ },
+ {
+  "id": "round-14",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(1,2,3)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-15",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(TRUE,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "round-16",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(1.2345,2.9)",
+  "expect": 1.23,
+  "source": "inferred",
+  "verify": true,
+  "note": "digits усекается до целого"
+ },
+ {
+  "id": "roundup-01",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(3.2,0)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-02",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(76.9,0)",
+  "expect": 77,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-03",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(3.14159,3)",
+  "expect": 3.142,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-04",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(-3.14159,1)",
+  "expect": -3.2,
+  "source": "docs",
+  "verify": false,
+  "note": "от нуля"
+ },
+ {
+  "id": "roundup-05",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(31415.92654,-2)",
+  "expect": 31500,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-06",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(0,2)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-07",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(5,0)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-08",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(\"2.1\",0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-09",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(A1,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-10",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(\"x\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-11",
+  "fn": "ROUNDUP",
+  "cells": {},
+  "formula": "=ROUNDUP(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "roundup-12",
+  "fn": "ROUNDUP",
+  "cells": {
+   "A1": "#DIV/0!"
+  },
+  "formula": "=ROUNDUP(A1,0)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-01",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(3.2,0)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-02",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(76.9,0)",
+  "expect": 76,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-03",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(3.14159,3)",
+  "expect": 3.141,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-04",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(-3.14159,1)",
+  "expect": -3.1,
+  "source": "docs",
+  "verify": false,
+  "note": "к нулю"
+ },
+ {
+  "id": "rounddown-05",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(31415.92654,-2)",
+  "expect": 31400,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-06",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(-0.9,0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-07",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(99,-3)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-08",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(\"2.9\",0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-09",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(A1,1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-10",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(\"x\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rounddown-11",
+  "fn": "ROUNDDOWN",
+  "cells": {},
+  "formula": "=ROUNDDOWN(1,2,3)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-01",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(-4)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-02",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(2)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-03",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-04",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(\"-5\")",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-05",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(TRUE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-06",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая"
+ },
+ {
+  "id": "abs-07",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-08",
+  "fn": "ABS",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=ABS(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-09",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-10",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-11",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS({-1,2;-3,4})",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-12",
+  "fn": "ABS",
+  "cells": {
+   "A1": -1,
+   "A2": 2,
+   "A3": -3
+  },
+  "formula": "=ABS(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "abs-13",
+  "fn": "ABS",
+  "cells": {},
+  "formula": "=ABS(-1.5)",
+  "expect": 1.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-01",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(8.9)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-02",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(-8.9)",
+  "expect": -9,
+  "source": "docs",
+  "verify": false,
+  "note": "вниз, к -∞"
+ },
+ {
+  "id": "int-03",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(-1.5)",
+  "expect": -2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-04",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-05",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(19.5)",
+  "expect": 19,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-06",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(\"3.7\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-07",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(TRUE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-08",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-09",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-10",
+  "fn": "INT",
+  "cells": {
+   "A1": "#REF!"
+  },
+  "formula": "=INT(A1)",
+  "expect": "#REF!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-11",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-12",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-13",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT(-0.1)",
+  "expect": -1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "int-14",
+  "fn": "INT",
+  "cells": {},
+  "formula": "=INT({1.5,-1.5})",
+  "expect": [
+   [
+    1,
+    -2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-01",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(3,2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-02",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(-3,2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "знак делителя"
+ },
+ {
+  "id": "mod-03",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(3,-2)",
+  "expect": -1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-04",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(-3,-2)",
+  "expect": -1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-05",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(5,0)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-06",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(0,5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-07",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(5.5,2)",
+  "expect": 1.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-08",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(10,3)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-09",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(\"7\",4)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-10",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(A1,3)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-11",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(-1,3)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-12",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(\"a\",3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-13",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(5)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-14",
+  "fn": "MOD",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=MOD(A1,3)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "mod-15",
+  "fn": "MOD",
+  "cells": {},
+  "formula": "=MOD(5,5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-01",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(5,2)",
+  "expect": 25,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-02",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(2,10)",
+  "expect": 1024,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-03",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(2,-1)",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-04",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(4,0.5)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-05",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(0,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-06",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(0,-1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-07",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(-2,2)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-08",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(-2,3)",
+  "expect": -8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-09",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(2,0.5)",
+  "expect": 1.4142135623730951,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-10",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(10,309)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-11",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-12",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(\"2\",3)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-13",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(\"a\",3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-14",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(A1,2)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "power-15",
+  "fn": "POWER",
+  "cells": {},
+  "formula": "=POWER(7,0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-01",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(16)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-02",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(0)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-03",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-04",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(-16)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-05",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(2)",
+  "expect": 1.4142135623730951,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-06",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(\"9\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-07",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-08",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-09",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(TRUE)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-10",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(ABS(-16))",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-11",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-12",
+  "fn": "SQRT",
+  "cells": {
+   "A1": "#N/A"
+  },
+  "formula": "=SQRT(A1)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-13",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT({4,9})",
+  "expect": [
+   [
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sqrt-14",
+  "fn": "SQRT",
+  "cells": {},
+  "formula": "=SQRT(0.25)",
+  "expect": 0.5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-01",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(8.9)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-02",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(-8.9)",
+  "expect": -8,
+  "source": "docs",
+  "verify": false,
+  "note": "к нулю, в отличие от INT"
+ },
+ {
+  "id": "trunc-03",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(3.14159,2)",
+  "expect": 3.14,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-04",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(-3.14159,3)",
+  "expect": -3.141,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-05",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(1234.5,-2)",
+  "expect": 1200,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-06",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(0.5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-07",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(\"3.7\")",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-08",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-09",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-10",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(-0.5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-11",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(2.5,0)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-12",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(1234,-5)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-13",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(TRUE)",
+  "expect": 1,
+  "source": "inferred",
+  "verify": true
+ },
+ {
+  "id": "trunc-14",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC()",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-15",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(1,2,3)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-16",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-17",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(3.99999999,5)",
+  "expect": 3.99999,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-18",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC({1.5,-2.5})",
+  "expect": [
+   [
+    1,
+    -2
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "trunc-19",
+  "fn": "TRUNC",
+  "cells": {},
+  "formula": "=TRUNC(-3.7)=INT(-3.7)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "sign-01",
+  "fn": "SIGN",
+  "cells": {},
+  "formula": "=SIGN(10)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "sign-02",
+  "fn": "SIGN",
+  "cells": {},
+  "formula": "=SIGN(4-4)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "sign-03",
+  "fn": "SIGN",
+  "cells": {},
+  "formula": "=SIGN(-0.00001)",
+  "expect": -1,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "sign-04",
+  "fn": "SIGN",
+  "cells": {},
+  "formula": "=SIGN(A1)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "note": "пустая — 0"
+ },
+ {
+  "id": "sign-05",
+  "fn": "SIGN",
+  "cells": {},
+  "formula": "=SIGN(\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "pi-01",
+  "fn": "PI",
+  "cells": {},
+  "formula": "=PI()",
+  "expect": 3.14159265358979,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "pi-02",
+  "fn": "PI",
+  "cells": {},
+  "formula": "=PI()/2",
+  "expect": 1.5707963267949,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "exp-01",
+  "fn": "EXP",
+  "cells": {},
+  "formula": "=EXP(1)",
+  "expect": 2.71828182845905,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "exp-02",
+  "fn": "EXP",
+  "cells": {},
+  "formula": "=EXP(2)",
+  "expect": 7.38905609893065,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "exp-03",
+  "fn": "EXP",
+  "cells": {},
+  "formula": "=EXP(1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "переполнение"
+ },
+ {
+  "id": "ln-01",
+  "fn": "LN",
+  "cells": {},
+  "formula": "=LN(86)",
+  "expect": 4.45434729625351,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "ln-02",
+  "fn": "LN",
+  "cells": {},
+  "formula": "=LN(EXP(3))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "ln-03",
+  "fn": "LN",
+  "cells": {},
+  "formula": "=LN(0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "ln-04",
+  "fn": "LN",
+  "cells": {},
+  "formula": "=LN(-1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "log-01",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(10)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log-02",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(8,2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log-03",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(86,2.7182818)",
+  "expect": 4.454347343,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации (округлено)"
+ },
+ {
+  "id": "log-04",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(10,1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "основание 1"
+ },
+ {
+  "id": "log-05",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "log-06",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(8,-2)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "log10-01",
+  "fn": "LOG10",
+  "cells": {},
+  "formula": "=LOG10(86)",
+  "expect": 1.93449845124357,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log10-02",
+  "fn": "LOG10",
+  "cells": {},
+  "formula": "=LOG10(10)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log10-03",
+  "fn": "LOG10",
+  "cells": {},
+  "formula": "=LOG10(1E+5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log10-04",
+  "fn": "LOG10",
+  "cells": {},
+  "formula": "=LOG10(10^5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "пример из документации"
+ },
+ {
+  "id": "log10-05",
+  "fn": "LOG10",
+  "cells": {},
+  "formula": "=LOG10(0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "randbetween-01",
+  "fn": "RANDBETWEEN",
+  "cells": {},
+  "formula": "=RANDBETWEEN(3,3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "note": "границы совпали — единственное значение"
+ },
+ {
+  "id": "randbetween-02",
+  "fn": "RANDBETWEEN",
+  "cells": {},
+  "formula": "=RANDBETWEEN(5,1)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "bottom > top"
+ },
+ {
+  "id": "randbetween-03",
+  "fn": "RANDBETWEEN",
+  "cells": {},
+  "formula": "=RANDBETWEEN(2.5,3.5)",
+  "expect": 3,
+  "source": "docs",
+  "verify": true,
+  "note": "bottom округляется вверх, top — вниз"
+ },
+ {
+  "id": "randbetween-04",
+  "fn": "RANDBETWEEN",
+  "cells": {},
+  "formula": "=RANDBETWEEN(\"a\",3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "randarray-01",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(2,3,7,7,TRUE)",
+  "expect": [
+   [
+    7,
+    7,
+    7
+   ],
+   [
+    7,
+    7,
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "min = max — все одинаковые"
+ },
+ {
+  "id": "randarray-02",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(1,1,5,5,TRUE)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "randarray-03",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(2,2,5,1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "min > max"
+ },
+ {
+  "id": "randarray-04",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(2,2,1,1.5,TRUE)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "целые при дробной границе"
+ },
+ {
+  "id": "randarray-05",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(-1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "отрицательное число строк"
+ },
+ {
+  "id": "randarray-06",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(0)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "note": "ноль строк — пустой массив, как SEQUENCE"
+ },
+ {
+  "id": "randarray-07",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=ROWS(RANDARRAY(4,2))",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "randarray-08",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=COLUMNS(RANDARRAY(4,2))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "rand-01",
+  "fn": "RAND",
+  "cells": {},
+  "formula": "=AND(RAND()>=0,RAND()<1)",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "note": "от 0 включительно до 1"
+ },
+ {
+  "id": "log-07",
+  "fn": "LOG",
+  "cells": {},
+  "formula": "=LOG(8,)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true,
+  "note": "пустой аргумент = 0, не умолчание 10"
+ },
+ {
+  "id": "randarray-09",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(E1)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "note": "пустая ячейка = 0 строк"
+ },
+ {
+  "id": "randarray-10",
+  "fn": "RANDARRAY",
+  "cells": {},
+  "formula": "=RANDARRAY(,,5,5,TRUE)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "пропущенные rows/columns — 1"
+ }
+]

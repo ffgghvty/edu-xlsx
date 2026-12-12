@@ -1,0 +1,1671 @@
+[
+ {
+  "id": "fin-001",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.08/12,10,10000),2)",
+  "expect": -1037.03,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-002",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.08/12,10,10000,0,1),2)",
+  "expect": -1030.16,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: type=1"
+ },
+ {
+  "id": "fin-003",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0,10,1000)",
+  "expect": -100,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0 — линейно"
+ },
+ {
+  "id": "fin-004",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0,4,1000,200)",
+  "expect": -300,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0 с fv"
+ },
+ {
+  "id": "fin-005",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05,3,1000,0,1),2)",
+  "expect": -349.72,
+  "source": "computed",
+  "verify": false,
+  "note": "платёж в начале периода"
+ },
+ {
+  "id": "fin-006",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05,3,1000,0,7),2)",
+  "expect": -349.72,
+  "source": "computed",
+  "verify": false,
+  "note": "type ≠ 0 считается как 1"
+ },
+ {
+  "id": "fin-007",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05,3,1000,,1),2)",
+  "expect": -349.72,
+  "source": "computed",
+  "verify": false,
+  "note": "пропущенный fv"
+ },
+ {
+  "id": "fin-008",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05/12,36,-20000),2)",
+  "expect": 599.42,
+  "source": "computed",
+  "verify": false,
+  "note": "отрицательный pv — положительный платёж"
+ },
+ {
+  "id": "fin-009",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.06/12,360,200000),2)",
+  "expect": -1199.1,
+  "source": "computed",
+  "verify": false,
+  "note": "ипотека 30 лет 6%"
+ },
+ {
+  "id": "fin-010",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0.05,0,100)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "nper = 0"
+ },
+ {
+  "id": "fin-011",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0.05,3,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст вместо числа"
+ },
+ {
+  "id": "fin-012",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05,3,\"1000\"),2)",
+  "expect": -367.21,
+  "source": "computed",
+  "verify": false,
+  "note": "текст-число приводится"
+ },
+ {
+  "id": "fin-013",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0.05,3,#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка во входе"
+ },
+ {
+  "id": "fin-014",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=PMT(0.05,3,B9)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "пустая ячейка как 0"
+ },
+ {
+  "id": "fin-015",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(PMT(0.05,3,TRUE),4)",
+  "expect": -0.3672,
+  "source": "computed",
+  "verify": false,
+  "note": "TRUE как 1"
+ },
+ {
+  "id": "fin-016",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.06/12,10,-200,-500,1),2)",
+  "expect": 2581.4,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-017",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.12/12,12,-1000),2)",
+  "expect": 12682.5,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-018",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.11/12,35,-2000,,1),2)",
+  "expect": 82846.25,
+  "source": "docs",
+  "verify": true,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-019",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=FV(0,12,-100,-50)",
+  "expect": 1250,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-020",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=FV(0,10,0,-1000)",
+  "expect": 1000,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0, только pv"
+ },
+ {
+  "id": "fin-021",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.05,10,0,-1000),2)",
+  "expect": 1628.89,
+  "source": "computed",
+  "verify": false,
+  "note": "сложный процент"
+ },
+ {
+  "id": "fin-022",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.05,3,-100,0,0),2)",
+  "expect": 315.25,
+  "source": "computed",
+  "verify": false,
+  "note": "аннуитет"
+ },
+ {
+  "id": "fin-023",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.05,3,-100,0,1),2)",
+  "expect": 331.01,
+  "source": "computed",
+  "verify": false,
+  "note": "аннуитет-due"
+ },
+ {
+  "id": "fin-024",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=FV(0.05,3,\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-025",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=FV(0.05,3,-100,#DIV/0!)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка во входе"
+ },
+ {
+  "id": "fin-026",
+  "fn": "FV",
+  "cells": {},
+  "formula": "=ROUND(FV(0.05/12,12*3,PMT(0.05/12,12*3,10000),10000),6)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "кредит гасится до нуля"
+ },
+ {
+  "id": "fin-027",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=ROUND(PV(0.08/12,240,500,,0),2)",
+  "expect": -59777.15,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-028",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=ROUND(PV(0.05,10,-100),2)",
+  "expect": 772.17,
+  "source": "computed",
+  "verify": false,
+  "note": "рента 10 лет"
+ },
+ {
+  "id": "fin-029",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=ROUND(PV(0.05,10,-100,0,1),2)",
+  "expect": 810.78,
+  "source": "computed",
+  "verify": false,
+  "note": "рента-due"
+ },
+ {
+  "id": "fin-030",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=PV(0,10,-100,-50)",
+  "expect": 1050,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-031",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=ROUND(PV(0.05,10,0,-1000),2)",
+  "expect": 613.91,
+  "source": "computed",
+  "verify": false,
+  "note": "дисконтирование суммы"
+ },
+ {
+  "id": "fin-032",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=ROUND(PV(0.05/12,36,PMT(0.05/12,36,5000)),6)",
+  "expect": 5000,
+  "source": "computed",
+  "verify": false,
+  "note": "обратно к PMT"
+ },
+ {
+  "id": "fin-033",
+  "fn": "PV",
+  "cells": {},
+  "formula": "=PV(0.05,10,\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-034",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=ROUND(NPER(0.12/12,-100,-1000,10000,1),4)",
+  "expect": 59.6739,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-035",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=ROUND(NPER(0.12/12,-100,-1000,10000),4)",
+  "expect": 60.0821,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: type 0"
+ },
+ {
+  "id": "fin-036",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=NPER(0,-100,1000)",
+  "expect": 10,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-037",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=NPER(0,0,1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "ставка 0 и pmt 0"
+ },
+ {
+  "id": "fin-038",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=ROUND(NPER(0.05/12,PMT(0.05/12,36,5000),5000),6)",
+  "expect": 36,
+  "source": "computed",
+  "verify": false,
+  "note": "обратно к PMT"
+ },
+ {
+  "id": "fin-039",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=NPER(0.05,-10,1000)",
+  "expect": "#NUM!",
+  "source": "computed",
+  "verify": false,
+  "note": "платёж меньше процентов — кредит не гасится"
+ },
+ {
+  "id": "fin-040",
+  "fn": "NPER",
+  "cells": {},
+  "formula": "=NPER(0.05,-100,\"z\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-041",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(48,-200,8000),6)",
+  "expect": 0.007701,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: месячная ставка"
+ },
+ {
+  "id": "fin-042",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(48,-200,8000)*12,4)",
+  "expect": 0.0924,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: годовая 9,24%"
+ },
+ {
+  "id": "fin-043",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(10,0,-100,200),6)",
+  "expect": 0.071773,
+  "source": "computed",
+  "verify": false,
+  "note": "вклад без платежей: 2^(1/10)-1"
+ },
+ {
+  "id": "fin-044",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(10,0,-100,200),6)",
+  "expect": 0.071773,
+  "source": "computed",
+  "verify": false,
+  "note": "2^(1/10)-1"
+ },
+ {
+  "id": "fin-045",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=RATE(0,-200,8000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "nper = 0"
+ },
+ {
+  "id": "fin-046",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=RATE(10,0,0,0)",
+  "expect": "#NUM!",
+  "source": "computed",
+  "verify": true,
+  "note": "нет сходимости"
+ },
+ {
+  "id": "fin-047",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(36,PMT(0.07/12,36,10000),10000)*12,6)",
+  "expect": 0.07,
+  "source": "computed",
+  "verify": false,
+  "note": "обратно к PMT"
+ },
+ {
+  "id": "fin-048",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(36,PMT(0.07/12,36,10000,0,1),10000,0,1)*12,6)",
+  "expect": 0.07,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1"
+ },
+ {
+  "id": "fin-049",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=ROUND(RATE(24,PMT(0.02,24,5000),5000,0,0,0.5),6)",
+  "expect": 0.02,
+  "source": "computed",
+  "verify": false,
+  "note": "с догадкой guess"
+ },
+ {
+  "id": "fin-050",
+  "fn": "RATE",
+  "cells": {},
+  "formula": "=RATE(48,-200,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-051",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.1/12,1,36,8000),2)",
+  "expect": -66.67,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-052",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.1,3,3,8000),2)",
+  "expect": -292.45,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-053",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.05,1,3,1000,0,1),2)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1: в первом периоде процентов нет"
+ },
+ {
+  "id": "fin-054",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.05,2,3,1000,0,1),2)",
+  "expect": -32.51,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1"
+ },
+ {
+  "id": "fin-055",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=IPMT(0,1,12,1200)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-056",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=IPMT(0.05,0,3,1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "per = 0"
+ },
+ {
+  "id": "fin-057",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=IPMT(0.05,4,3,1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "per > nper"
+ },
+ {
+  "id": "fin-058",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.05,3,3,1000),2)",
+  "expect": -17.49,
+  "source": "computed",
+  "verify": false,
+  "note": "последний период"
+ },
+ {
+  "id": "fin-059",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=IPMT(0.05,1,3,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-060",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.06/12,5,60,20000)+PPMT(0.06/12,5,60,20000)-PMT(0.06/12,60,20000),6)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "IPMT+PPMT=PMT"
+ },
+ {
+  "id": "fin-061",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=ROUND(IPMT(0.06/12,5,60,20000,0,1)+PPMT(0.06/12,5,60,20000,0,1)-PMT(0.06/12,60,20000,0,1),6)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "IPMT+PPMT=PMT, type 1"
+ },
+ {
+  "id": "fin-062",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=ROUND(PPMT(0.1/12,1,24,2000),2)",
+  "expect": -75.62,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-063",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=ROUND(PPMT(0.08,10,10,200000),2)",
+  "expect": -27598.05,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-064",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=PPMT(0,2,10,1000)",
+  "expect": -100,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-065",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=ROUND(PPMT(0.05,1,3,1000,0,1),2)",
+  "expect": -349.72,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1, период 1 — весь платёж в основной долг"
+ },
+ {
+  "id": "fin-066",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=PPMT(0.05,0,3,1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "per = 0"
+ },
+ {
+  "id": "fin-067",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=PPMT(0.05,5,3,1000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "per > nper"
+ },
+ {
+  "id": "fin-068",
+  "fn": "PPMT",
+  "cells": {},
+  "formula": "=ROUND(SUM(PPMT(0.05,{1,2,3},3,1000)),6)",
+  "expect": -1000,
+  "source": "computed",
+  "verify": false,
+  "note": "сумма основного долга = pv"
+ },
+ {
+  "id": "fin-069",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=ROUND(NPV(0.1,-10000,3000,4200,6800),2)",
+  "expect": 1188.44,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-070",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=ROUND(NPV(0.08,8000,9200,10000,12000,14500)-40000,2)",
+  "expect": 1922.06,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-071",
+  "fn": "NPV",
+  "cells": {
+   "A1": -70000,
+   "A2": 12000,
+   "A3": 15000,
+   "A4": 18000,
+   "A5": 21000,
+   "A6": 26000
+  },
+  "formula": "=ROUND(NPV(0.1,A1:A3),4)",
+  "expect": -42449.2863,
+  "source": "computed",
+  "verify": false,
+  "note": "диапазон; первый поток через период"
+ },
+ {
+  "id": "fin-072",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0.1,100)",
+  "expect": 90.909090909091,
+  "source": "computed",
+  "verify": false,
+  "note": "один поток"
+ },
+ {
+  "id": "fin-073",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0,100,200,300)",
+  "expect": 600,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0"
+ },
+ {
+  "id": "fin-074",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(-1,100)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "ставка -100%"
+ },
+ {
+  "id": "fin-075",
+  "fn": "NPV",
+  "cells": {
+   "E1": "x",
+   "E2": 100,
+   "E3": "",
+   "E4": 200
+  },
+  "formula": "=ROUND(NPV(0.1,E1:E4),2)",
+  "expect": 256.2,
+  "source": "computed",
+  "verify": true,
+  "note": "текст и пустые в ссылке пропускаются: 100/1.1+200/1.21 (нумерация периодов идёт по числам)"
+ },
+ {
+  "id": "fin-076",
+  "fn": "NPV",
+  "cells": {
+   "A1": 100,
+   "A2": 200
+  },
+  "formula": "=ROUND(NPV(0.1,A1,A2),4)",
+  "expect": 256.1983,
+  "source": "computed",
+  "verify": false,
+  "note": "числа в ссылках"
+ },
+ {
+  "id": "fin-077",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0.1,\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст как прямой аргумент"
+ },
+ {
+  "id": "fin-078",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0.1,\"100\")",
+  "expect": 90.909090909091,
+  "source": "computed",
+  "verify": false,
+  "note": "текст-число как прямой аргумент"
+ },
+ {
+  "id": "fin-079",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0.1,#N/A,5)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка во входе"
+ },
+ {
+  "id": "fin-080",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(\"a\",100)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст вместо ставки"
+ },
+ {
+  "id": "fin-081",
+  "fn": "NPV",
+  "cells": {},
+  "formula": "=NPV(0.1,Z1:Z3)",
+  "expect": 0,
+  "source": "computed",
+  "verify": true,
+  "note": "пустой диапазон"
+ },
+ {
+  "id": "fin-082",
+  "fn": "IRR",
+  "cells": {
+   "A1": -70000,
+   "A2": 12000,
+   "A3": 15000,
+   "A4": 18000,
+   "A5": 21000,
+   "A6": 26000
+  },
+  "formula": "=ROUND(IRR(A1:A5),4)",
+  "expect": -0.0212,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: 4 года"
+ },
+ {
+  "id": "fin-083",
+  "fn": "IRR",
+  "cells": {
+   "A1": -70000,
+   "A2": 12000,
+   "A3": 15000,
+   "A4": 18000,
+   "A5": 21000,
+   "A6": 26000
+  },
+  "formula": "=ROUND(IRR(A1:A6),4)",
+  "expect": 0.0866,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: 5 лет"
+ },
+ {
+  "id": "fin-084",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=ROUND(IRR({-100,110}),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "один период"
+ },
+ {
+  "id": "fin-085",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=ROUND(IRR({-100,0,121}),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "два периода"
+ },
+ {
+  "id": "fin-086",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=ROUND(IRR({-1000,300,400,500}),4)",
+  "expect": 0.089,
+  "source": "computed",
+  "verify": false
+ },
+ {
+  "id": "fin-087",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=ROUND(IRR({-100,110},0.5),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "своя догадка"
+ },
+ {
+  "id": "fin-088",
+  "fn": "NPV",
+  "cells": {
+   "A1": -70000,
+   "A2": 12000,
+   "A3": 15000,
+   "A4": 18000,
+   "A5": 21000,
+   "A6": 26000
+  },
+  "formula": "=ROUND(NPV(IRR(A1:A6),A2:A6)+A1,4)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "NPV по ставке IRR = 0"
+ },
+ {
+  "id": "fin-089",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=IRR({100,200})",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет отрицательных"
+ },
+ {
+  "id": "fin-090",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=IRR({-100,-200})",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет положительных"
+ },
+ {
+  "id": "fin-091",
+  "fn": "IRR",
+  "cells": {
+   "A1": "x",
+   "A2": 100,
+   "A3": ""
+  },
+  "formula": "=IRR(A1:A3)",
+  "expect": "#NUM!",
+  "source": "computed",
+  "verify": false,
+  "note": "текст и пустые пропущены → нет смены знака"
+ },
+ {
+  "id": "fin-092",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=IRR({-100,\"a\",110})",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": true,
+  "note": "текст в массиве пропускается"
+ },
+ {
+  "id": "fin-093",
+  "fn": "IRR",
+  "cells": {},
+  "formula": "=IRR({-100,#N/A,110})",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка во входе"
+ },
+ {
+  "id": "fin-094",
+  "fn": "XNPV",
+  "cells": {
+   "A1": -10000,
+   "A2": 2750,
+   "A3": 4250,
+   "A4": 3250,
+   "A5": 2750,
+   "B1": 39448,
+   "B2": 39508,
+   "B3": 39751,
+   "B4": 39859,
+   "B5": 39904
+  },
+  "formula": "=ROUND(XNPV(0.09,A1:A5,B1:B5),2)",
+  "expect": 2086.65,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-095",
+  "fn": "XIRR",
+  "cells": {
+   "A1": -10000,
+   "A2": 2750,
+   "A3": 4250,
+   "A4": 3250,
+   "A5": 2750,
+   "B1": 39448,
+   "B2": 39508,
+   "B3": 39751,
+   "B4": 39859,
+   "B5": 39904
+  },
+  "formula": "=ROUND(XIRR(A1:A5,B1:B5),9)",
+  "expect": 0.373362535,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-096",
+  "fn": "XNPV",
+  "cells": {
+   "A1": -10000,
+   "A2": 2750,
+   "A3": 4250,
+   "A4": 3250,
+   "A5": 2750,
+   "B1": 39448,
+   "B2": 39508,
+   "B3": 39751,
+   "B4": 39859,
+   "B5": 39904
+  },
+  "formula": "=ROUND(XNPV(0,A1:A5,B1:B5),2)",
+  "expect": 3000,
+  "source": "computed",
+  "verify": false,
+  "note": "ставка 0 — сумма потоков"
+ },
+ {
+  "id": "fin-097",
+  "fn": "XNPV",
+  "cells": {
+   "A1": -10000,
+   "A2": 2750,
+   "A3": 4250,
+   "A4": 3250,
+   "A5": 2750,
+   "B1": 39448,
+   "B2": 39508,
+   "B3": 39751,
+   "B4": 39859,
+   "B5": 39904
+  },
+  "formula": "=ROUND(XNPV(XIRR(A1:A5,B1:B5),A1:A5,B1:B5),4)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "XNPV по ставке XIRR = 0"
+ },
+ {
+  "id": "fin-098",
+  "fn": "XNPV",
+  "cells": {},
+  "formula": "=XNPV(0.1,{-100,110},{45000,45365})",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "ровно год: 110/1.1-100"
+ },
+ {
+  "id": "fin-099",
+  "fn": "XNPV",
+  "cells": {
+   "A1": -10000,
+   "A2": 2750,
+   "A3": 4250,
+   "A4": 3250,
+   "A5": 2750,
+   "B1": 39448,
+   "B2": 39508,
+   "B3": 39751,
+   "B4": 39859,
+   "B5": 39904
+  },
+  "formula": "=XNPV(-1,A1:A5,B1:B5)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "ставка ≤ −1"
+ },
+ {
+  "id": "fin-100",
+  "fn": "XNPV",
+  "cells": {},
+  "formula": "=XNPV(0.1,{-100,110},{45365,45000})",
+  "expect": "#NUM!",
+  "source": "computed",
+  "verify": false,
+  "note": "дата раньше первой"
+ },
+ {
+  "id": "fin-101",
+  "fn": "XNPV",
+  "cells": {},
+  "formula": "=XNPV(0.1,{-100,110,5},{45000,45365})",
+  "expect": "#NUM!",
+  "source": "computed",
+  "verify": false,
+  "note": "разное число значений и дат"
+ },
+ {
+  "id": "fin-102",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=ROUND(XIRR({-100,110},{45000,45365}),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "365 дней — ровно 10%"
+ },
+ {
+  "id": "fin-103",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=ROUND(XIRR({-100,121},{45000,45730}),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "730 дней"
+ },
+ {
+  "id": "fin-104",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=XIRR({100,110},{45000,45365})",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет смены знака"
+ },
+ {
+  "id": "fin-105",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=XIRR({-100,110},{45365,45000})",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "дата раньше первой"
+ },
+ {
+  "id": "fin-106",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=ROUND(XIRR({-100,110},{45000,45365},0.5),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "с догадкой"
+ },
+ {
+  "id": "fin-107",
+  "fn": "XIRR",
+  "cells": {},
+  "formula": "=XIRR({-100,110},{45000,45365},\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст в guess"
+ },
+ {
+  "id": "fin-108",
+  "fn": "MIRR",
+  "cells": {
+   "A1": -120000,
+   "A2": 39000,
+   "A3": 30000,
+   "A4": 21000,
+   "A5": 37000,
+   "A6": 46000
+  },
+  "formula": "=ROUND(MIRR(A1:A6,0.1,0.12),4)",
+  "expect": 0.1261,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-109",
+  "fn": "MIRR",
+  "cells": {
+   "A1": -120000,
+   "A2": 39000,
+   "A3": 30000,
+   "A4": 21000,
+   "A5": 37000,
+   "A6": 46000
+  },
+  "formula": "=ROUND(MIRR(A1:A4,0.1,0.12),4)",
+  "expect": -0.048,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: 3 года"
+ },
+ {
+  "id": "fin-110",
+  "fn": "MIRR",
+  "cells": {
+   "A1": -120000,
+   "A2": 39000,
+   "A3": 30000,
+   "A4": 21000,
+   "A5": 37000,
+   "A6": 46000
+  },
+  "formula": "=ROUND(MIRR(A1:A6,0.1,0.14),4)",
+  "expect": 0.1348,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft: reinvest 14%"
+ },
+ {
+  "id": "fin-111",
+  "fn": "MIRR",
+  "cells": {},
+  "formula": "=ROUND(MIRR({-100,110},0.1,0.1),6)",
+  "expect": 0.1,
+  "source": "computed",
+  "verify": false,
+  "note": "один период"
+ },
+ {
+  "id": "fin-112",
+  "fn": "MIRR",
+  "cells": {},
+  "formula": "=MIRR({100,200},0.1,0.1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет отрицательных"
+ },
+ {
+  "id": "fin-113",
+  "fn": "MIRR",
+  "cells": {},
+  "formula": "=MIRR({-100,-200},0.1,0.1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false,
+  "note": "нет положительных"
+ },
+ {
+  "id": "fin-114",
+  "fn": "MIRR",
+  "cells": {},
+  "formula": "=MIRR({-100,50,60},0.1,\"a\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-115",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=ROUND(EFFECT(0.0525,4),6)",
+  "expect": 0.053543,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-116",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=ROUND(NOMINAL(0.053543,4),6)",
+  "expect": 0.0525,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-117",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=EFFECT(0.12,1)",
+  "expect": 0.12,
+  "source": "computed",
+  "verify": false,
+  "note": "раз в год — без изменений"
+ },
+ {
+  "id": "fin-118",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=ROUND(EFFECT(0.12,12),6)",
+  "expect": 0.126825,
+  "source": "computed",
+  "verify": false,
+  "note": "12% в месяц = 12,6825%"
+ },
+ {
+  "id": "fin-119",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=ROUND(EFFECT(0.12,12.9),6)",
+  "expect": 0.126825,
+  "source": "computed",
+  "verify": false,
+  "note": "npery усекается"
+ },
+ {
+  "id": "fin-120",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=ROUND(NOMINAL(EFFECT(0.08,4),4),8)",
+  "expect": 0.08,
+  "source": "computed",
+  "verify": false,
+  "note": "обратные функции"
+ },
+ {
+  "id": "fin-121",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=NOMINAL(0.12,1)",
+  "expect": 0.12,
+  "source": "computed",
+  "verify": false,
+  "note": "раз в год"
+ },
+ {
+  "id": "fin-122",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=EFFECT(0.05,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "npery < 1"
+ },
+ {
+  "id": "fin-123",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=EFFECT(0,4)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true,
+  "note": "ставка 0 даёт #NUM!"
+ },
+ {
+  "id": "fin-124",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=EFFECT(-0.05,4)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "отрицательная ставка"
+ },
+ {
+  "id": "fin-125",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=NOMINAL(0.05,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "npery < 1"
+ },
+ {
+  "id": "fin-126",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=NOMINAL(-0.05,4)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "отрицательная ставка"
+ },
+ {
+  "id": "fin-127",
+  "fn": "EFFECT",
+  "cells": {},
+  "formula": "=EFFECT(\"a\",4)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-128",
+  "fn": "NOMINAL",
+  "cells": {},
+  "formula": "=NOMINAL(0.05,\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-129",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=ROUND(CUMIPMT(0.09/12,30*12,125000,13,24,0),2)",
+  "expect": -11135.23,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-130",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=ROUND(CUMIPMT(0.09/12,30*12,125000,1,1,0),2)",
+  "expect": -937.5,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-131",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=ROUND(CUMPRINC(0.09/12,30*12,125000,13,24,0),2)",
+  "expect": -934.11,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-132",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=ROUND(CUMPRINC(0.09/12,30*12,125000,1,1,0),2)",
+  "expect": -68.28,
+  "source": "docs",
+  "verify": false,
+  "note": "документация Microsoft"
+ },
+ {
+  "id": "fin-133",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=ROUND(CUMIPMT(0.05/12,24,10000,1,24,0)+CUMPRINC(0.05/12,24,10000,1,24,0)-24*PMT(0.05/12,24,10000),6)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "проценты + основной долг = все платежи"
+ },
+ {
+  "id": "fin-134",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=ROUND(CUMPRINC(0.05/12,24,10000,1,24,0),6)",
+  "expect": -10000,
+  "source": "computed",
+  "verify": false,
+  "note": "за весь срок основной долг = pv"
+ },
+ {
+  "id": "fin-135",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=ROUND(CUMPRINC(0.05/12,24,10000,1,24,1),6)",
+  "expect": -10000,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1, весь срок"
+ },
+ {
+  "id": "fin-136",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05/12,24,10000,1,1,1)",
+  "expect": 0,
+  "source": "computed",
+  "verify": false,
+  "note": "type 1: период 1 без процентов"
+ },
+ {
+  "id": "fin-137",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0,24,10000,1,2,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "rate ≤ 0"
+ },
+ {
+  "id": "fin-138",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,0,10000,1,1,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "nper ≤ 0"
+ },
+ {
+  "id": "fin-139",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,0,1,1,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "pv ≤ 0"
+ },
+ {
+  "id": "fin-140",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,100,0,1,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "start < 1"
+ },
+ {
+  "id": "fin-141",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,100,5,3,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "end < start"
+ },
+ {
+  "id": "fin-142",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,100,1,11,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "end > nper"
+ },
+ {
+  "id": "fin-143",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,100,1,3,2)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "type не 0/1"
+ },
+ {
+  "id": "fin-144",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=CUMPRINC(0.05,10,100,1,3,5)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "type не 0/1"
+ },
+ {
+  "id": "fin-145",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=CUMPRINC(0.05,10,-100,1,3,0)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "note": "pv ≤ 0"
+ },
+ {
+  "id": "fin-146",
+  "fn": "CUMPRINC",
+  "cells": {},
+  "formula": "=CUMPRINC(0.05,10,100,1,\"a\",0)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "текст"
+ },
+ {
+  "id": "fin-147",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05,10,100,1,#N/A,0)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false,
+  "note": "ошибка во входе"
+ },
+ {
+  "id": "fin-148",
+  "fn": "PMT",
+  "cells": {},
+  "formula": "=ROUND(SUM(PMT({0.05,0.06},3,1000)),4)",
+  "expect": -741.3184,
+  "source": "computed",
+  "verify": false,
+  "note": "поэлементно по массиву ставок"
+ },
+ {
+  "id": "fin-149",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(RATE(360,-1073.64,200000),6)",
+  "expect": 0.004167,
+  "source": "computed",
+  "verify": true,
+  "note": "сходимость на сроке 360 (5%/12, платёж округлён)"
+ },
+ {
+  "id": "fin-150",
+  "fn": "ROUND",
+  "cells": {},
+  "formula": "=ROUND(RATE(360,-500,100000),9)",
+  "expect": 0.003655928,
+  "source": "computed",
+  "verify": true,
+  "note": "сходимость на сроке 360"
+ },
+ {
+  "id": "fin-151",
+  "fn": "CUMIPMT",
+  "cells": {},
+  "formula": "=CUMIPMT(0.05/12,24,10000,1,1,0.5)",
+  "expect": -41.6666666667,
+  "source": "computed",
+  "verify": true,
+  "note": "type усекается до 0"
+ },
+ {
+  "id": "fin-152",
+  "fn": "IPMT",
+  "cells": {},
+  "formula": "=IPMT(0.1,1.5,3,100)",
+  "expect": -10,
+  "source": "computed",
+  "verify": true,
+  "note": "дробный per усекается (поведение Excel не подтверждено)"
+ },
+ {
+  "id": "fin-153",
+  "fn": "XNPV",
+  "cells": {
+   "A1": -100,
+   "A2": "",
+   "A3": 110,
+   "B1": 45000,
+   "B2": 45100,
+   "B3": 45365
+  },
+  "formula": "=XNPV(0.1,A1:A3,B1:B3)",
+  "expect": "#VALUE!",
+  "source": "computed",
+  "verify": true,
+  "note": "пустая ячейка в паре"
+ },
+ {
+  "id": "fin-154",
+  "fn": "XIRR",
+  "cells": {
+   "A1": -100,
+   "A2": 50,
+   "A3": 110,
+   "B1": 45000,
+   "B2": "x",
+   "B3": 45365
+  },
+  "formula": "=XIRR(A1:A3,B1:B3)",
+  "expect": "#VALUE!",
+  "source": "computed",
+  "verify": true,
+  "note": "текст в датах"
+ }
+]

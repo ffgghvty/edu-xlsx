@@ -1,0 +1,16 @@
+EmployeeID,Name,Department,Salary,HireDate
+E001,Ben Wright,Sales,74000,2017-07-04
+E002,Emma Hughes,Warehouse,68000,2022-04-21
+E003,Henry Wilson,Finance,51000,2016-11-24
+E004,Kate Walker,Support,51000,2016-09-05
+E005,Noah Clarke,Sales,34000,2015-08-19
+E006,Quinn Taylor,Warehouse,41000,2015-11-01
+E007,Tina Roberts,Finance,63000,2015-10-01
+E008,Wendy Wood,Support,62000,2017-04-08
+E009,Anna Brown,Sales,50000,2018-12-27
+E010,David Thomas,Warehouse,56000,2024-02-09
+E011,Grace Hall,Finance,75000,2018-01-07
+E012,Jack Jones,Support,31000,2015-07-17
+E013,Mia Evans,Sales,69000,2023-06-02
+E014,Paul Green,Warehouse,65000,2015-10-16
+E015,Sam Smith,Finance,57000,2024-05-19

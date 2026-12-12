@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs><filter id="chalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feComposite in="d" in2="n" operator="out" result="holes"/><feBlend in="d" in2="holes" mode="normal"/></filter>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58a4f"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient>
+    <radialGradient id="board" cx="0.4" cy="0.35" r="0.9"><stop offset="0" stop-color="#3b4654"/><stop offset="1" stop-color="#222a33"/></radialGradient>
+  </defs>
+  <rect x="90" y="110" width="844" height="804" rx="150" fill="url(#wood)"/>
+  <rect x="150" y="170" width="724" height="640" rx="96" fill="url(#board)"/>
+  <rect x="300" y="842" width="424" height="34" rx="17" fill="#6e4421" opacity=".55"/>
+  <rect x="560" y="818" width="110" height="30" rx="12" fill="#f4f1e8"/>
+  <g filter="url(#chalk)" fill="none" stroke="#f4f1e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="54">
+    <path d="M252 420H372M252 520H372"/>
+    <path d="M588 300C560 266 498 270 482 336L430 600C418 664 380 694 324 668" transform="translate(40 0)"/>
+    <path d="M440 440H580"/>
+    <path d="M620 420L752 640M760 420L612 640"/>
+  </g>
+</svg>

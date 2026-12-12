@@ -1,0 +1,4174 @@
+[
+ {
+  "id": "lambda-001",
+  "fn": "LET",
+  "formula": "=LET(x,1,x+1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-002",
+  "fn": "LET",
+  "formula": "=LET(x,2,y,x*3,x+y)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-003",
+  "fn": "LET",
+  "formula": "=LET(x,5,LET(x,10,x)+x)",
+  "expect": 15,
+  "source": "docs",
+  "verify": false,
+  "note": "внутреннее x затеняет внешнее"
+ },
+ {
+  "id": "lambda-004",
+  "fn": "LET",
+  "formula": "=LET(x,5,LET(y,x*2,y+x))",
+  "expect": 15,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-005",
+  "fn": "LET",
+  "formula": "=LET(x,2,x^LET(x,3,x))",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-006",
+  "fn": "LET",
+  "formula": "=LET(r,A1:A3,ROWS(r))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "значение-ссылка остаётся ссылкой"
+ },
+ {
+  "id": "lambda-007",
+  "fn": "LET",
+  "formula": "=LET(r,A1:C3,SUM(r))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-008",
+  "fn": "LET",
+  "formula": "=LET(r,A1:A3,r*2)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    8
+   ],
+   [
+    14
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-009",
+  "fn": "LET",
+  "formula": "=LET(x,A2,x)",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  },
+  "note": "пустая ячейка"
+ },
+ {
+  "id": "lambda-010",
+  "fn": "LET",
+  "formula": "=LET(x,A2,x&\"\")",
+  "expect": "",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-011",
+  "fn": "LET",
+  "formula": "=LET(x,\"3\",x+1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-012",
+  "fn": "LET",
+  "formula": "=LET(x,TRUE,x+1)",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-013",
+  "fn": "LET",
+  "formula": "=LET(x,1/0,5)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "note": "неиспользованная ошибка не мешает"
+ },
+ {
+  "id": "lambda-014",
+  "fn": "LET",
+  "formula": "=LET(x,1/0,x+1)",
+  "expect": "#DIV/0!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-015",
+  "fn": "LET",
+  "formula": "=LET(x,A4,ISNA(x))",
+  "expect": true,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-016",
+  "fn": "LET",
+  "formula": "=LET(x,1,y)",
+  "expect": "#NAME?",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-017",
+  "fn": "LET",
+  "formula": "=LET(x,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-018",
+  "fn": "LET",
+  "formula": "=LET(x,1,y,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-019",
+  "fn": "LET",
+  "formula": "=LET(A1,1,A1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false,
+  "note": "имя как ссылка"
+ },
+ {
+  "id": "lambda-020",
+  "fn": "LET",
+  "formula": "=LET(x1,5,x1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-021",
+  "fn": "LET",
+  "formula": "=LET(1,1,1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-022",
+  "fn": "LET",
+  "formula": "=LET(TRUE,1,2)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-023",
+  "fn": "LET",
+  "formula": "=LET(name,\"Ann\",LEN(name))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-024",
+  "fn": "LET",
+  "formula": "=LET(total,SUM(A1:C3),cnt,COUNT(A1:C3),total/cnt)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-025",
+  "fn": "LET",
+  "formula": "=LET(Price,10,price*2)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "note": "имена без учёта регистра"
+ },
+ {
+  "id": "lambda-026",
+  "fn": "LET",
+  "formula": "=LET(x,{1,2,3},SUM(x))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-027",
+  "fn": "LET",
+  "formula": "=LET(x,SEQUENCE(3),x^2)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-028",
+  "fn": "LET",
+  "formula": "=LET(_tax,0.2,my.val,100,my.val*_tax)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-029",
+  "fn": "LET",
+  "formula": "=LET(Rate,0.2,Rate*100)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "LET перекрывает имя книги"
+ },
+ {
+  "id": "lambda-030",
+  "fn": "LET",
+  "formula": "=Rate*100",
+  "expect": 10,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "имя книги"
+ },
+ {
+  "id": "lambda-031",
+  "fn": "LET",
+  "formula": "=LET(x,A1:C3,INDEX(x,2,3))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-032",
+  "fn": "LET",
+  "formula": "=LET(x,5,f,LAMBDA(y,x+y),x,100,f(1))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "note": "замыкание видит x на момент создания"
+ },
+ {
+  "id": "lambda-033",
+  "fn": "LET",
+  "formula": "=LET(sum,5,SUM(sum,1))",
+  "expect": 6,
+  "source": "docs",
+  "verify": true,
+  "note": "локальное имя sum не перекрывает функцию SUM"
+ },
+ {
+  "id": "lambda-034",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x+122)(1)",
+  "expect": 123,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-035",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(temp,(5/9)*(temp-32))(104)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-036",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(a,b,SQRT((a^2+b^2)))(3,4)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-037",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(text,LEN(TRIM(text))-LEN(SUBSTITUTE(TRIM(text),\" \",\"\"))+1)(A1)",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": "  The quick  brown fox "
+  }
+ },
+ {
+  "id": "lambda-038",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "note": "LAMBDA без вызова"
+ },
+ {
+  "id": "lambda-039",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,y,x+y)",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-040",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,y,x+y)(1)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "мало аргументов"
+ },
+ {
+  "id": "lambda-041",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x)(1,2)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "note": "много аргументов"
+ },
+ {
+  "id": "lambda-042",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(5)()",
+  "expect": 5,
+  "source": "docs",
+  "verify": true,
+  "note": "LAMBDA без параметров"
+ },
+ {
+  "id": "lambda-043",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x*2)(A1:A3)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    8
+   ],
+   [
+    14
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-044",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x)(A1:A3)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-045",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(r,ROWS(r))(A1:C3)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-046",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x&\"!\")(\"hi\")",
+  "expect": "hi!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-047",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x+1)(A2)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-048",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x+1)(\"abc\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-049",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x+1)(#N/A)",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-050",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,IF(x>0,\"pos\",\"neg\"))(-3)",
+  "expect": "neg",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-051",
+  "fn": "LAMBDA",
+  "formula": "=LET(f,LAMBDA(x,x*x),f(4)+f(3))",
+  "expect": 25,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-052",
+  "fn": "LAMBDA",
+  "formula": "=LET(a,10,f,LAMBDA(x,x+a),f(1))",
+  "expect": 11,
+  "source": "docs",
+  "verify": false,
+  "note": "замыкание"
+ },
+ {
+  "id": "lambda-053",
+  "fn": "LAMBDA",
+  "formula": "=LET(a,10,f,LAMBDA(x,x+a),LET(a,100,f(1)))",
+  "expect": 11,
+  "source": "docs",
+  "verify": false,
+  "note": "лексическая область"
+ },
+ {
+  "id": "lambda-054",
+  "fn": "LAMBDA",
+  "formula": "=LET(f,LAMBDA(x,y,x*y),f(6,7))",
+  "expect": 42,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-055",
+  "fn": "LAMBDA",
+  "formula": "=LET(f,LAMBDA(n,n+1),g,LAMBDA(n,f(n)*2),g(3))",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-056",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,LET(y,x*2,y+1))(5)",
+  "expect": 11,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-057",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x)(LAMBDA(y,y+1))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-058",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(f,f(5))(LAMBDA(y,y*3))",
+  "expect": 15,
+  "source": "docs",
+  "verify": true,
+  "note": "LAMBDA как аргумент"
+ },
+ {
+  "id": "lambda-059",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(f,f(4))(SQRT)",
+  "expect": 2,
+  "source": "docs",
+  "verify": true,
+  "note": "eta как аргумент LAMBDA"
+ },
+ {
+  "id": "lambda-060",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,LAMBDA(y,x+y))(1)(2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": true,
+  "note": "каррирование"
+ },
+ {
+  "id": "lambda-061",
+  "fn": "LAMBDA",
+  "formula": "=IF(TRUE,LAMBDA(x,x+1),LAMBDA(x,x-1))(5)",
+  "expect": 6,
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "lambda-062",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x)(1)+1",
+  "expect": 2,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-063",
+  "fn": "LAMBDA",
+  "formula": "=2*LAMBDA(x,x+1)(3)",
+  "expect": 8,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-064",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x+1)+1",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true,
+  "note": "LAMBDA в арифметике"
+ },
+ {
+  "id": "lambda-065",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(A1,A1)(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-066",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(a.b,a.b)(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": true,
+  "note": "точка в параметре"
+ },
+ {
+  "id": "lambda-067",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(x,x,x)(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": true,
+  "note": "повтор параметра"
+ },
+ {
+  "id": "lambda-068",
+  "fn": "LAMBDA",
+  "formula": "=LAMBDA(1,2)(1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-069",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,y,IF(ISOMITTED(y),\"нет y\",x+y))(1,)",
+  "expect": "нет y",
+  "source": "docs",
+  "verify": true,
+  "note": "пустой аргумент"
+ },
+ {
+  "id": "lambda-070",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,y,IF(ISOMITTED(y),\"нет y\",x+y))(1,2)",
+  "expect": 3,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-071",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,y,x+y)(1,)",
+  "expect": 1,
+  "source": "docs",
+  "verify": true,
+  "note": "пропущенный аргумент читается пустым"
+ },
+ {
+  "id": "lambda-072",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,y,ISOMITTED(x))(1,2)",
+  "expect": false,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-073",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,[y],IF(ISOMITTED(y),x,x+y))(1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": true,
+  "note": "необязательный [y]"
+ },
+ {
+  "id": "lambda-074",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,[y],IF(ISOMITTED(y),x,x+y))(1,5)",
+  "expect": 6,
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "lambda-075",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,[y],x+y)(1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "lambda-076",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,[y],x+y)()",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": true
+ },
+ {
+  "id": "lambda-077",
+  "fn": "ISOMITTED",
+  "formula": "=ISOMITTED(5)",
+  "expect": false,
+  "source": "docs",
+  "verify": true,
+  "note": "вне LAMBDA"
+ },
+ {
+  "id": "lambda-078",
+  "fn": "ISOMITTED",
+  "formula": "=LAMBDA(x,ISOMITTED(x))(A2)",
+  "expect": false,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  },
+  "note": "пустая ячейка — не пропуск"
+ },
+ {
+  "id": "lambda-079",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(5)",
+  "expect": 120,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "именованная рекурсия"
+ },
+ {
+  "id": "lambda-080",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(1)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-081",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(0)",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-082",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(10)",
+  "expect": 3628800,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-083",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(170)",
+  "expect": 7.257415615307994e+306,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-084",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(171)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "переполнение числа"
+ },
+ {
+  "id": "lambda-085",
+  "fn": "LAMBDA",
+  "formula": "=Factorial",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "имя-LAMBDA без вызова"
+ },
+ {
+  "id": "lambda-086",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(5)+1",
+  "expect": 121,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-087",
+  "fn": "LAMBDA",
+  "formula": "=Factorial(A1)",
+  "expect": 24,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 4
+  },
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-088",
+  "fn": "LAMBDA",
+  "formula": "=FACTORIAL(3)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "имя книги без учёта регистра"
+ },
+ {
+  "id": "lambda-089",
+  "fn": "LAMBDA",
+  "formula": "=Fib(10)",
+  "expect": 55,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-090",
+  "fn": "LAMBDA",
+  "formula": "=SUM(Factorial(3),Factorial(4))",
+  "expect": 30,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-091",
+  "fn": "LAMBDA",
+  "formula": "=Hyp(3,4)",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-092",
+  "fn": "LAMBDA",
+  "formula": "=Hyp(3)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-093",
+  "fn": "LAMBDA",
+  "formula": "=Hyp(3,4,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-094",
+  "fn": "LAMBDA",
+  "formula": "=ToCelsius(104)",
+  "expect": 40,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-095",
+  "fn": "LAMBDA",
+  "formula": "=CountDown(100)",
+  "expect": 100,
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-096",
+  "fn": "LAMBDA",
+  "formula": "=CountDown(100000)",
+  "expect": "#NUM!",
+  "source": "docs",
+  "verify": true,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "слишком глубокая рекурсия"
+ },
+ {
+  "id": "lambda-097",
+  "fn": "LAMBDA",
+  "formula": "=Rev(\"abc\")",
+  "expect": "cba",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-098",
+  "fn": "LAMBDA",
+  "formula": "=Tax(100)",
+  "expect": 20,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "E1": 0.2
+  },
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "тело читает ячейку"
+ },
+ {
+  "id": "lambda-099",
+  "fn": "LAMBDA",
+  "formula": "=NoSuchFn(1)",
+  "expect": "#NAME?",
+  "source": "docs",
+  "verify": false,
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ },
+ {
+  "id": "lambda-100",
+  "fn": "LAMBDA",
+  "formula": "=SUM",
+  "expect": "#NAME?",
+  "source": "docs",
+  "verify": true,
+  "note": "имя функции без скобок в ячейке"
+ },
+ {
+  "id": "lambda-101",
+  "fn": "MAP",
+  "formula": "=MAP(A1:C2,LAMBDA(a,IF(a>4,a*a,+a)))",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    4,
+    25,
+    36
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  }
+ },
+ {
+  "id": "lambda-102",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,LAMBDA(x,x*10))",
+  "expect": [
+   [
+    10
+   ],
+   [
+    40
+   ],
+   [
+    70
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-103",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,B1:B3,LAMBDA(a,b,a+b))",
+  "expect": [
+   [
+    3
+   ],
+   [
+    9
+   ],
+   [
+    15
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-104",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,LAMBDA(a,b,a+b))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "параметров больше, чем массивов"
+ },
+ {
+  "id": "lambda-105",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,B1:B3,LAMBDA(a,a))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-106",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A5,LAMBDA(x,ISBLANK(x)))",
+  "expect": [
+   [
+    false
+   ],
+   [
+    true
+   ],
+   [
+    false
+   ],
+   [
+    false
+   ],
+   [
+    false
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-107",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A5,LAMBDA(x,x*2))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    "#VALUE!"
+   ],
+   [
+    "#N/A"
+   ],
+   [
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-108",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A5,LAMBDA(x,IFERROR(x*2,\"err\")))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    0
+   ],
+   [
+    "err"
+   ],
+   [
+    "err"
+   ],
+   [
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-109",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A5,LAMBDA(x,x))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    "x"
+   ],
+   [
+    "#N/A"
+   ],
+   [
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-110",
+  "fn": "MAP",
+  "formula": "=MAP({1,2,3},LAMBDA(x,x^2))",
+  "expect": [
+   [
+    1,
+    4,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-111",
+  "fn": "MAP",
+  "formula": "=MAP(5,LAMBDA(x,x+1))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-112",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,LAMBDA(x,SEQUENCE(2)))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "массив на элемент"
+ },
+ {
+  "id": "lambda-113",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,SQRT)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    2.6457513110645907
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-114",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,ABS)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-115",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,5)",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-116",
+  "fn": "MAP",
+  "formula": "=MAP(A1:B1,LAMBDA(x,x&\"-\"))",
+  "expect": [
+   [
+    "1-",
+    "2-"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-117",
+  "fn": "MAP",
+  "formula": "=ROWS(MAP(A1:C3,LAMBDA(x,x)))",
+  "expect": 3,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-118",
+  "fn": "MAP",
+  "formula": "=SUM(MAP(A1:C3,LAMBDA(x,IF(ISODD(x),x,0))))",
+  "expect": 25,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-119",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,Factorial)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    24
+   ],
+   [
+    5040
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ],
+  "note": "именованная LAMBDA как аргумент"
+ },
+ {
+  "id": "lambda-120",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,LAMBDA(x,LAMBDA(y,y)))",
+  "expect": [
+   [
+    "#CALC!"
+   ],
+   [
+    "#CALC!"
+   ],
+   [
+    "#CALC!"
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-121",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(,A1:C2,LAMBDA(a,b,a+b^2))",
+  "expect": 91,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "note": "пример Microsoft: сумма квадратов"
+ },
+ {
+  "id": "lambda-122",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:C3,LAMBDA(a,v,a+v))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-123",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(1,A1:A3,LAMBDA(a,v,a*v))",
+  "expect": 28,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-124",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:C3,LAMBDA(a,v,IF(v>4,a+1,a)))",
+  "expect": 5,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-125",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(\"\",A1:C1,LAMBDA(a,v,a&v))",
+  "expect": "123",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-126",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A5,LAMBDA(a,v,a+v))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-127",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A5,LAMBDA(a,v,IF(ISNUMBER(v),a+v,a)))",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-128",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A5,LAMBDA(a,v,a+ISBLANK(v)))",
+  "expect": 1,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-129",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A3,LAMBDA(a,b,c,a+b))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-130",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A3,SUM)",
+  "expect": 12,
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-131",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:C3,MAX)",
+  "expect": 9,
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-132",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(,A1:A3,LAMBDA(a,v,MAX(a,v)))",
+  "expect": 7,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-133",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,{1,2,3,4},LAMBDA(a,v,a+v))",
+  "expect": 10,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-134",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,5,LAMBDA(a,v,a+v))",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-135",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(A1,B1:C1,LAMBDA(a,v,HSTACK(a,v)))",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "итог — массив"
+ },
+ {
+  "id": "lambda-136",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(,A1:A3,LAMBDA(a,v,a))",
+  "expect": 0,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "пустой аккумулятор → 0"
+ },
+ {
+  "id": "lambda-137",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:A3,LAMBDA(a,v,a+v),1)",
+  "expect": {
+   "syntax": true
+  },
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-138",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,A1:C2,LAMBDA(a,v,a+(v>2)))",
+  "expect": 4,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  }
+ },
+ {
+  "id": "lambda-139",
+  "fn": "SCAN",
+  "formula": "=SCAN(\"\",A1:C2,LAMBDA(a,b,a&b))",
+  "expect": [
+   [
+    "a",
+    "ab",
+    "abc"
+   ],
+   [
+    "abcd",
+    "abcde",
+    "abcdef"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": "a",
+   "B1": "b",
+   "C1": "c",
+   "A2": "d",
+   "B2": "e",
+   "C2": "f"
+  },
+  "note": "пример Microsoft"
+ },
+ {
+  "id": "lambda-140",
+  "fn": "SCAN",
+  "formula": "=SCAN(1,A1:C1,LAMBDA(a,b,a*b))",
+  "expect": [
+   [
+    1,
+    2,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "пример Microsoft: факториалы"
+ },
+ {
+  "id": "lambda-141",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A3,LAMBDA(a,v,a+v))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "нарастающий итог"
+ },
+ {
+  "id": "lambda-142",
+  "fn": "SCAN",
+  "formula": "=SCAN(,A1:A3,LAMBDA(a,v,a+v))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-143",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A5,LAMBDA(a,v,IF(ISNUMBER(v),a+v,a)))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-144",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A5,LAMBDA(a,v,a+v))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    "#VALUE!"
+   ],
+   [
+    "#VALUE!"
+   ],
+   [
+    "#VALUE!"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "A3": "x",
+   "A4": "#N/A",
+   "A5": 5
+  }
+ },
+ {
+  "id": "lambda-145",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A3,LAMBDA(a,v,HSTACK(a,v)))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "массив на элемент"
+ },
+ {
+  "id": "lambda-146",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A3,LAMBDA(a,a))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-147",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,{1,2;3,4},LAMBDA(a,v,a+v))",
+  "expect": [
+   [
+    1,
+    3
+   ],
+   [
+    6,
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-148",
+  "fn": "SCAN",
+  "formula": "=SCAN(10,A1:A3,LAMBDA(a,v,MAX(a,v)))",
+  "expect": [
+   [
+    10
+   ],
+   [
+    10
+   ],
+   [
+    10
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-149",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,A1:A3,SUM)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    5
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-150",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,5,LAMBDA(a,v,a+v))",
+  "expect": 5,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-151",
+  "fn": "SCAN",
+  "formula": "=SCAN(0,SEQUENCE(5),LAMBDA(a,v,a+v))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    10
+   ],
+   [
+    15
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-152",
+  "fn": "SCAN",
+  "formula": "=INDEX(SCAN(0,A1:C3,LAMBDA(a,v,a+v)),3,3)",
+  "expect": 45,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-153",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C2,LAMBDA(array,MAX(array)))",
+  "expect": [
+   [
+    3
+   ],
+   [
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "note": "пример Microsoft"
+ },
+ {
+  "id": "lambda-154",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,SUM(r)))",
+  "expect": [
+   [
+    6
+   ],
+   [
+    15
+   ],
+   [
+    24
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-155",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,SUM)",
+  "expect": [
+   [
+    6
+   ],
+   [
+    15
+   ],
+   [
+    24
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-156",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,MAX)",
+  "expect": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-157",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,AVERAGE)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-158",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,COUNTA)",
+  "expect": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-159",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,r*2))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "массив на строку"
+ },
+ {
+  "id": "lambda-160",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(a,b,a))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-161",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,\"x\")",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-162",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,COUNTA)",
+  "expect": [
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  },
+  "note": "пустые не считаются"
+ },
+ {
+  "id": "lambda-163",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,COUNTBLANK(r)))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  }
+ },
+ {
+  "id": "lambda-164",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,COUNT)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  }
+ },
+ {
+  "id": "lambda-165",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,SUM)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    9
+   ],
+   [
+    0
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  }
+ },
+ {
+  "id": "lambda-166",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,AVERAGE)",
+  "expect": [
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    "#DIV/0!"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  }
+ },
+ {
+  "id": "lambda-167",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:B2,SUM)",
+  "expect": [
+   [
+    "#N/A"
+   ],
+   [
+    7
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": "#N/A",
+   "A2": 3,
+   "B2": 4
+  },
+  "note": "ошибка в строке"
+ },
+ {
+  "id": "lambda-168",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C1,SUM)",
+  "expect": 6,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "одна строка → 1×1"
+ },
+ {
+  "id": "lambda-169",
+  "fn": "BYROW",
+  "formula": "=BYROW({1,2;3,4},LAMBDA(r,PRODUCT(r)))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-170",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,TEXTJOIN(\"-\",TRUE,r)))",
+  "expect": [
+   [
+    "1-2-3"
+   ],
+   [
+    "4-5-6"
+   ],
+   [
+    "7-8-9"
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-171",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,INDEX(r,1,2)))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-172",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,MAX(r)-MIN(r)))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-173",
+  "fn": "BYROW",
+  "formula": "=BYROW(A1:C3,LAMBDA(r,COLUMNS(r)))",
+  "expect": [
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-174",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C2,LAMBDA(array,MAX(array)))",
+  "expect": [
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6
+  },
+  "note": "пример Microsoft"
+ },
+ {
+  "id": "lambda-175",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,LAMBDA(c,SUM(c)))",
+  "expect": [
+   [
+    12,
+    15,
+    18
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-176",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,MAX)",
+  "expect": [
+   [
+    7,
+    8,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-177",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,AVERAGE)",
+  "expect": [
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "note": "eta"
+ },
+ {
+  "id": "lambda-178",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,LAMBDA(c,c))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-179",
+  "fn": "BYCOL",
+  "formula": "=BYCOL({1,2;3,4},LAMBDA(c,PRODUCT(c)))",
+  "expect": [
+   [
+    3,
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-180",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,COUNTA)",
+  "expect": [
+   [
+    2,
+    1,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "C1": "x",
+   "A2": 2,
+   "B2": 3,
+   "C2": 4,
+   "D3": "end"
+  }
+ },
+ {
+  "id": "lambda-181",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:A3,SUM)",
+  "expect": 12,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-182",
+  "fn": "BYCOL",
+  "formula": "=BYCOL(A1:C3,LAMBDA(c,ROWS(c)))",
+  "expect": [
+   [
+    3,
+    3,
+    3
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-183",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(3,3,LAMBDA(r,c,r*c))",
+  "expect": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2,
+    4,
+    6
+   ],
+   [
+    3,
+    6,
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "note": "пример Microsoft"
+ },
+ {
+  "id": "lambda-184",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,3,LAMBDA(r,c,r+c))",
+  "expect": [
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    3,
+    4,
+    5
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-185",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(1,1,LAMBDA(r,c,\"x\"))",
+  "expect": "x",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-186",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(0,3,LAMBDA(r,c,r))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-187",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,-1,LAMBDA(r,c,r))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-188",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2.9,2,LAMBDA(r,c,r))",
+  "expect": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "дробный размер усекается"
+ },
+ {
+  "id": "lambda-189",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(\"a\",2,LAMBDA(r,c,r))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-190",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,LAMBDA(r,r))",
+  "expect": "#VALUE!",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-191",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,LAMBDA(r,c,SEQUENCE(2)))",
+  "expect": "#CALC!",
+  "source": "docs",
+  "verify": true,
+  "note": "массив на элемент"
+ },
+ {
+  "id": "lambda-192",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,LAMBDA(r,c,IF(r=c,1,0)))",
+  "expect": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-193",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,LAMBDA(r,c,CHOOSE(r,\"a\",\"b\")&c))",
+  "expect": [
+   [
+    "a1",
+    "a2"
+   ],
+   [
+    "b1",
+    "b2"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-194",
+  "fn": "MAKEARRAY",
+  "formula": "=SUM(MAKEARRAY(10,10,LAMBDA(r,c,r*c)))",
+  "expect": 3025,
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-195",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(#N/A,2,LAMBDA(r,c,r))",
+  "expect": "#N/A",
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-196",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,LAMBDA(r,c,1/(r-c)))",
+  "expect": [
+   [
+    "#DIV/0!",
+    -1
+   ],
+   [
+    1,
+    "#DIV/0!"
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-197",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(A1,2,LAMBDA(r,c,r))",
+  "expect": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": "2"
+  },
+  "note": "текст-число"
+ },
+ {
+  "id": "lambda-198",
+  "fn": "MAKEARRAY",
+  "formula": "=MAKEARRAY(2,2,PRODUCT)",
+  "expect": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "source": "docs",
+  "verify": true,
+  "note": "eta"
+ },
+ {
+  "id": "lambda-199",
+  "fn": "LET",
+  "formula": "=LET(data,A1:C3,BYROW(data,LAMBDA(r,MAX(r)-MIN(r))))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-200",
+  "fn": "LET",
+  "formula": "=LET(sq,LAMBDA(x,x^2),MAP(A1:A3,sq))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    16
+   ],
+   [
+    49
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-201",
+  "fn": "LET",
+  "formula": "=LET(f,LAMBDA(a,v,a+v),REDUCE(0,A1:C3,f))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-202",
+  "fn": "REDUCE",
+  "formula": "=REDUCE(0,BYROW(A1:C3,SUM),LAMBDA(a,v,a+v))",
+  "expect": 45,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-203",
+  "fn": "MAP",
+  "formula": "=MAP(BYROW(A1:C3,SUM),LAMBDA(x,x/3))",
+  "expect": [
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-204",
+  "fn": "BYROW",
+  "formula": "=BYROW(MAKEARRAY(2,3,LAMBDA(r,c,r*c)),SUM)",
+  "expect": [
+   [
+    6
+   ],
+   [
+    12
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-205",
+  "fn": "LET",
+  "formula": "=LET(x,3,MAKEARRAY(x,1,LAMBDA(r,c,r*x)))",
+  "expect": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ]
+  ],
+  "source": "docs",
+  "verify": false
+ },
+ {
+  "id": "lambda-206",
+  "fn": "MAP",
+  "formula": "=ROWS(FILTER(A1:A3,MAP(A1:A3,LAMBDA(x,x>3))))",
+  "expect": 2,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-207",
+  "fn": "LET",
+  "formula": "=LET(x,A1:A3,f,LAMBDA(v,v*2),SUM(MAP(x,f)))",
+  "expect": 24,
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  }
+ },
+ {
+  "id": "lambda-208",
+  "fn": "MAP",
+  "formula": "=MAP(A1:A3,LAMBDA(x,Factorial(x)))",
+  "expect": [
+   [
+    1
+   ],
+   [
+    24
+   ],
+   [
+    5040
+   ]
+  ],
+  "source": "docs",
+  "verify": false,
+  "cells": {
+   "A1": 1,
+   "B1": 2,
+   "C1": 3,
+   "A2": 4,
+   "B2": 5,
+   "C2": 6,
+   "A3": 7,
+   "B3": 8,
+   "C3": 9
+  },
+  "names": [
+   {
+    "name": "Factorial",
+    "formula": "=LAMBDA(n, IF(n<=1, 1, n*Factorial(n-1)))"
+   },
+   {
+    "name": "Fib",
+    "formula": "=LAMBDA(n, IF(n<2, n, Fib(n-1)+Fib(n-2)))"
+   },
+   {
+    "name": "Hyp",
+    "formula": "=LAMBDA(a, b, SQRT(a^2+b^2))"
+   },
+   {
+    "name": "ToCelsius",
+    "formula": "=LAMBDA(temp, (5/9)*(temp-32))"
+   },
+   {
+    "name": "CountDown",
+    "formula": "=LAMBDA(n, IF(n<=0, 0, 1+CountDown(n-1)))"
+   },
+   {
+    "name": "Rev",
+    "formula": "=LAMBDA(s, IF(LEN(s)<=1, s, Rev(MID(s,2,LEN(s)))&LEFT(s,1)))"
+   },
+   {
+    "name": "Tax",
+    "formula": "=LAMBDA(x, x*Sheet1!$E$1)"
+   },
+   {
+    "name": "Rate",
+    "formula": "=0.1"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+# Оболочка edu.xlsx на Tauri 2 (этап 25): Windows и Linux. На Mac остаётся своя оболочка (macos/App.swift).
+# Собирается в GitHub Actions (.github/workflows/desktop.yml) или на Windows (`npx tauri build` в desktop/).
+[package]
+name = "edu-xlsx"
+version = "1.0.0"
+description = "edu.xlsx — offline Excel trainer"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
