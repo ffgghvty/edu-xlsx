@@ -378,11 +378,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
 @MainActor
 final class FilesMessageHandler: NSObject, WKScriptMessageHandlerWithReply {
     /// Окно, к которому крепится панель-лист.
-    var windowProvider: (@MainActor () -> NSWindow?)?
+    var windowProvider: (() -> NSWindow?)?
     /// Веб-вид, страницу которого печатаем.
-    var webViewProvider: (@MainActor () -> WKWebView?)?
+    var webViewProvider: (() -> WKWebView?)?
     /// Проверка, что сообщение пришло со страницы приложения (главный фрейм внутри web/).
-    var isTrustedFrame: (@MainActor (WKFrameInfo) -> Bool)?
+    var isTrustedFrame: ((WKFrameInfo) -> Bool)?
     /// Не более одной панели одновременно.
     private var busy = false
     /// Ответ странице после закрытия листа печати (nil — печать из меню).
@@ -568,7 +568,7 @@ final class FilesMessageHandler: NSObject, WKScriptMessageHandlerWithReply {
 @MainActor
 final class AppMessageHandler: NSObject, WKScriptMessageHandler {
     /// Команды принимаются только от главного фрейма страницы приложения (файл внутри web/).
-    var isTrustedFrame: (@MainActor (WKFrameInfo) -> Bool)?
+    var isTrustedFrame: ((WKFrameInfo) -> Bool)?
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard let trusted = isTrustedFrame, trusted(message.frameInfo) else { return }

@@ -25,6 +25,11 @@ The format follows Keep a Changelog; versions follow Semantic Versioning.
 - Собственный движок без зависимостей: 182 функции, динамические массивы (разлив), ошибки и типы как в Excel,
   проверка «золотыми» значениями.
 
+### Скорость и совместимость
+- Мини-лист и «Чистый лист» перерисовывают только изменившиеся ячейки: движение курсора по листу заметно быстрее.
+  / The grid redraws only the cells that changed, so moving around a large sheet is much faster.
+- macOS 11+, Windows 10/11, Ubuntu 22.04+ / Debian 12+.
+
 ### Языки и первый запуск
 - Приветствие с тестом уровня показывается при запуске, пока тест не пройден; потом — страница «Что умеет программа»
   с главными возможностями и сочетаниями клавиш. / The welcome screen with the placement test is on by default, followed

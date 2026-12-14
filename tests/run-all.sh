@@ -23,6 +23,7 @@ step "Прогресс"         node tests/unit-progress.cjs
 step "Файлы: печать"    node tests/unit-files-print.cjs
 step "Оболочка Tauri: мост"   node tests/unit-tauri-bridge.cjs
 step "Оболочка Tauri: конфиг" node tests/verify-desktop.cjs
+step "Совместимость со старыми системами" node tests/verify-compat.cjs
 step "Экзамен: логика и история" node tests/unit-exam.cjs
 step "Тест уровня: логика и банк" node tests/unit-placement.cjs
 step "Приветствие: xl.onboarding" node tests/unit-onboarding.cjs

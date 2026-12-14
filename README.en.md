@@ -28,6 +28,9 @@ your answer in the app.
 ## Installation
 Ready-made files are on the [Releases](../../releases) page (the Assets section).
 
+**Requirements:** Windows 10 or 11 (64-bit; Windows 7 and 8 are not supported); macOS 11 Big Sur or later, Intel or Apple
+silicon; 64-bit Linux, Ubuntu 22.04 / Debian 12 or later. On an older system, use the program in a browser (see below).
+
 ### Windows
 1. Download `edu-xlsx_1.0.0_x64-setup.exe` and run it. No administrator rights needed — it installs for the current
    user. (The `.msi` installs for all users and needs administrator rights.)

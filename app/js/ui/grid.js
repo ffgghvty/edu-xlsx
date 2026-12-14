@@ -142,17 +142,24 @@
     }
     const SPILL_EDGES = ['xl-spill-edge', 'xl-spill-edge-top', 'xl-spill-edge-right', 'xl-spill-edge-bottom', 'xl-spill-edge-left', 'xl-spill-want'];
 
+    const shown = []; // shown[r][c] = { cls, label } — что уже записано в ячейку, чтобы не трогать DOM зря
+    let painted = []; // области, раскрашенные прошлым renderSelection
+
     function renderCells() {
       const spills = wb.spills ? wb.spills(sheet) : [];
+      const emptyText = App.t('grid.cell.empty');
       for (let r = 1; r <= ROWS; r++) for (let c = 1; c <= COLS; c++) {
         const a = E.addr(r, c);
         const td = tds[r][c];
         const d = display(wb.get(sheet, a));
         const input = wb.getInput(sheet, a);
         if (td.textContent !== d.text) td.textContent = d.text;
-        td.setAttribute('aria-label', a + (d.text ? ': ' + d.text : App.t('grid.cell.empty')) + (input[0] === '=' ? App.t('grid.cell.formula', { formula: input }) : ''));
-        td.className = 'xl-cell' + tableClass(r, c) + spillClass(spills, r, c) + (d.type ? ' ' + d.type : '') + (input[0] === '=' ? ' is-formula' : '') +
+        const was = (shown[r] || (shown[r] = []))[c] || (shown[r][c] = {});
+        const label = a + (d.text ? ': ' + d.text : emptyText) + (input[0] === '=' ? App.t('grid.cell.formula', { formula: input }) : '');
+        if (was.label !== label) { was.label = label; td.setAttribute('aria-label', label); }
+        const cls = 'xl-cell' + tableClass(r, c) + spillClass(spills, r, c) + (d.type ? ' ' + d.type : '') + (input[0] === '=' ? ' is-formula' : '') +
           (targetSet.has(a) ? ' is-target' : '') + (marks.has(a) ? ' is-' + marks.get(a) : '');
+        if (was.cls !== cls) { was.cls = cls; td.className = cls; } // классы выделения вернёт renderSelection ниже
       }
       renderSelection(false);
     }
@@ -162,7 +169,11 @@
       const sa = wb.spillAt ? wb.spillAt(sheet, ref(act)) : null;
       const want = !sa && wb.spillBlocked ? wb.spillBlocked(sheet, ref(act)) : null;
       const area = sa || want;
-      for (let r = 1; r <= ROWS; r++) for (let c = 1; c <= COLS; c++) {
+      // Только прежние и новые области: у остальных ячеек классов выделения нет.
+      const areas = area ? [g, { r1: area.r1, c1: area.c1, r2: Math.min(area.r2, ROWS), c2: Math.min(area.c2, COLS) }] : [g];
+      const dirty = painted.concat(areas);
+      painted = areas;
+      dirty.forEach((x) => { for (let r = x.r1; r <= x.r2; r++) for (let c = x.c1; c <= x.c2; c++) {
         const td = tds[r][c];
         const isAct = r === act.r && c === act.c;
         const inR = r >= g.r1 && r <= g.r2 && c >= g.c1 && c <= g.c2;
@@ -173,7 +184,7 @@
         const flags = [top || bottom || left || right, top, right, bottom, left, !!want && inA && (top || bottom || left || right)];
         SPILL_EDGES.forEach((k, i) => td.classList.toggle(k, !!flags[i]));
         if (inR) td.setAttribute('aria-selected', 'true'); else td.removeAttribute('aria-selected');
-      }
+      } });
       colHeads.forEach((th, i) => th.classList.toggle('is-hl', i + 1 >= g.c1 && i + 1 <= g.c2));
       rowHeads.forEach((th, i) => th.classList.toggle('is-hl', i + 1 >= g.r1 && i + 1 <= g.r2));
       table.setAttribute('aria-activedescendant', uid + ref(act));

@@ -31,6 +31,9 @@ a odpowiedź sprawdzasz w aplikacji.
 ## Instalacja
 Gotowe pliki są na stronie [Releases](../../releases) (sekcja Assets).
 
+**Wymagania:** Windows 10 lub 11 (64-bitowy; Windows 7 i 8 nie są obsługiwane); macOS 11 Big Sur lub nowszy, Intel albo
+Apple silicon; 64-bitowy Linux, Ubuntu 22.04 / Debian 12 lub nowszy. W starszym systemie otwórz program w przeglądarce (niżej).
+
 ### Windows
 1. Pobierz `edu-xlsx_1.0.0_x64-setup.exe` i uruchom. Uprawnienia administratora nie są potrzebne — program instaluje
    się dla bieżącego użytkownika. (`.msi` instaluje program dla wszystkich użytkowników i wymaga uprawnień administratora.)

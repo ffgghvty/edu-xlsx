@@ -83,6 +83,11 @@ jobs:
         run: |
           APP=build/edu-xlsx.app
           lipo "$APP/Contents/MacOS/EduXlsxTrainer" -verify_arch arm64 x86_64
+          for A in arm64 x86_64; do  # обе половины запускаются с macOS 11
+            otool -arch $A -l "$APP/Contents/MacOS/EduXlsxTrainer" | grep -q 'minos 11.0'
+            # libswift_Concurrency нет в macOS 11: с ней программа там упадёт (не писать async и @MainActor-замыкания)
+            if otool -arch $A -L "$APP/Contents/MacOS/EduXlsxTrainer" | grep libswift_Concurrency; then exit 1; fi
+          done
           codesign --verify --deep --strict "$APP"
           test -f "$APP/Contents/Resources/web/index.html"
           test -f "$APP/Contents/Resources/AppIcon.icns"
