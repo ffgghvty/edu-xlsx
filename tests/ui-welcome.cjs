@@ -95,6 +95,7 @@ const SHOTS = process.argv[2] || path.join(__dirname, 'screens');
   await page.screenshot({ path: path.join(SHOTS, 'stage17-result.png') });
 
   // (5) главная: «Ваш маршрут»; перезагрузка — без приветствия
+  check(await page.locator('.placement-tips').count() === 1, '4: после теста — «Что умеет программа»');
   await page.locator('.placement-home').click();
   await page.waitForSelector('.home');
   check(await page.locator('.route-block').count() === 1, '5: «Ваш маршрут» на главной');
@@ -125,8 +126,36 @@ const SHOTS = process.argv[2] || path.join(__dirname, 'screens');
   await page.reload(); await page.waitForSelector('.welcome-novice');
   await page.locator('.welcome-novice').click();
   await page.waitForTimeout(150);
-  check(/^#\/l\//.test(await hashOf(page)), '7: «новичок» → первый урок');
+  check(await hashOf(page) === '#/welcome/tips', '7: «новичок» → «Что умеет программа»');
+  check(await page.locator('.welcome-tip').count() === 7, '7: семь карточек возможностей');
+  check(/^(⌘|Ctrl\+)P$/.test((await page.locator('[data-tip="print"] kbd').textContent()).trim()), '7: у печати подписано сочетание ⌘P / Ctrl+P');
+  await page.screenshot({ path: path.join(SHOTS, 'stage29-tips.png'), fullPage: true });
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('xl.onboarding')).done === true), '7: done: true');
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem('xl.onboarding')).showWelcome === false), '7: приветствие выключено');
+  await page.locator('.welcome-tips-start').click();
+  await page.waitForTimeout(150);
+  check(/^#\/l\//.test(await hashOf(page)), '7: «Что умеет программа» → первый урок');
+
+  // (7а) «Пропустить приветствие» → при следующем запуске оно снова; галочка в Настройках выключает
+  page = await mk();
+  await open(page, '');
+  await page.locator('.welcome-skip').click();
+  await page.waitForSelector('.home');
+  await open(page, '');
+  check(await hashOf(page) === '#/welcome', '7а: после «Пропустить» приветствие появляется снова');
+  await open(page, '#/settings');
+  check(await page.locator('#settings-show-welcome').isChecked(), '7а: галочка включена по умолчанию');
+  await page.locator('#settings-show-welcome').uncheck();
+  await open(page, '');
+  check(await hashOf(page) !== '#/welcome', '7а: галочка снята — приветствия нет');
+
+  // (7б) ушли из приветствия через боковую панель → при следующем запуске оно снова
+  page = await mk();
+  await open(page, '');
+  await page.evaluate(() => { location.hash = '#/l/' + App.course.first().id; });
+  await page.waitForTimeout(150);
+  await open(page, '');
+  check(await hashOf(page) === '#/welcome', '7б: уход через панель не выключает приветствие');
 
   // (8) хранилище с прогрессом без xl.onboarding → без приветствия (миграция)
   page = await mk(() => { if (!localStorage.getItem('xl.lastRoute') && !localStorage.getItem('xl.onboarding')) localStorage.setItem('xl.goal', JSON.stringify({ lessons: 3 })); });

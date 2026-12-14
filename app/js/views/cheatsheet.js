@@ -69,7 +69,8 @@
     container.appendChild(el('div', { class: 'doc print-index' }, [
       el('header', { class: 'doc-header' }, [
         el('h1', { class: 'doc-title is-text' }, App.t('cheatsheet.title')),
-        el('p', { class: 'doc-summary' }, App.t('cheatsheet.summary'))
+        el('p', { class: 'doc-summary' }, App.t('cheatsheet.summary')),
+        el('p', { class: 'muted sheet-key' }, [App.t('cheatsheet.printHow') + ' ', el('kbd', null, App.util.mod('P'))])
       ]),
       el('ul', { class: 'sheet-cards' }, SHEETS.map((s) => el('li', null,
         el('a', { class: 'sheet-card', href: '#/print/' + s.id, 'data-sheet': s.id }, [
@@ -91,6 +92,7 @@
         const b = document.getElementById('sheet-platform'); if (b) b.focus();
       } }, App.t(platform === 'mac' ? 'cheatsheet.showWin' : 'cheatsheet.showMac')) : null,
       el('button', { type: 'button', class: 'btn btn-primary', id: 'sheet-print', onclick: doPrint }, App.t('cheatsheet.print')),
+      el('span', { class: 'sheet-key muted' }, [App.t('cheatsheet.printKey') + ' ', el('kbd', null, App.util.mod('P'))]),
       el('p', { class: 'sheet-status settings-status', id: 'sheet-status', role: 'status', 'aria-live': 'polite' })
     ]);
     const body = id === 'shortcuts' ? shortcutsSheet(platform) : id === 'functions' ? functionsSheet() : errorsSheet();

@@ -40,5 +40,10 @@ Object.entries(versions).forEach(([f, v]) => check(v === appVer, 'версия �
 const changelog = fs.existsSync(path.join(ROOT, 'CHANGELOG.md')) ? read('CHANGELOG.md') : '';
 check(changelog.includes('## [' + appVer + ']'), 'в CHANGELOG.md нет раздела ## [' + appVer + ']');
 ['LICENSE', 'LICENSE-CONTENT'].forEach((f) => check(fs.existsSync(path.join(ROOT, f)), 'нет файла ' + f));
+// Сборка Mac (этап 29): задача mac в workflow, имя архива — то же, что обещают README.
+const wf = read('.github/workflows/desktop.yml');
+check(/^  mac:$/m.test(wf) && wf.includes('./build.sh --universal'), 'в desktop.yml нет задачи mac с ./build.sh --universal');
+check(wf.includes('path: edu-xlsx-mac.zip'), 'в desktop.yml не выгружается edu-xlsx-mac.zip');
+['README.md', 'README.en.md', 'README.pl.md'].forEach((f) => check(read(f).includes('edu-xlsx-mac.zip'), f + ': нет edu-xlsx-mac.zip'));
 if (fail.length) { console.error('✗ ' + fail.join('\n✗ ')); process.exit(1); }
 console.log('verify-desktop: конфигурация Tauri, иконки, команды (' + [...used].sort().join(', ') + '), версия ' + appVer + ' везде — ок');

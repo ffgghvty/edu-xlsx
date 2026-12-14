@@ -161,6 +161,8 @@ App.i18n.add('en', {
   'cheatsheet.allSheets': '‹ All cheat sheets',
   'cheatsheet.showWin': 'Show for Windows',
   'cheatsheet.showMac': 'Show for Mac',
+  'cheatsheet.printKey': 'or',
+  'cheatsheet.printHow': 'Open a cheat sheet and click Print or press',
   'cheatsheet.print': 'Print',
   'cheatsheet.system': 'System: {os}.',
   'cheatsheet.source': 'edu.xlsx · reference.',

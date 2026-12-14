@@ -742,8 +742,8 @@
       const incOnb = cleanOnb(data.onboarding), curOnb = cleanOnb(store.get('onboarding', null));
       let onboarding = curOnb;
       if (replace) { if (incOnb) onboarding = incOnb; }
-      else if (!curOnb) onboarding = incOnb;
-      else if (!curOnb.placement && incOnb && incOnb.placement) onboarding = Object.assign({}, curOnb, { placement: incOnb.placement });
+      else if (!curOnb || (!curOnb.done && incOnb && incOnb.done)) onboarding = incOnb; // приветствие ещё не пройдено — из файла
+      else if (!curOnb.placement && incOnb && incOnb.placement) onboarding = Object.assign({}, curOnb, { placement: incOnb.placement, showWelcome: false });
 
       const curBm = bmMap(), curNotes = textMap('notes'), curDrafts = textMap('drafts');
       const curSettings = isObj(store.get('settings', null)) ? store.get('settings', null) : {};
@@ -797,7 +797,7 @@
       // После импорта с прогрессом приветствие уже не нужно: done → true (этап 17).
       const nonEmpty = (o) => isObj(o) && Object.keys(o).length > 0;
       const hasProg = ['solved', 'attempts', 'viewed', 'lessonsEver'].some((k) => nonEmpty(nextState[k])) || nonEmpty(bm) || nonEmpty(notes) || nonEmpty(drafts) || !!goal || exams.length > 0;
-      if (App.onboarding && hasProg && !(onboarding && onboarding.done === true)) onboarding = Object.assign(onboarding || App.onboarding.defaults(), { done: true });
+      if (App.onboarding && hasProg && !(onboarding && onboarding.done === true)) onboarding = Object.assign(onboarding || App.onboarding.defaults(), { done: true, showWelcome: false });
       const rawOnb = store.get('onboarding', null);
       const onbNewer = isObj(rawOnb) && typeof rawOnb.version === 'number' && rawOnb.version > 1; // формат новее — не трогаем
       const writes = [[KEY, nextState], [EXAMS_KEY, exams.length ? exams : null], [BM_KEY, Object.keys(bm).length ? bm : null], ['notes', Object.keys(notes).length ? notes : null],

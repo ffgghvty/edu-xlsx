@@ -161,6 +161,8 @@ App.i18n.add('pl', {
   'cheatsheet.allSheets': '‹ Wszystkie ściągi',
   'cheatsheet.showWin': 'Pokaż dla Windows',
   'cheatsheet.showMac': 'Pokaż dla Maca',
+  'cheatsheet.printKey': 'lub',
+  'cheatsheet.printHow': 'Otwórz ściągę i kliknij „Drukuj” lub naciśnij',
   'cheatsheet.print': 'Drukuj',
   'cheatsheet.system': 'System: {os}.',
   'cheatsheet.source': 'edu.xlsx · opis funkcji.',

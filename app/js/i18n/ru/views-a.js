@@ -156,6 +156,7 @@ App.i18n.add('ru', {
   "settings.hotkeys": "Горячие клавиши приложения",
   "settings.hk.search": "Поиск по курсу и справочнику",
   "settings.hk.sidebar": "Свернуть или развернуть боковую панель",
+  "settings.hk.print": "Напечатать открытую шпаргалку",
   "settings.hk.results": "Выбор результата поиска и открытие",
   "settings.hk.esc": "Очистить поиск и вернуть фокус",
   "settings.progress": "Прогресс",

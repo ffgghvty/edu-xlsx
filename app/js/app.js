@@ -7,7 +7,7 @@
  *   #/ref         — обзор справочника  #/e/<id> — статья справочника
  *   #/practice    — список заданий с фильтрами    #/practice/<id> — задание (мини-лист)   #/settings — настройки
  *   #/exam, #/exam/run — пробный экзамен MO-200 / MO-201
- *   #/welcome, #/welcome/test, #/welcome/result — приветствие, тест уровня, результат (в lastRoute не пишутся)
+ *   #/welcome, #/welcome/test, #/welcome/result, #/welcome/tips — приветствие, тест уровня, результат, «Что умеет программа» (в lastRoute не пишутся)
  *   #/map — карта окна Excel (подсказки по интерфейсу)
  *   #/sandbox — чистый лист (свободные формулы, без проверки)
  *   #/print — шпаргалки для печати, #/print/<shortcuts|functions|errors>
@@ -101,10 +101,10 @@ App.NAME = 'edu.xlsx';
       V.practice.renderBookmarks(content);
       App.sidebar.setActive('practice');
       title = T('nav.bookmarks');
-    } else if ((m = hash.match(/^#\/welcome(?:\/(test|result))?$/))) {
+    } else if ((m = hash.match(/^#\/welcome(?:\/(test|result|tips))?$/))) {
       V.welcome.render(content, m[1] || 'intro');
       App.sidebar.setActive(null);
-      title = T('onb.title');
+      title = T(m[1] === 'tips' ? 'onb.tips.title' : 'onb.title');
     } else if (hash === '#/settings') {
       V.settings.render(content);
       App.sidebar.setActive('settings');
@@ -132,6 +132,8 @@ App.NAME = 'edu.xlsx';
       if (!mod || e.altKey || e.shiftKey) return;
       const k = e.key.toLowerCase();
       if (k === 'k' || k === 'л') { e.preventDefault(); App.sidebar.focusSearch(); }
+      // Печать: в браузере и на Mac это делает система, в оболочке Tauri (WebKitGTK) — сами.
+      else if ((k === 'p' || k === 'з') && App.util.tauriInvoke && App.util.tauriInvoke()) { e.preventDefault(); if (!e.repeat) App.files.print(); }
     });
   }
 
@@ -150,7 +152,11 @@ App.NAME = 'edu.xlsx';
     initShortcuts();
     window.addEventListener('hashchange', route);
     // Миграция xl.onboarding — до первого route(): иначе lastRoute первого запуска сойдёт за «есть прогресс».
-    if (App.onboarding) App.onboarding.migrate();
+    if (App.onboarding) {
+      App.onboarding.migrate();
+      // Первый запуск — сразу записать умолчания: иначе уход из приветствия через боковую панель сойдёт за «есть прогресс».
+      if (App.util.store.get('onboarding', null) == null) App.onboarding.save({});
+    }
     const welcome = !!(App.onboarding && App.onboarding.needsWelcome());
     if (welcome && (!location.hash || location.hash === '#/' || location.hash === '#')) {
       try { history.replaceState(null, '', '#/welcome'); } catch (e) { location.hash = '#/welcome'; }

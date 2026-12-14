@@ -156,6 +156,7 @@ App.i18n.add('en', {
   "settings.hotkeys": "App shortcuts",
   "settings.hk.search": "Search the course and reference",
   "settings.hk.sidebar": "Collapse or expand the sidebar",
+  "settings.hk.print": "Print the open cheat sheet",
   "settings.hk.results": "Pick a search result and open it",
   "settings.hk.esc": "Clear the search and return focus",
   "settings.progress": "Progress",

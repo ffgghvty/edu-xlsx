@@ -2,7 +2,8 @@
  * Приветствие и тест уровня (этап 17):
  *   #/welcome         — мастер: приветствие → язык → ваш Excel → выбор («новичок» или тест);
  *   #/welcome/test    — тест уровня (адаптивный, App.placement): вопрос N, «Не знаю», без подсказок и показа верности;
- *   #/welcome/result  — результат: уровень, карта блоков, точка старта, слабые темы.
+ *   #/welcome/result  — результат: уровень, карта блоков, точка старта, слабые темы;
+ *   #/welcome/tips    — «Что умеет программа»: главные возможности и клавиши (после теста и после «Я новичок»).
  * Шаг мастера живёт в sessionStorage (xl.welcomeStep) — смена языка перезагружает страницу. Состояние теста — в
  * sessionStorage (xl.placementRun), чтобы F5 не терял попытку. Данные пишутся в xl.onboarding (App.onboarding).
  * Разметка — только классы welcome-* / placement-*; вид — в app.css.
@@ -114,7 +115,8 @@
           el('div', { class: 'welcome-demo-grid' })
         ]),
         nav(false, next(App.t('onb.hello.start'))),
-        el('p', null, el('button', { type: 'button', class: 'btn btn-ghost btn-sm welcome-skip', onclick: () => { finishWelcome(); setStep('hello'); go('#/'); } }, App.t('onb.skipAll')))
+        el('p', null, el('button', { type: 'button', class: 'btn btn-ghost btn-sm welcome-skip', onclick: () => { finishWelcome(App.onboarding.get().done ? {} : { showWelcome: true }); setStep('hello'); go('#/'); } }, App.t('onb.skipAll'))),
+        el('p', { class: 'muted welcome-skip-hint' }, App.t('onb.skipHint'))
       ];
     } else if (step === 'lang') {
       const I = App.i18n;
@@ -139,9 +141,8 @@
         ...head(App.t('onb.choice.title')),
         el('div', { class: 'welcome-choices' }, [
           el('button', { type: 'button', class: 'btn btn-ghost welcome-choice welcome-novice', onclick: () => {
-            finishWelcome(); setStep('hello');
-            const first = App.course.first();
-            go(first ? '#/l/' + first.id : '#/');
+            finishWelcome({ showWelcome: false }); setStep('hello');
+            go('#/welcome/tips');
           } }, [el('strong', null, App.t('onb.choice.novice')), el('span', { class: 'muted' }, App.t('onb.choice.noviceHint'))]),
           el('button', { type: 'button', class: 'btn btn-primary welcome-choice welcome-take-test', onclick: () => { setStep('hello'); saveRun(null); go('#/welcome/test'); } },
             [el('strong', null, App.t('onb.choice.test')), el('span', null, App.t('onb.choice.testHint'))])
@@ -164,7 +165,7 @@
 
   function finishTest(c, S) {
     const r = App.placement.result(S);
-    App.onboarding.save({ done: true, placement: { date: r.date, level: r.level, start: r.start, blocks: r.blocks, modules: r.modules, answers: r.answers, topics: r.topics } });
+    App.onboarding.save({ done: true, showWelcome: false, placement: { date: r.date, level: r.level, start: r.start, blocks: r.blocks, modules: r.modules, answers: r.answers, topics: r.topics } });
     saveRun(null);
     go('#/welcome/result');
   }
@@ -233,13 +234,14 @@
       el('section', { class: 'doc-section' }, [el('h2', null, App.t('onb.result.map')), el('ul', { class: 'placement-map' }, blockNodes)]),
       el('section', { class: 'doc-section placement-start' }, [
         el('h2', null, App.t('onb.result.start')),
-        lesson ? el('p', null, el('a', { class: 'btn btn-primary placement-start-btn', href: '#/l/' + lesson.id }, App.t('onb.result.startBtn', { lesson: lesson.title }))) : null
+        lesson ? el('p', null, el('a', { class: 'btn btn-ghost placement-start-btn', href: '#/l/' + lesson.id }, App.t('onb.result.startBtn', { lesson: lesson.title }))) : null
       ]),
       el('section', { class: 'doc-section placement-weak' }, [
         el('h2', null, App.t('onb.result.weak')),
         topics.length ? el('ul', { class: 'placement-topics' }, topics.map((t) => el('li', null, t))) : el('p', { class: 'muted' }, App.t('onb.result.weakNone'))
       ]),
       el('div', { class: 'hero-actions' }, [
+        el('a', { class: 'btn btn-primary placement-tips', href: '#/welcome/tips' }, App.t('onb.result.tips')),
         el('a', { class: 'btn btn-ghost placement-home', href: '#/' }, App.t('onb.result.home')),
         el('a', { class: 'btn btn-ghost placement-retake', href: '#/welcome/test' }, App.t('onb.result.retake'))
       ])
@@ -247,7 +249,41 @@
     focusHeading(c);
   }
 
+  /* ---------- «Что умеет программа» ---------- */
+  function renderTips(c) {
+    const { mod } = App.util;
+    const p = App.onboarding.get().placement;
+    const lesson = (p && p.start && App.course.get(p.start)) || App.course.first();
+    const TIPS = [
+      ['search', null, [mod('K')]],
+      ['print', '#/print', [mod('P')]],
+      ['practice', '#/practice', ['Enter', 'F2', 'Esc']],
+      ['sandbox', '#/sandbox', []],
+      ['map', '#/map', []],
+      ['sidebar', null, [mod('B')]],
+      ['settings', '#/settings', []]
+    ];
+    mount(c, [
+      el('header', { class: 'doc-header' }, [
+        el('h1', { class: 'doc-title is-text' }, App.t('onb.tips.title')),
+        el('p', { class: 'doc-summary' }, App.t('onb.tips.summary'))
+      ]),
+      el('ul', { class: 'welcome-tips' }, TIPS.map(([id, href, keys]) => el('li', { class: 'welcome-tip', 'data-tip': id }, [
+        el('h2', { class: 'welcome-tip-title' }, App.t('onb.tips.' + id)),
+        keys.length ? el('p', { class: 'welcome-tip-keys' }, keys.map((k) => el('kbd', null, k))) : null,
+        el('p', { class: 'welcome-tip-text' }, App.t('onb.tips.' + id + 'Text')),
+        href ? el('a', { class: 'welcome-tip-link', href, 'aria-label': App.t('onb.tips.open') + ': ' + App.t('onb.tips.' + id) }, App.t('onb.tips.open')) : null
+      ]))),
+      el('div', { class: 'hero-actions' }, [
+        lesson ? el('a', { class: 'btn btn-primary welcome-tips-start', href: '#/l/' + lesson.id }, App.t('onb.result.startBtn', { lesson: lesson.title })) : null,
+        el('a', { class: 'btn btn-ghost welcome-tips-home', href: '#/' }, App.t('onb.result.home'))
+      ])
+    ], 'welcome-page welcome-tips-page');
+    focusHeading(c);
+  }
+
   function render(container, mode) {
+    if (mode === 'tips') return renderTips(container);
     if (mode === 'test') return renderTest(container, !!App.focusContentAfterRoute);
     if (mode === 'result') return renderResult(container);
     renderWelcome(container, !!App.focusContentAfterRoute);

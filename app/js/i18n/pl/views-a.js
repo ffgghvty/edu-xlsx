@@ -156,6 +156,7 @@ App.i18n.add('pl', {
   "settings.hotkeys": "Skróty klawiszowe aplikacji",
   "settings.hk.search": "Wyszukiwanie w kursie i opisach",
   "settings.hk.sidebar": "Zwiń lub rozwiń panel boczny",
+  "settings.hk.print": "Wydrukuj otwartą ściągę",
   "settings.hk.results": "Wybór wyniku wyszukiwania i otwarcie",
   "settings.hk.esc": "Wyczyść wyszukiwanie i przywróć fokus",
   "settings.progress": "Postęp",

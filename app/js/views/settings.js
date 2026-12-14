@@ -195,14 +195,16 @@
   function onboardingSection() {
     if (!App.onboarding) return null;
     const cb = el('input', { type: 'checkbox', id: 'settings-show-welcome', class: 'settings-show-welcome' });
-    cb.checked = App.onboarding.get().showWelcome === true;
-    cb.addEventListener('change', () => App.onboarding.save({ showWelcome: cb.checked }));
+    cb.checked = App.onboarding.needsWelcome();
+    cb.addEventListener('change', () => App.onboarding.save(cb.checked ? { showWelcome: true } : { showWelcome: false, done: true }));
     const show = el('label', { class: 'task-option', for: 'settings-show-welcome' }, [cb, el('span', null, App.t('onb.settings.show'))]);
     return el('section', { class: 'doc-section', id: 'onboarding' }, [
       el('h2', null, App.t('onb.settings.title')),
       row(App.t('onb.settings.show'), App.t('onb.settings.showHint'), show),
       row(App.t('onb.settings.retake'), App.t('onb.settings.retakeHint'),
-        el('a', { class: 'btn btn-ghost settings-retake', href: '#/welcome/test' }, App.t('onb.settings.retakeBtn')))
+        el('a', { class: 'btn btn-ghost settings-retake', href: '#/welcome/test' }, App.t('onb.settings.retakeBtn'))),
+      row(App.t('onb.tips.title'), App.t('onb.settings.tipsHint'),
+        el('a', { class: 'btn btn-ghost settings-tips', href: '#/welcome/tips' }, App.t('onb.tips.open')))
     ]);
   }
 
@@ -228,6 +230,7 @@
     const keys = [
       [mod('K'), App.t('settings.hk.search')],
       [mod('B'), App.t('settings.hk.sidebar')],
+      [mod('P'), App.t('settings.hk.print')],
       ['↑ ↓ Enter', App.t('settings.hk.results')],
       ['Esc', App.t('settings.hk.esc')]
     ];

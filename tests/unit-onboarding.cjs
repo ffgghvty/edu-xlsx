@@ -51,7 +51,9 @@ test('save: слияние, excel по полям, валидация, needsWelc
   assert.strictEqual(saved('onboarding').excel.os, 'win'); assert.strictEqual(saved('onboarding').excel.uiLang, 'en');
   O.save({ excel: { uiLang: 'ru' } });
   same(assert, saved('onboarding').excel, { os: 'win', uiLang: 'ru' });
-  O.save({ done: true, placement: PLACEMENT });
+  O.save({ done: true });
+  assert.strictEqual(O.needsWelcome(), true, 'пропуск приветствия его не выключает (этап 29)');
+  O.save({ showWelcome: false, placement: PLACEMENT });
   assert.strictEqual(O.needsWelcome(), false);
   same(assert, saved('onboarding').placement, PLACEMENT);
   O.save({ showWelcome: true });
@@ -98,6 +100,7 @@ test('импорт с прогрессом: done не true → done true', () =>
   // без ключа — тоже done
   const b = load(FILES); b.App.progress.importState(json);
   assert.strictEqual(b.saved('onboarding').done, true);
+  assert.strictEqual(b.App.onboarding.needsWelcome(), false, 'после импорта прогресса приветствие не нужно');
 });
 test('skippable: модули блоков know; число и id модуля', () => {
   const { App } = load(FILES, { onboarding: { version: 1, done: true, showWelcome: false, excel: { os: 'mac', uiLang: 'en' }, placement: PLACEMENT } });
@@ -120,12 +123,17 @@ test('экспорт/импорт: onboarding в файле; replace берёт 
   same(assert, a.saved('onboarding'), full);
   assert.strictEqual(a.App.onboarding.needsWelcome(), false);
 
+  // merge сразу после первого запуска (умолчания уже записаны) → из файла
+  const a2 = load(FILES); a2.App.onboarding.save({});
+  a2.App.progress.importState(json);
+  same(assert, a2.saved('onboarding'), full);
+
   // merge: своё сохраняется, но результата теста нет — берём из файла
   const mine = { version: 1, done: true, showWelcome: true, excel: { os: 'mac', uiLang: 'en' }, placement: null };
   const b = load(FILES, { onboarding: mine });
   b.App.progress.importState(json);
   const sb = b.saved('onboarding');
-  assert.strictEqual(sb.showWelcome, true); assert.strictEqual(sb.excel.os, 'mac'); same(assert, sb.placement, PLACEMENT);
+  assert.strictEqual(sb.showWelcome, false, 'результат теста получен — приветствие выключено'); assert.strictEqual(sb.excel.os, 'mac'); same(assert, sb.placement, PLACEMENT);
 
   // replace: всё из файла
   const c = load(FILES, { onboarding: mine });

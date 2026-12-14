@@ -1,7 +1,8 @@
-# Сборка установщиков edu.xlsx на Tauri 2 (этап 25): Windows (.exe NSIS, .msi) и Linux (.AppImage, .deb).
-# Mac собирается своей оболочкой (build.sh), здесь его нет. Запуск: вкладка Actions → «Desktop (Tauri)» → Run workflow,
-# или тег v* (git tag v0.1.0 && git push --tags). Готовые файлы — в Artifacts внизу страницы запуска.
-# Репозиторий приватный: минуты Actions ограничены (Windows ×2), поэтому сборка не запускается на каждый push.
+# Сборка программ edu.xlsx: Windows (.exe NSIS, .msi) и Linux (.AppImage, .deb) — на Tauri 2 (этап 25);
+# Mac (edu-xlsx-mac.zip, Apple Silicon + Intel) — своя оболочка на Swift, build.sh (этап 29).
+# Запуск: вкладка Actions → «Desktop (Tauri)» → Run workflow, или тег v* (git tag v0.1.0 && git push --tags).
+# Готовые файлы — в Artifacts внизу страницы запуска. На каждый push сборка не запускается.
+# Mac собирается только в публичном репозитории: в закрытом минуты macOS расходуются в 10 раз быстрее.
 name: Desktop (Tauri)
 
 on:
@@ -67,3 +68,30 @@ jobs:
             desktop/src-tauri/target/release/bundle/msi/*.msi
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
             desktop/src-tauri/target/release/bundle/deb/*.deb
+
+  mac:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Сборка (Apple Silicon + Intel)
+        run: ./build.sh --universal
+
+      - name: Проверка программы  # build.sh при неудачной подписи только предупреждает
+        run: |
+          APP=build/edu-xlsx.app
+          lipo "$APP/Contents/MacOS/EduXlsxTrainer" -verify_arch arm64 x86_64
+          codesign --verify --deep --strict "$APP"
+          test -f "$APP/Contents/Resources/web/index.html"
+          test -f "$APP/Contents/Resources/AppIcon.icns"
+
+      - name: Архив  # ditto, а не zip: сохраняет подпись и права
+        run: ditto -c -k --keepParent build/edu-xlsx.app edu-xlsx-mac.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edu-xlsx-mac
+          if-no-files-found: error
+          path: edu-xlsx-mac.zip

@@ -6,7 +6,8 @@
  *
  *   App.onboarding.get()            → проверенный объект (ключа нет → migrate());
  *   App.onboarding.save(patch)      → слить patch (excel — по полям), проверить, записать; вернуть сохранённое;
- *   App.onboarding.needsWelcome()   → done не true или showWelcome;
+ *   App.onboarding.needsWelcome()   → done не true или showWelcome (по умолчанию включено; выключается после теста,
+ *                                     выбора «Я новичок» или галочкой в Настройках — этап 29);
  *   App.onboarding.migrate()        → ключа нет, но есть прогресс (решённые/попытки в xl.progress, xl.goal, xl.exams,
  *                                     xl.lastRoute не '#/' и не '#/welcome…',
  *                                     xl.bookmarks / xl.notes / xl.drafts, просмотренные уроки) → записать { done: true, showWelcome: false };
@@ -28,7 +29,7 @@
 
   function defaults() {
     const os = App.util.platform ? App.util.platform() : (App.util.isMac ? 'mac' : 'win');
-    return { version: VERSION, done: false, showWelcome: false, excel: { os, uiLang: 'en' }, placement: null };
+    return { version: VERSION, done: false, showWelcome: true, excel: { os, uiLang: 'en' }, placement: null };
   }
 
   function cleanStatusMap(v, keyRe) {

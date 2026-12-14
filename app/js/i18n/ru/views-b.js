@@ -161,6 +161,8 @@ App.i18n.add('ru', {
   'cheatsheet.allSheets': '‹ Все шпаргалки',
   'cheatsheet.showWin': 'Показать для Windows',
   'cheatsheet.showMac': 'Показать для Mac',
+  'cheatsheet.printKey': 'или',
+  'cheatsheet.printHow': 'Откройте шпаргалку и нажмите «Печать» или',
   'cheatsheet.print': 'Печать',
   'cheatsheet.system': 'Система: {os}.',
   'cheatsheet.source': 'edu.xlsx · справочник.',
