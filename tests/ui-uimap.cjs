@@ -49,7 +49,7 @@ const ONB = JSON.stringify({ version: 1, done: true, showWelcome: false, excel: 
   check(await showBtn.count() === 1, '2: кнопка «Показать, где это» (у термина есть region)');
   await showBtn.click();
   check(await page.locator('#ui-hint svg .xm-hl').count() >= 1, '2: на схеме есть подсвеченный регион');
-  check(await page.locator('#ui-hint a[href="#/map"]').count() === 1, '2: ссылка «Вся карта окна»');
+  check(await page.locator('#ui-hint a[href="#/map"]').count() === 0, '2: ссылки на убранную страницу нет');
   const w = await page.locator('#ui-hint').evaluate((n) => n.getBoundingClientRect().width);
   check(w > 400 && w <= 680.5, '2: ширина раскрытой карточки ≤ 680, а не ' + w);
   await page.screenshot({ path: path.join(SHOTS, 'stage18-hint.png') });
@@ -91,36 +91,12 @@ const ONB = JSON.stringify({ version: 1, done: true, showWelcome: false, excel: 
     await page.keyboard.press('Escape');
   }
 
-  // (6) #/map: пункт сайдбара, переключатель платформы, щелчок по региону → термины
-  await open('#/home-stub'.replace('#/home-stub', '#/'));
-  const nav = page.locator('#sidebar .nav-item[data-section="map"]');
-  check(await nav.count() === 1, '6: пункт «Карта окна Excel» в сайдбаре');
-  await page.screenshot({ path: path.join(SHOTS, 'stage18-sidebar-after.png'), clip: { x: 0, y: 0, width: 320, height: 800 } });
-  await page.evaluate(() => document.querySelector('#sidebar .nav-item[data-section="map"]').remove());
-  await page.screenshot({ path: path.join(SHOTS, 'stage18-sidebar-before.png'), clip: { x: 0, y: 0, width: 320, height: 800 } });
+  // (6) страница «Карта окна Excel» убрана (решение автора 2026-12-15): нет в сайдбаре, старый адрес → главная
   await open('#/map');
-  check(await page.locator('.xmap-page svg [data-region]').count() > 20, '6: карта интерактивна');
-  check(await page.locator('.xmap-os-btn[aria-pressed="true"]').getAttribute('data-os') === 'mac', '6: платформа по умолчанию — из онбординга (mac)');
-  check(await page.locator('.xmap-panel .xmap-pick').count() === 1, '6: до выбора — подсказка «выберите место»');
-  await page.locator('.xmap-page [data-region="tab-formulas"]').click();
-  check(await page.locator('.xmap-terms li .ui-term').count() >= 3, '6: у вкладки Formulas есть термины');
-  check(await page.evaluate(() => document.activeElement && document.activeElement.dataset.region === 'tab-formulas'), '6: фокус вернулся на регион после перерисовки');
-  check(await page.locator('.xmap-page svg [data-region="tab-formulas"].xm-hl').count() === 1, '6: регион подсвечен');
-  await page.screenshot({ path: path.join(SHOTS, 'stage18-mappage.png') });
-  await page.locator('.xmap-os-btn[data-os="win"]').click();
-  check(await page.locator('.xmap-page svg.xm-win').count() === 1, '6: переключение на Windows');
-  // клавиатура: Enter по другому региону
-  await page.locator('.xmap-page [data-region="tab-data"]').focus();
-  await page.keyboard.press('Enter');
-  const rt = await page.locator('.xmap-region').textContent(); check(rt === 'Место: Data', '6: Enter по региону с клавиатуры: ' + rt);
-  // чип в панели → подсказка
-  await page.locator('.xmap-terms .ui-term').first().click();
-  check(await cardCount() === 1, '6: чип в панели открывает подсказку');
-  await page.keyboard.press('Escape');
-
-  // (7) обзор справочника ведёт на карту
+  check(await page.locator('#sidebar .nav-item[data-section="map"]').count() === 0, '6: пункта «Карта окна Excel» в сайдбаре нет');
+  check(await page.locator('.home').count() === 1, '6: #/map открывает главную');
   await open('#/ref');
-  check(await page.locator('a[href="#/map"]').count() >= 1, '7: на обзоре справочника есть ссылка на карту');
+  check(await page.locator('a[href="#/map"]').count() === 0, '6: на обзоре справочника нет ссылки на карту');
 
   // (8) тёмная тема: подсказка открывается без ошибок
   await open('#/l/l00-interface');
@@ -132,5 +108,5 @@ const ONB = JSON.stringify({ version: 1, done: true, showWelcome: false, excel: 
   if (errors.length) fail.push('ошибки консоли: ' + errors.slice(0, 3).join('; '));
   const bad = fail.filter(Boolean);
   if (bad.length) { console.error('ui-uimap ✗\n  ' + bad.join('\n  ')); process.exit(1); }
-  console.log('ui-uimap: подсказки, схема, карта окна — ок');
+  console.log('ui-uimap: подсказки и схема окна — ок');
 })().catch((e) => { console.error(e.message); process.exit(1); });

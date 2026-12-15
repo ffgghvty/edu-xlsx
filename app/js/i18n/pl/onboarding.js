@@ -80,8 +80,6 @@ App.i18n.add('pl', {
   'onb.tips.practiceText': 'Formuły piszesz i sprawdzasz od razu tutaj. Enter zatwierdza, F2 edytuje komórkę, Esc anuluje.',
   'onb.tips.sandbox': 'Czysty arkusz',
   'onb.tips.sandboxText': 'Miejsce na własne formuły i próby, bez ocen.',
-  'onb.tips.map': 'Mapa okna Excela',
-  'onb.tips.mapText': 'Pokazuje, gdzie w Excelu są karty, przyciski i pasek formuły.',
   'onb.tips.sidebar': 'Więcej miejsca',
   'onb.tips.sidebarText': 'Panel boczny możesz ukryć i przywrócić tym samym skrótem.',
   'onb.tips.settings': 'Ustawienia i postępy',

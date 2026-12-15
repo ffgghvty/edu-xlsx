@@ -80,8 +80,6 @@ App.i18n.add('ru', {
   'onb.tips.practiceText': 'Формулы пишутся и проверяются прямо здесь. Enter — ввести, F2 — исправить ячейку, Esc — отменить.',
   'onb.tips.sandbox': 'Чистый лист',
   'onb.tips.sandboxText': 'Место для своих формул и опытов, без оценок.',
-  'onb.tips.map': 'Карта окна Excel',
-  'onb.tips.mapText': 'Показывает, где в Excel находятся вкладки, кнопки и строка формул.',
   'onb.tips.sidebar': 'Больше места',
   'onb.tips.sidebarText': 'Боковую панель можно скрыть и вернуть тем же сочетанием.',
   'onb.tips.settings': 'Настройки и прогресс',

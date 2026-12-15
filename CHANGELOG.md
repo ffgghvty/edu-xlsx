@@ -3,7 +3,7 @@
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/).
 The format follows Keep a Changelog; versions follow Semantic Versioning.
 
-## [1.0.0] — 2026-12-09
+## [1.0.0] — 2026-12-15
 
 Первый публичный выпуск под названием **edu.xlsx**. / First public release as **edu.xlsx**.
 
@@ -24,6 +24,10 @@ The format follows Keep a Changelog; versions follow Semantic Versioning.
 ### Движок формул
 - Собственный движок без зависимостей: 182 функции, динамические массивы (разлив), ошибки и типы как в Excel,
   проверка «золотыми» значениями.
+
+### Убрано
+- Страница «Карта окна Excel»: схема окна осталась во всплывающих подсказках у названий вкладок и кнопок.
+  / The Excel window map page is gone; the window diagram stays in the pop-up hints.
 
 ### Скорость и совместимость
 - Мини-лист и «Чистый лист» перерисовывают только изменившиеся ячейки: движение курсора по листу заметно быстрее.

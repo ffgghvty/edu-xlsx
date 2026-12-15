@@ -127,7 +127,7 @@ const SHOTS = process.argv[2] || path.join(__dirname, 'screens');
   await page.locator('.welcome-novice').click();
   await page.waitForTimeout(150);
   check(await hashOf(page) === '#/welcome/tips', '7: «новичок» → «Что умеет программа»');
-  check(await page.locator('.welcome-tip').count() === 7, '7: семь карточек возможностей');
+  check(await page.locator('.welcome-tip').count() === 6, '7: шесть карточек возможностей');
   check(/^(⌘|Ctrl\+)P$/.test((await page.locator('[data-tip="print"] kbd').textContent()).trim()), '7: у печати подписано сочетание ⌘P / Ctrl+P');
   await page.screenshot({ path: path.join(SHOTS, 'stage29-tips.png'), fullPage: true });
   check(await page.evaluate(() => JSON.parse(localStorage.getItem('xl.onboarding')).done === true), '7: done: true');

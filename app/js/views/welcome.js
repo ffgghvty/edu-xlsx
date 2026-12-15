@@ -259,7 +259,6 @@
       ['print', '#/print', [mod('P')]],
       ['practice', '#/practice', ['Enter', 'F2', 'Esc']],
       ['sandbox', '#/sandbox', []],
-      ['map', '#/map', []],
       ['sidebar', null, [mod('B')]],
       ['settings', '#/settings', []]
     ];

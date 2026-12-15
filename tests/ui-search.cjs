@@ -18,7 +18,7 @@ const check = (ok, msg) => { if (!ok) fail.push(msg); };
   await page.waitForSelector('body.ready');
   const mod = (await page.evaluate(() => App.util.isMac)) ? 'Meta' : 'Control';
 
-  check((await page.locator('.nav-item').allTextContents()).map((t) => t.replace(/\d+\/\d+/, '').trim()).join('|') === 'Курс|Справочник|Задания|Экзамен|Шпаргалки|Карта окна Excel|Чистый лист', 'три раздела, «Экзамен» и «Шпаргалки», «Карта окна Excel», «Чистый лист» в сайдбаре');
+  check((await page.locator('.nav-item').allTextContents()).map((t) => t.replace(/\d+\/\d+/, '').trim()).join('|') === 'Курс|Справочник|Задания|Экзамен|Шпаргалки|Чистый лист', 'три раздела, «Экзамен», «Шпаргалки» и «Чистый лист» в сайдбаре');
   check(await page.locator('.tree-group').count() >= 1, 'дерево курса');
 
   // ⌘K → «ВПР» → Enter → статья VLOOKUP

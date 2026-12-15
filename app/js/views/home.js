@@ -111,7 +111,6 @@
     mount(container, [
       el('div', { class: 'breadcrumb' }, [el('span', null, App.t('viewsB.common.reference'))]),
       el('header', { class: 'doc-header' }, [el('h1', { class: 'doc-title is-text' }, App.t('viewsB.common.reference')), el('p', { class: 'doc-summary' }, App.t('home.refSummary', { articles: App.t('home.articles', { n: App.reference.all().length }), cats: App.t('home.categories', { n: cats.length }) }))]),
-      el('p', { class: 'doc-summary xmap-reflink' }, [App.t('uimap.refLead') + ' ', el('a', { href: '#/map' }, App.t('uimap.refLink'))]),
       el('div', { class: 'cat-grid' }, cats.map((c) => el('a', { class: 'cat-card', href: c.entries.length ? '#/e/' + c.entries[0].id : '#/ref' }, [
         el('div', { class: 'cat-card-title' }, c.title),
         el('div', { class: 'cat-card-desc' }, c.description || ''),

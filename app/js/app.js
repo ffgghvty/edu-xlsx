@@ -8,7 +8,7 @@
  *   #/practice    — список заданий с фильтрами    #/practice/<id> — задание (мини-лист)   #/settings — настройки
  *   #/exam, #/exam/run — пробный экзамен MO-200 / MO-201
  *   #/welcome, #/welcome/test, #/welcome/result, #/welcome/tips — приветствие, тест уровня, результат, «Что умеет программа» (в lastRoute не пишутся)
- *   #/map — карта окна Excel (подсказки по интерфейсу)
+ *   #/map — убрана (2026-12-15): старый адрес ведёт на главную
  *   #/sandbox — чистый лист (свободные формулы, без проверки)
  *   #/print — шпаргалки для печати, #/print/<shortcuts|functions|errors>
  *   #/session/mixed, #/session/review — сессии    #/activity    #/goal    #/bookmarks
@@ -81,10 +81,6 @@ App.NAME = 'edu.xlsx';
       V.cheatsheet.render(content, m[1]);
       App.sidebar.setActive('print');
       title = T('nav.print');
-    } else if (hash === '#/map') {
-      V.excelMap.render(content);
-      App.sidebar.setActive('map');
-      title = T('uimap.title');
     } else if (hash === '#/sandbox') {
       V.sandbox.render(content);
       App.sidebar.setActive('sandbox');

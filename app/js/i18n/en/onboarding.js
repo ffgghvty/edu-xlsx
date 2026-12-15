@@ -80,8 +80,6 @@ App.i18n.add('en', {
   'onb.tips.practiceText': 'You write formulas and have them checked right here. Enter confirms, F2 edits the cell, Esc cancels.',
   'onb.tips.sandbox': 'Blank sheet',
   'onb.tips.sandboxText': 'A place for your own formulas and experiments, with no marks.',
-  'onb.tips.map': 'Excel window map',
-  'onb.tips.mapText': 'Shows where the tabs, buttons and formula bar are in Excel.',
   'onb.tips.sidebar': 'More room',
   'onb.tips.sidebarText': 'Hide the sidebar and bring it back with the same shortcut.',
   'onb.tips.settings': 'Settings and progress',

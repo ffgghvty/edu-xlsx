@@ -61,7 +61,7 @@ if [ "$MODE" != "--fast" ]; then
   step "UI: практика (очки, закладки, сессия, импорт)" node tests/ui-practice.cjs "$SHOTS"
   step "UI: пробный экзамен" node tests/ui-exam.cjs "$SHOTS"
   step "UI: приветствие и тест уровня" node tests/ui-welcome.cjs "$SHOTS"
-  step "UI: подсказки интерфейса и карта окна" node tests/ui-uimap.cjs "$SHOTS"
+  step "UI: подсказки интерфейса и схема окна" node tests/ui-uimap.cjs "$SHOTS"
   step "UI: чистый лист" node tests/ui-sandbox.cjs "$SHOTS"
   step "UI: английский контент" node tests/ui-lang-en.cjs "$SHOTS"
   step "UI: внешний вид и шпаргалки" node tests/ui-polish.cjs "$SHOTS"

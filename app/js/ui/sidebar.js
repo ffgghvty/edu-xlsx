@@ -208,10 +208,7 @@
     sectionsEl.appendChild(el('a', { class: 'nav-item', href: '#/print', 'data-section': 'print',
       onclick: (e) => { if (e.detail === 0) App.focusContentAfterRoute = true; if (searchInput.value) clearSearch(); } },
     [icon('print'), el('span', null, App.t('nav.print'))]));
-    // Карта окна Excel (этап 18) — рядом со шпаргалками
-    sectionsEl.appendChild(el('a', { class: 'nav-item', href: '#/map', 'data-section': 'map',
-      onclick: (e) => { if (e.detail === 0) App.focusContentAfterRoute = true; if (searchInput.value) clearSearch(); } },
-    [icon('map'), el('span', null, App.t('uimap.title'))]));
+    // Страница «Карта окна Excel» (этап 18) убрана по решению автора 2026-12-15; схема осталась в подсказках {{…}}.
     // Чистый лист (этап 19а) — свободный мини-лист без проверки
     sectionsEl.appendChild(el('a', { class: 'nav-item', href: '#/sandbox', 'data-section': 'sandbox',
       onclick: (e) => { if (e.detail === 0) App.focusContentAfterRoute = true; if (searchInput.value) clearSearch(); } },

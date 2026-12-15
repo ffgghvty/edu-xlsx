@@ -3,7 +3,7 @@
  * Сегмент пути, найденный в словаре App.uiTerms, richtext выводит как <button class="ui-term" data-ui="id">.
  * Наведение (~350 мс) или фокус с клавиатуры → карточка: en, вид, что это, где, отличие для платформы пользователя.
  * Щелчок / Enter по чипу — карточка сразу со схемой окна (App.excelMap) и закреплена. Кнопка «Показать, где это»
- * раскрывает схему с подсветкой места (если у термина есть region), ссылка ведёт на #/map.
+ * раскрывает схему с подсветкой места (если у термина есть region).
  * Esc закрывает (фокус — на чип). Карточка одна; открытие закрывает карточку глоссария и наоборот.
  * role="dialog" без модальности и без ловушки фокуса. Все тексты — через textContent.
  *   App.uiHint.find(en) / osOf() / kindLabel(kind) — чистая часть (работает и в Node)
@@ -68,10 +68,6 @@ window.App = window.App || {};
     box.textContent = '';
     if (!expanded || !term || !term.region || !App.excelMap) return;
     box.appendChild(App.excelMap.render({ os: osOf(), highlight: term.region, interactive: false, title: App.t('uimap.hint.mapTitle') }));
-    const a = node('a', 'ui-hint-full', App.t('uimap.hint.fullMap'));
-    a.href = '#/map';
-    a.addEventListener('click', () => close(false));
-    box.appendChild(a);
   }
 
   function build(t) {
